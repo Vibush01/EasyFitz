@@ -1,0 +1,12 @@
+# Model and effort log
+
+Recommendations from the session are advisory. The actual model and reasoning effort in the owner's IDE were not independently visible. Never infer historical selections from recommendations or from current availability.
+
+| Work | Recommendation | Reason | Actual model / effort |
+| --- | --- | --- | --- |
+| EFT-001–009 | GPT-6.2 Sol, medium, if available | Organize requirements and reason across roles without maximum effort. | Unknown / unknown |
+| EFT-010 and architecture planning | GPT-6.3 Astra, high, if available | Review tenant boundaries and complex permissions. | Unknown / unknown |
+| EFT-011 | GPT-6.2 Sol, medium, if available | Reconcile frontend decisions, dates and hour estimates across planning documents. | Unknown / unknown |
+| EFT-012 | GPT-6.2 Sol, medium effort suited to the task | Check documentation consistency and prepare a local Git checkpoint. | GPT-6.2 Sol / unknown |
+
+Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

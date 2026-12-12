@@ -1,0 +1,29 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.aws/
+.npmrc
+
+# Dependencies, generated output and local caches
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+.cache/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+
+# Raw uploads, local data and unsanitized evidence
+/uploads/
+/private/
+/data/local/
+/evidence/private/
+/evidence/raw/

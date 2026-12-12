@@ -1,0 +1,43 @@
+# Backlog and decision queue
+
+The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. All implementation is pending. Work through the [development plan](PLANS.md) first.
+
+## Decisions to resolve
+
+| ID | Decision and impact | Resolve by |
+| --- | --- | --- |
+| Q1 | The owner targets 9–10 January 2027 or earlier. Verify the official cutoff separately, confirm holiday availability and agree how to handle overruns. Protect the eight-day reserve. | Before locking the schedule |
+| Q2 | Frontend choices are approved. Review Express layout, MongoDB access, deployment topology and server-side identity. Establish how the first administrator is provisioned. | Architecture review |
+| Q3 | Choose verification evidence, retention and deletion rules, alternative checks for unregistered gyms and who may review disputed cases. Resolve how a verified-trainer-only vacancy works if credential review is deferred. | Before gym verification and recruitment |
+| Q4 | Decide MVP area search and distance semantics, coordinate sourcing, location consent and public address visibility. | Before discovery |
+| Q5 | Agree time zones, month boundaries, free trials, renewal overlap, refunds and audit fields. Decide which records qualify as payment evidence. | Before membership work |
+| Q6 | Choose a traceable food source, serving rules and reviewed target calculations. Clarify nutrition streak tolerances, planned rest days and injury breaks. | Before nutrition and streaks |
+| Q7 | Agree review eligibility for visits, trials and anonymity. Confirm trainer visibility defaults and who can initiate enquiries. | Before reviews and messaging |
+| Q8 | Resolve access to unresolved gym tickets after 15 days, read-only archive policy, trainer departure and plan revision rules. | Before communication |
+| Q9 | Define offline claim verification, opt-in channels, reminder timing and cost limits. Decide if QR follows manual attendance. | Before offline operations |
+| Q10 | Validate use cases with actual members, owners and trainers. Record evidence before making market claims. | During discovery validation |
+
+## Deferred work grouped by dependency
+
+| Group | Next opportunity | Depends on |
+| --- | --- | --- |
+| Operations | Manual check-in, offline registration, reminders, then branch access and staff duty controls | Membership dates, permission checks, ownership verification |
+| Personal fitness | Basic templates, two streaks, reviewed target estimates, then recipes, moderation, scanning and richer metrics | Reliable units, food sources and history |
+| Marketplace | Trainer search, reviews, comparison, verification badges and sponsored labels | Verified relationships, privacy and moderation |
+| Coaching | Chat, announcements, support, assignments, plan copies and independent packages | Separate purpose-specific permissions, expiry and consent |
+| Business | Cash records, salaries, receipts, attendance insights, branch reports and exports | Audit history, complete payment and attendance inputs |
+| Expansion | Subscription services, online payments, mobile, wearables and AI | Separate product, security, cost and release approval |
+
+## Risks to track
+
+| Risk | Response |
+| --- | --- |
+| Development time exceeds 54–72 hours | Check capacity after each part. Do not pull optional work forward. Request scope review before changing priorities. |
+| A role or branch switch leaks records | Deny ungranted access in backend operations. Test two unrelated gyms and a shared trainer. |
+| Sensitive health, location or identity information is exposed | Collect the minimum, separate private evidence, review access and retention, sanitize logs and demo data. |
+| Payment or expiry is misrepresented | Preserve agreed price, separate approvals and payments, test repeated actions and time boundaries. |
+| Unreliable measurements or financial analytics | Record provenance, reject ambiguous conversions, separate cash flow from profit and avoid unsupported occupancy figures. |
+
+## Requirement change log
+
+The baseline and subsequent planning decisions are recorded in [CHANGELOG.md](CHANGELOG.md). The release scope is unchanged. For a new request record an ID, date, purpose, affected users, value, dependencies, security/privacy, complexity, deadline effect, proposed release, owner decision and linked requirements. Preserve earlier decisions when superseded.

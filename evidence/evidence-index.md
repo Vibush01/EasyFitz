@@ -1,0 +1,14 @@
+# Evidence index
+
+The challenge categories and weights are taken from the owner-supplied brief. No points are being self-awarded.
+
+| IDs | Lifecycle | What can be inspected | Judging relevance |
+| --- | --- | --- | --- |
+| EFT-001–008 | Understand | [Owner discovery](01-understand/discovery.md), [requirements](../docs/product/requirements.md), [roles](../docs/product/user-roles.md) | Problem, originality and lifecycle depth |
+| EFT-009 | Understand → Plan | [Approved priorities](../docs/product/mvp-scope.md), [journeys](../docs/product/user-journeys.md), [capacity](../PLANS.md) | Prioritization and lifecycle depth |
+| EFT-010 | Plan and initial documentation | [Approval](02-plan/approval.md), [decision](../docs/decisions/0001-mern-typescript.md), [options](../docs/technology-options.md), [instructions](../AGENTS.md) | Trade-offs, Codex use and engineering practice |
+| EFT-010 | Planning checks | [Log](development-log.md), [capabilities](capabilities-used.md), [model record](model-usage.md) | Actual activities and model evidence gaps |
+| EFT-011 | Plan | [Frontend decision](../docs/decisions/0002-frontend.md), [working calendar](../PLANS.md), [validation](development-log.md) | Owner-led decisions, schedule feasibility and capability use |
+| EFT-012 | Plan and document | [Frontend decision](../docs/decisions/0002-frontend.md), [local Git checkpoint](development-log.md) | Owner-led decisions and repository workflow |
+
+[Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)
