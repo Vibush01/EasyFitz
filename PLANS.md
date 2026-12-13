@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**13 December 2026 · Stage 2.6 reviewed, Stage 3 built through Part 6.** The [API contract](docs/api-contract.md) distinguishes live routes from proposals. The [test record](evidence/04-test/README.md) covers 34 API tests and 15 Chrome tests locally. The next build part is workout logging. See the [eight-stage status](#eight-stage-status).
+**13 December 2026 · Stage 2.6 reviewed, Stage 3 built through Part 7.** The [API contract](docs/api-contract.md) distinguishes live routes from proposals. The [test record](evidence/04-test/README.md) covers 39 API tests and 17 Chrome tests locally. The next build part is nutrition, weight and progress. See the [eight-stage status](#eight-stage-status).
 
 **Free services only** — The owner confirmed this constraint for all development, testing, deployment and integrations on 13 December 2026. Prefer the free local demo. Verify any hosted option has no billable overages before use.
 
@@ -12,7 +12,7 @@
 
 **Backend approved on 13 December 2026** — Use a [same-origin modular Express API](docs/backend-architecture.md), npm workspaces, Mongoose and MongoDB-backed sessions with email and Argon2id password authentication.
 
-**Next decision** — Review Part 6 before starting workout tracking. The remaining parts have 21 estimated development hours. Preserve the eight-day testing reserve. Request authorization before commits and pushes.
+**Next decision** — Review Part 7 and resolve the food source and serving rules in [Q6](BACKLOG.md) before nutrition work. The remaining parts have 15 estimated development hours. Preserve the eight-day testing reserve. Request authorization before commits and pushes.
 
 ## Eight-stage status
 
@@ -40,14 +40,14 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 | --- | --- | --- |
 | 2.1 | Language and supporting technology | Approved stack. Local tooling in use. |
 | 2.2 | System boundaries, data flow, directory structure and deployment topology | Architecture approved. Local demo running. Atlas connectivity checked separately. |
-| 2.3 | MongoDB ownership, relationships, embedding, indexes and discovery | Designed. Identity, profile, gym and membership storage implemented. Later collections pending. |
+| 2.3 | MongoDB ownership, relationships, embedding, indexes and discovery | Designed. Identity, profile, gym, membership and workout storage implemented. Later collections pending. |
 | 2.4 | Authentication, authorization and privacy | Architecture approved. Demo checks specified. Review real-user controls before a future public rollout. |
 | 2.5 | Role navigation, themes and accessibility | Current screens tested on desktop and mobile. Full accessibility review pending. |
-| 2.6 | API contracts, validation, error handling and transitions | 28 implemented routes including health probes. The other 15 are proposed. |
+| 2.6 | API contracts, validation, error handling and transitions | 31 implemented routes including health probes. The other 12 are proposed. |
 | 2.7 | Tests, release, recovery and CI | Local tests running. Release rehearsal, recovery and CI pending. |
 | 2.8 | Acceptance criteria, estimates and dependencies | Ten-part estimate and six journeys documented. Revisit timing as work lands. |
 
-### 3 · Build — six of ten parts complete
+### 3 · Build — seven of ten parts complete
 
 | Part | Deliverable | Status |
 | --- | --- | --- |
@@ -57,8 +57,8 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 | 3.4 | Gym workspaces, plans, verification and publication | Complete |
 | 3.5 | Verified gym discovery, price filtering and saved preferences | Complete for area search |
 | 3.6 | Memberships, offline payment and expiry | Complete for the disposable demo |
-| 3.7 | Workout logging and history | Next |
-| 3.8 | Nutrition, weight and progress | Planned |
+| 3.7 | Workout logging and history | Complete for personal quick logging |
+| 3.8 | Nutrition, weight and progress | Next |
 | 3.9 | Recruitment and applications | Planned |
 | 3.10 | Integrate the six journeys and freeze scope | Planned |
 
@@ -66,14 +66,14 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 
 | Stage | Part | Status |
 | --- | --- | --- |
-| 4 · Test | API and database checks | 34 passing locally |
-| 4 | Browser checks | 15 passing locally |
+| 4 · Test | API and database checks | 39 passing locally |
+| 4 | Browser checks | 17 passing locally |
 | 4 | Complete six-journey regression and final access checks | Pending remaining features |
 | 5 · Review | Code, privacy and interface checks during development | Ongoing |
 | 5 | Independent review, accessibility, fixes and retesting | Pending |
-| 6 · Document | Setup, file walkthrough, API and demo guide | Current for Parts 1–6 |
+| 6 · Document | Setup, file walkthrough, API and demo guide | Current for Parts 1–7 |
 | 6 | Final user guide, known limitations and clean setup verification | Pending |
-| 7 · Ship | GitHub source checkpoints | Published through Part 5 |
+| 7 · Ship | GitHub source checkpoints | Published through [Part 6](https://github.com/Vibush01/EasyFitz/commit/1feef38d99a43ba576e3e5f22565f5d848333e3f) |
 | 7 | Runnable release verification, demo rehearsal and submission | Pending |
 | 8 · Automate | Repeatable local build, tests and disposable demo setup | Available |
 | 8 | CI, failure handling and recorded automation run | Pending |

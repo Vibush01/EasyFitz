@@ -24,3 +24,14 @@ Type checking, the build, 26 API tests and 12 Chrome tests passed before publica
 
 - [ ] Capture the GitHub revision and summary in `EasyFitTrack/Codex-Evidence/07-Ship/EFT-024-checkpoint.png`.
 - [ ] Capture pre-push totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-024-checks.png`. Crop private paths and unrelated tabs. Keep any supported sanitized session export in the private 07-Ship folder.
+
+# EFT-027 · Stage 3 Part 6 source checkpoint
+
+13 December 2026 · Pushed [1feef38](https://github.com/Vibush01/EasyFitz/commit/1feef38d99a43ba576e3e5f22565f5d848333e3f) to GitHub main at the owner’s request. Both `git rev-parse HEAD` and `git ls-remote origin refs/heads/main` returned `1feef38d99a43ba576e3e5f22565f5d848333e3f`. The tree was clean immediately after the push.
+
+The checkpoint includes the API review, membership flows, tests, setup, screenshots and earlier delivery record. All 40 changed files passed the staged diff check. A scan of 110 indexed files found no matches for the checked credential and private path patterns. The private environment file and login sheet remained ignored. Type checks, 34 API tests, the build and 15 Chrome tests passed before publication. Replay the disposable demo using `npm ci` and `npm run dev:demo`. Part 7 is subsequent local work.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Capture the GitHub commit page as `EasyFitTrack/Codex-Evidence/07-Ship/EFT-027-checkpoint.png`.
+- [ ] Save the pre-push totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-027-checks.png`. Crop private paths and tabs. Keep any supported sanitized export in the private 07-Ship folder.

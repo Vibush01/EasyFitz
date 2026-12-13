@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-13 · Stage 3, Part 7
+
+- Added a searchable exercise library, quick logging of reps, optional load and timed sets, and dated personal workout history.
+- Members and trainers share their own saved workouts without needing gym access. Repeating a failed save with the same request key preserves a single record.
+
 ## 2026-12-13 · Stage 3, Part 6
 
 - Added membership requests, owner decisions and full offline payment confirmation. Members and trainers can view access dates and history across multiple gyms.

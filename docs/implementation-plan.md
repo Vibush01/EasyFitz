@@ -1,6 +1,6 @@
 # Competition build plan
 
-**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–6 individually. Review the membership demo before Part 7.
+**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–7 individually. Review the workout demo and food data plan before Part 8.
 
 ## Part 1 · Foundation
 
@@ -54,6 +54,10 @@ Implemented the search and plan inspection portion of J4 on 13 December 2026. [F
 ## Part 6 · Memberships
 
 Implemented J4 and J5 in the disposable demo on 13 December 2026. [Membership checks](foundation-walkthrough.md#check-part-6-in-a-browser) cover owner approval, offline payment, demo history and renewal. The API uses a snapshot of the selected plan, a unique open membership per person and gym, and an exclusive end instant. Chat and ticket access remain separate future features.
+
+## Part 7 · Personal workouts
+
+[Quick logging and history](foundation-walkthrough.md#check-part-7-in-a-browser) now cover the workout portion of J1. Both personal views use one account-scoped history. The 18-entry library is a shared constant so the same exercise identifiers work on a fresh demo and no separate exercise import is required. Each MongoDB session retains the exercise labels and measurements used at save time. Templates, custom exercises and streaks remain outside this part.
 
 ## Parts 2–10 · Incremental delivery
 

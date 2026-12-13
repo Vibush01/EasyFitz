@@ -1,3 +1,4 @@
+import { workoutRoutes } from '../workouts/routes.js'
 import { membershipRoutes } from '../memberships/routes.js'
 import { gymRoutes } from '../gyms/routes.js'
 import express from 'express'
@@ -88,6 +89,7 @@ export function createApi(models: Models, port: number, dev = false, now = () =>
     await destroy(req, res)
     res.sendStatus(204)
   })
+  api.use(workoutRoutes(models, signedIn, now))
   api.use(membershipRoutes(models, signedIn, now))
   api.use('/me', signedIn, profileRoutes(models))
   api.use(gymRoutes(models, signedIn))

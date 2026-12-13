@@ -21,5 +21,7 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-024 | No separate recommendation | Publish the previously authorized project work. | Unknown / unknown |
 | EFT-025 | High reasoning | Review scope checks, transitions and payment retries. | Unknown / unknown |
 | EFT-026 | High reasoning | Review payment races, ownership, duplicate trials and calendar boundaries. | Unknown / unknown |
+| EFT-027 | No separate recommendation | Publish the reviewed membership checkpoint. | Unknown / unknown |
+| EFT-028 | High reasoning | Check privacy, duplicate writes and measurement validation. | Unknown / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

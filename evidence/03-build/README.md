@@ -82,3 +82,14 @@ Chrome captures show the [owner recording a payment](EFT-026-payment.png) and [a
 
 - [ ] Save the task, owner decisions, outcome and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-026-memberships.png`.
 - [ ] Capture the test totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-026-results.png`. Exclude paths, credentials, network details and private tabs. Keep any supported sanitized session export in the private 03-Build folder.
+
+# EFT-028 · Personal workouts · 13 December 2026
+
+Members and trainers log sessions from **My workouts**. The [editor](../../apps/web/src/features/workouts/Workouts.tsx) supports reps with optional kg and timed sets in seconds. The shared catalogue supplies 18 exercises. The [API](../../apps/api/src/modules/workouts/routes.ts) validates entries and stores exercise snapshots with the authenticated account. History uses completion time and stays available without a gym.
+
+Chrome captures show a [trainer logging a mixed workout](EFT-028-workout.png) and the [same account’s member view on mobile](EFT-028-mobile.png) with synthetic activity. See the [walkthrough](../../docs/foundation-walkthrough.md#check-part-7-in-a-browser) and [test record](../04-test/README.md).
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the task request, outcome and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-028-workouts.png`.
+- [ ] Capture passing check totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-028-results.png`. Exclude credentials, personal records, private paths and headers. Save any supported sanitized export privately in 03-Build.

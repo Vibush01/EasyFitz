@@ -1,6 +1,6 @@
 # Backlog and decision queue
 
-The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. Parts 1–6 are complete. Continue with the [development plan](PLANS.md).
+The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. Parts 1–7 are complete. Continue with the [development plan](PLANS.md).
 
 ## Decisions to resolve
 

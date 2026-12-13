@@ -21,3 +21,5 @@
 | EFT-024 | Git, npm and Playwright | Checked staged content, repeated local tests and verified GitHub main. |
 | EFT-025 | Express route inspection, Supertest and Vitest | Checked error responses, caching and session headers against the contract. |
 | EFT-026 | TypeScript, MongoDB, Supertest, Playwright and screenshot review | Exercised concurrent writes, a controlled expiry clock, separate browser sessions and trainer access. Verified a live local preview. |
+| EFT-027 | Git, npm and Chrome | Repeated checks, excluded private files and verified publication of Part 6. |
+| EFT-028 | Shared Zod schemas, MongoDB, React, Supertest and Chrome | Checked workout privacy, stable history, retries after response loss, navigation and responsive layout. |

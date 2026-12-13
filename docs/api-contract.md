@@ -4,12 +4,12 @@
 
 | Journey | Implemented through Stage 3 Part 6 | Proposed for later parts |
 | --- | --- | --- |
-| J1 | Identity, goals, training preferences and trainer profile | Workouts, weight, manual targets and meals |
+| J1 | Identity, goals, preferences, trainer profile and workouts | Weight, manual targets and meals |
 | J2–J3 | Gym drafts, plans, submission, review, rejection, correction and publication | No additional routes for the core verification flow |
 | J4–J5 | Discovery, plan requests, decisions, full payment, activation and expiry | No further routes for the core membership flow |
 | J6 | Trainer profile and account switching | Vacancies, applications and hiring decisions |
 
-The implemented sections cover 28 method and path pairs including the probes. The sections marked **Proposed** describe design choices for review. No workout, nutrition or hiring action should be presented as available until its route is implemented.
+The implemented sections cover 31 method and path pairs including the probes. The sections marked **Proposed** describe design choices for review. No weight, nutrition or hiring action should be presented as available until its route is implemented.
 
 ## Request and response rules
 
@@ -17,7 +17,7 @@ The implemented sections cover 28 method and path pairs including the probes. Th
 - Use Zod to reject unknown body keys, invalid IDs, unexpected query operators and out-of-range values. Responses expose opaque string IDs and UTC timestamps. Use integer paise for INR. A date-only filter covers a local calendar day in Asia/Kolkata for the demo.
 - Return the documented object or `{items, nextCursor}` for lists, with 20 items by default and a limit of 50. Order by a deterministic key with ID as a tie-breaker. Return 200 for reads and successful changes, 201 for creation, 204 for logout. Use `Cache-Control: no-store` on private responses.
 - Send write bodies as JSON. The [router](../apps/api/src/modules/identity/routes.ts) checks the session origin and token before parsing the body. Invalid write credentials can therefore return 403 before validation. The JSON parser has an 8 KiB limit.
-- Current paged endpoints accept `limit` (1–50) and `cursor` (a 24-digit hexadecimal ID). Results are in ascending ID order. Keep the same filters when sending the returned cursor. A null `nextCursor` ends the list.
+- Gym and membership lists accept `limit` (1–50) and `cursor` (a 24-digit hexadecimal ID). Results are in ascending ID order. Keep the same filters when sending the returned cursor. A null `nextCursor` ends the list.
 - Every owner path checks current ownership of **that** gym before loading child records by both ID and gym. Public listings use an allowlist. Health fields, private verification notes and login data stay outside business and directory responses.
 
 ### Errors and recovery
@@ -148,16 +148,38 @@ Use Asia/Kolkata for calendar rules and UTC for stored instants. For a 30-day te
 
 The owner queue accepts `status` of `requested`, `awaitingPayment`, `active`, `expired` or `rejected`. Active and expired filters evaluate the clock at read time. Personal and owner views include `id`, `gymId`, `gymName`, `plan`, `requestedAt`, `status` and the server’s `access` decision. When available they include `decidedAt`, `startsAt`, `endsAt` and `payment` with the confirmed terms and timestamp. Only owners receive `memberName`. The [routes](../apps/api/src/modules/memberships/routes.ts) use the [shared inputs](../packages/profiles/gyms.ts).
 
-## Personal fitness and nutrition · Proposed · J1
+## Personal workouts · Implemented · J1
 
 | Method and path | Access and input | Success result |
 | --- | --- | --- |
-| GET /exercises | Signed in, optional search term | Exercise IDs, names and tracking type |
+| GET /exercises | Personal account, optional literal search term `q` | Exercise IDs, names and tracking type |
 | POST /me/workouts | Personal account, performedAt, exercises with IDs and sets | Saved session. Accept positive reps with optional nonnegative kg or positive duration in seconds according to exercise type. |
 | GET /me/workouts | Personal account | Own dated workout history with recorded sets |
+The [workout routes](../apps/api/src/modules/workouts/routes.ts) use the session user for every lookup. No membership or gym grant is required. Administrators receive 403. Owners and trainers have only their own personal records. Query or body fields that try to specify an account are rejected.
+
+- The [shared library](../packages/profiles/workouts.ts) supplies 18 exercise IDs. The API applies case-insensitive substring matching to the exercise name. The UI also ignores spaces and hyphens. Both list routes support `limit` (default 20, maximum 50) and the returned `cursor`. The exercise cursor is a library ID. History is newest first by performance time, then descending ID. The history cursor must identify a workout belonging to the current account.
+- Submit a completed ISO timestamp with time zone and 1–12 different exercises. Each has 1–20 sets, up to 60 sets in total. Repetition sets take 1–10,000 whole reps and optionally 0–10,000 kg. Timed sets take 1–86,400 whole seconds. These are demo input limits. Unknown IDs, future times, extra fields and mixed measurement types return 422.
+- The server snapshots the exercise ID, name, tracking type and sets. It returns only `id`, `performedAt` and `exercises`. The editor sends a UUID `Idempotency-Key` for each new draft. The first save returns 201. Repeating the same session with the same key returns 200 and its original ID. A different payload under the same account and key returns 409.
+
+Example body for `POST /api/v1/me/workouts`
+
+```json
+{
+  "performedAt": "2026-12-12T12:30:00+05:30",
+  "exercises": [
+    { "exerciseId": "squat", "sets": [{ "reps": 12 }, { "reps": 8, "kg": 12.5 }] },
+    { "exerciseId": "plank", "sets": [{ "seconds": 45 }] }
+  ]
+}
+```
+
+## Weight and nutrition · Proposed · J1
+
+| Method and path | Access and input | Success result |
+| --- | --- | --- |
 | POST /me/weights | Personal account, measuredAt and positive kg | Own dated measurement |
 | GET /me/weights | Personal account | Own measurements for chart and table |
-| GET /foods | Signed in, optional search term | Food IDs, source, nutrient basis and supported units |
+| GET /foods | Personal account, optional literal search term `q` | Food IDs, source, nutrient basis and supported units |
 | POST /me/meals | Personal account, foodId, positive quantity, unit, category and eatenAt | Entry with a source and nutrient snapshot. Reject unsupported conversions. |
 | PUT /me/nutrition/targets | Personal account, manual daily calories and protein, carbohydrate and fat amounts in grams | Replace that user’s daily targets. Require finite nonnegative quantities and reject user IDs or calculated recommendations. |
 | GET /me/nutrition | Personal account, date | Day's entries, calories, protein, carbohydrates and fat totals, and current manual targets |

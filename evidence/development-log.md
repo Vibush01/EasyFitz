@@ -204,3 +204,13 @@ The owner subsequently authorized pushing the checkpoint. `git push --set-upstre
 - Built the [J4–J5 flow](../docs/api-contract.md#request-decision-and-payment) using the shared gym plan schema, scoped membership APIs, owner and personal screens, and seven disposable examples. Used explicit server-side dates, unique indexes and conditional updates instead of a scheduled expiry job. Treated zero-priced plans as trials and kept owners from requesting their own gym.
 - Added a disposable development command. Preserved the existing dev process, private settings and external database. Used a separate compiled local preview. Ran type checking, API tests, browser tests, a live sign-in check and screenshot review. [Results and fixes](04-test/README.md) include the initial failures.
 - Updated the project status, API and file guide. The next build part is workouts. No commit, deployment, paid integration or external data import for this task.
+
+## EFT-027 · Publish Stage 3 Part 6
+
+13 December 2026 · Codex IDE · Owner request “commit and push and start with next part”. Checked origin, staged paths, private exclusions, credential patterns and `git diff --cached --check`. Repeated type checking, API tests, build and Chrome tests. Committed and pushed to main, verified the [GitHub revision](07-ship/README.md) and confirmed a clean tree.
+
+## EFT-028 · Stage 3 Part 7 personal workouts
+
+13 December 2026 · Codex IDE · Continued the same request using the next item in the [build plan](../docs/implementation-plan.md). Implemented shared exercise rules, embedded workout snapshots, three protected API routes, a responsive personal editor and dated history. Chose an in-code catalogue for the fixed demo library. Used IST for entry and display, UTC for storage and one save key per draft. Kept templates, streaks, nutrition and weight charts outside this part.
+
+Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --check`. Reviewed the [Chrome captures](03-build/README.md), corrected the exercise picker timing and repeated the [browser suite](04-test/README.md). Started an isolated compiled preview on port 3019. No external data import, deployment or commit of Part 7.

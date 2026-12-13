@@ -2,7 +2,7 @@
 
 EasyFitTrack connects personal fitness tracking, gym discovery, membership management and trainer hiring. People can track workouts at home, join a gym or become a trainer without losing their history. One owner can operate multiple independent gyms and branches.
 
-**Stage 3 · Part 6 complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments.
+**Stage 3 · Part 7 complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts at home or at the gym.
 
 ![EasyFitTrack desktop preview](evidence/03-build/EFT-016-desktop.png)
 
@@ -55,6 +55,12 @@ The default demo starts a disposable single-member MongoDB 8.2.11 replica set on
 2. In a separate private window use **Gym owner → owner1 → Memberships**. Select **Requested**, find Vani Jain, and confirm approval. Select **Awaiting payment**, then **Record payment** for Vani.
 3. Try ₹1,199.99 to see the shortfall error. Enter ₹1,200, select UPI and confirm. Only record fictional offline payments. Refresh memberships in the member window to see the active dates.
 4. Try member4 for simultaneous memberships, trainer1 for personal access, or member5 for expired history. See [Part 6 checks](docs/foundation-walkthrough.md#check-part-6-in-a-browser) for free trials and renewals.
+
+### Try workouts
+
+1. Sign in as **member1** or **trainer2**. Select **My workouts → Log workout**. Use fictional activity for the demo.
+2. Search for **Squat**, enter reps and optionally kg. **Add set** copies the previous set for editing. Use **Add exercise** to add **Plank** and record seconds.
+3. Choose **Save workout**. Refresh and check the date and sets in **My workouts**. Trainers can switch to Member and open the same history. No gym membership is required. [Full walkthrough](docs/foundation-walkthrough.md#check-part-7-in-a-browser)
 
 For a built local preview run `npm run build` and then `npm start`. Open [the Express origin](http://127.0.0.1:3001/). Keep development dependencies installed for disposable MongoDB. Stop the dev server first if using the same API port.
 

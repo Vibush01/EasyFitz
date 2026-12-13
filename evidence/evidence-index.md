@@ -24,5 +24,7 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-024 | Ship | [GitHub publication](07-ship/README.md) | Verified Part 5 revision and checks |
 | EFT-025 | Plan and test | [API contract](../docs/api-contract.md), [checks](04-test/README.md), [status](../PLANS.md#eight-stage-status) | Current and proposed routes across six journeys |
 | EFT-026 | Build and test | [Membership demo](03-build/README.md), [checks](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md#check-part-6-in-a-browser) | J4–J5, full offline payment, trials and expiry |
+| EFT-027 | Ship | [Part 6 checkpoint](07-ship/README.md) | GitHub publication and verification |
+| EFT-028 | Build and test | [Workout screens](03-build/README.md), [tests](04-test/README.md), [file guide](../docs/foundation-walkthrough.md#check-part-7-in-a-browser) | Personal J1 workout logging, private history and retries |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

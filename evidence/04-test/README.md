@@ -102,3 +102,15 @@ The first 24 API tests passed. Diff review showed the owner list had also inheri
 | Local compiled demo | Launched in demo mode on port 3018. Chrome verified two active gyms for member4 and signed out. No external import or real payment. |
 
 The first browser run passed 13 of 14 checks. A partial “Member” match also selected “My memberships”. The role switch now uses an exact link name. The first screenshot showed a stale amount warning after correction. The shared form now clears it on input and the browser test checks that behavior. The final run includes an additional free-trial journey. The new combined development script passed a syntax check. The existing Vite server occupied port 5173, so the live check used the compiled preview.
+
+# EFT-028 · Personal workouts · 13 December 2026
+
+| Check | Observed result |
+| --- | --- |
+| `npm run typecheck` | Passed for web, API and shared validation. |
+| `npm test` | 39 passed. [Workout tests](../../apps/api/tests/workouts.test.ts) cover account isolation, logging after membership expiry, unknown exercises, incompatible measurements, invalid dates, retries and stable ordering of tied or backdated sessions. |
+| `npm run test:e2e` | Build and 17 Chrome tests passed. [Personal journeys](../../tests/e2e/profiles.spec.ts) covered exercise search, adding and removing sets, role switching, refresh, cancellation and mobile layout. A simulated lost response after a successful save produced a single record on retry. |
+
+The first Chrome run passed 16 of 17 tests. Keyboard selection of a second exercise timed out. The editor now loads the catalogue once per draft and shows search after it loads. The test checks the matching option before pressing Enter. The final run passed both workout journeys.
+
+A live Chrome check on the local compiled demo at port 3019 opened the timed exercise editor as trainer2, cancelled the draft and signed out.

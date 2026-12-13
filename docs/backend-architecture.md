@@ -53,7 +53,7 @@ These collection names and indexes are proposals. Use a gym as the tenant, with 
 | `gyms`, `gymVerifications` | Public listing fields and private drafts. Private review evidence and decision history belong to the gym. | Search verified listings by normalized area. Review queue by status and submission time. |
 | `membershipPlans`, `memberships` | Plans scoped to a gym. One membership record follows the request from review through payment and activation, with a price and duration snapshot. | Gym and status for owner queues. User and creation time for history. Partial unique constraint on open or current records per gym and member, subject to the overlap policy below. |
 | `vacancies`, `applications` | Vacancies scoped to a verified gym. Applications scoped to the applicant and the vacancy's gym. | Unique vacancy and applicant pair. Owner queue by gym and vacancy. |
-| `exercises`, `workouts`, `weightEntries` | Curated exercises. User-owned dated logs, with bounded exercise sets embedded in each workout. | User and date for logs and progress. |
+| `exercises`, `workouts`, `weightEntries` | Part 7 uses a small read-only exercise catalogue in the shared package. MongoDB stores personal dated workouts with bounded sets and exercise snapshots. Weight entries follow in Part 8. | User and date for logs and progress. |
 | `foods`, `mealEntries` | Traceable foods and per-user dated meal entries. Keep the consumed quantity, unit and nutrient snapshot in the log. | User and date for summaries. Food search by normalized name. |
 
 ### Relationships and ownership
