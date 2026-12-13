@@ -11,7 +11,7 @@
 | Forms and validation | React Hook Form and Zod | [ADR 0002](decisions/0002-frontend.md) |
 | Initial state and API requests | Local React state, Context and Fetch. Revisit TanStack Query as needed. | [ADR 0002](decisions/0002-frontend.md) |
 
-No packages, accounts, services or deployment have been set up. Verify versions, compatibility, provider terms and costs before adoption.
+Part 1 dependencies and setup are recorded in the [root workspace](../package.json) and [setup guide](../README.md). Part 2 uses Node’s built-in Argon2id, express-session and connect-mongo. Part 3 uses React Hook Form and a shared Zod workspace for profile input.
 
 ## Backend approved on 13 December 2026
 
@@ -21,7 +21,7 @@ Use one modular Express API on the same origin as the React app. Organize `apps/
 
 | Concern | Starting proposal | Decision or cost to check |
 | --- | --- | --- |
-| Identity | Check session library compatibility and the isolated reviewer provisioning flow. | Test revocation, timeout, CSRF and workspace isolation. |
+| Identity | Local session and reviewer checks passed. | Review HTTPS, shared rate limits, recovery and MFA before real users. |
 | Location | Start with area filters. Consider GeoJSON and geospatial indexes for distance search. | Coordinate provenance, geocoding cost and consent. |
 | API and logs | Consider REST with OpenAPI and structured logs with explicit redaction. | Keep contracts close to validation and keep tokens, private bodies and documents out of logs. |
 | Testing and CI | Evaluate Vitest, API integration tests with Supertest, isolated MongoDB fixtures and Playwright for six journeys. Add a type-check, test and build workflow once real commands exist. | Balance realistic database tests and browser coverage against fixture maintenance and CI time. |

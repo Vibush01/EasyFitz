@@ -1,8 +1,10 @@
-# Competition build plan for owner approval
+# Competition build plan
 
-**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The first build authorization covers Part 1. Review the result before starting Part 2.
+**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–4 individually. Review the verification milestone before Part 5.
 
 ## Part 1 · Foundation
+
+Completed on 13 December 2026. See the [build record](../evidence/03-build/README.md) and [test results](../evidence/04-test/README.md).
 
 **Demonstration** — Start both apps from a clean checkout, open the responsive EasyFitTrack shell, switch between dark and light themes, and see the API's readiness change when the local demo database connects. This gives us a way to distinguish a frontend routing issue from a database startup failure before adding login.
 
@@ -32,6 +34,18 @@ The first screen is a compact demo start page. Put the brand, demo indicator and
 | Reviewer workspace | Open a submitted gym revision | Evidence, approve or reject, required rejection reason |
 
 Use a single-column layout on narrow screens and a rail with a content area on wide screens. Keep the active gym visible throughout owner actions. Use black surfaces and neon green accents in dark mode, light surfaces and darker green text in light mode. Pair status colors with words. Check focus order, validation messages, zoom and reduced motion. On workspace change, cancel pending requests and clear private view state before loading the selected scope.
+
+## Part 2 · Identity
+
+Completed for the local competition demo on 13 December 2026. See the [sign-in checks](foundation-walkthrough.md) and [test record](../evidence/04-test/README.md). Only demo identities are imported at this milestone. The two gym access fixtures exist solely in integration tests. Part 3 replaced the initial trainer view flag with an editable trainer profile.
+
+## Part 3 · Profiles
+
+Completed for the local demo on 13 December 2026. The onboarding forms collect goals, training preferences and optional equipment. The trainer profile controls the trainer view. The [walkthrough](foundation-walkthrough.md) covers editing and switching. No owner grants, memberships or verification rights follow from these choices.
+
+## Part 4 · Gym verification
+
+Implemented the local J2 and J3 demo journeys on 13 December 2026. The [walkthrough](foundation-walkthrough.md) covers independent owner workspaces, membership plans, private review snapshots, rejection, resubmission and the public listing. The current directory API lists approved snapshots. Search and filtering are Part 5.
 
 ## Parts 2–10 · Incremental delivery
 

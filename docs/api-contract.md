@@ -12,6 +12,8 @@
 
 ## Foundation and profiles · J1, J2, J6
 
+Part 2 implements both health checks and the six auth routes below. Part 3 adds the four profile routes below. Manual nutrition targets are deferred to Part 8. Registration accepts only `name` (2–60 characters), `email` (normalized, ending in .test) and `password` (12–128 characters). Login and registration share limits of eight attempts per normalized email and 60 per IP in one minute, local to one server. The local session expires after 30 minutes idle or 12 hours total. Protected reads also return the current CSRF token in the X-CSRF-Token response header for logout.
+
 | Method and path | Access and input | Success result |
 | --- | --- | --- |
 | GET /health/live | Public, root path | Process status |
@@ -20,13 +22,25 @@
 | POST /auth/register | Synthetic name, email and password. Reserve roster IDs for the importer. | Personal account ID. Sign in next. |
 | POST /auth/login | Email, password | Rotate session. Return ID, display name, available views and renewed CSRF token. |
 | GET /auth/me | Signed in | Current identity and available views, including authorized gym IDs |
+| GET /auth/workspaces/{view} | Signed in with that view | Same identity as /auth/me. Other views return 403. Business records require an independent grant. |
 | POST /auth/logout | Signed in | Destroy session and clear cookie |
-| GET /me/profile | Personal account | Private fitness preferences and manual nutrition targets |
-| PATCH /me/profile | Goals, primary goal, experience, training setting, gym intent, area, preferred radius in km and manual targets as applicable | Saved profile. Primary goal belongs to the selected goals. Clear inactive location preferences when opting out. |
-| GET /me/trainer | Personal account | Own professional profile, including read-only verification status |
-| PUT /me/trainer | Professional summary, experience and specializations | Create or replace own editable trainer fields. Preserve verification and existing member history. |
+| GET /me/profile | Personal account | Fitness preferences or null before setup |
+| PATCH /me/profile | Personal account. Validated partial update, complete preferences on first save | Saved profile. Primary goal belongs to the selected goals. Clear inactive location preferences when opting out. |
+| GET /me/trainer | Personal account | Own professional profile, including read-only verification status, or null |
+| PUT /me/trainer | Professional summary, experience, specializations and optional gym job interest | Create or replace own editable trainer fields. Preserve verification and existing member history. |
+
+The [shared schema](../packages/profiles/index.ts) defines the accepted options. Both forms use the current session identity. Administrators receive 403. Query parameters, identity overrides, role fields and verification input are rejected. Profile responses exclude login details and internal identifiers.
+
+- Fitness preferences include `goals`, `primaryGoal`, `experience`, `setting`, optional `equipment` and `gymIntent`. Only Find a gym uses `area` (2–80 characters) and `radiusKm` (whole kilometres from 1 to 100). Other choices remove both fields on save. A membership answer records a preference only.
+- Trainer input includes `summary` (10–400 characters), `yearsExperience` (whole years from 0 to 80), `specializations` and `seekingGymWork` (defaults to false). Creation returns 201 and edits return 200. A unique user reference prevents duplicate profiles. Verification defaults to false and edits preserve it.
 
 ## Gyms and verification · J2, J3, J4
+
+Part 4 implements these routes with an unfiltered public collection. Discovery filters follow in Part 5. The UI sends a unique Idempotency-Key per new gym form, scoped to the signed-in account. Retrying a creation with the same key and details returns the existing gym. Owner lists and review queues accept cursor and limit. The queue status filter accepts pending, approved or rejected.
+
+All owner writes on existing gyms include the displayed integer `revision`. New plans accept `durationUnit` of days (3–365) or months (1–12), a whole `durationValue`, a title and an integer `pricePaise` from 0 to 100,000,000. The zero price represents a free plan. Plans are embedded in each draft and frozen with its review snapshot. A gym needs one plan to submit. See the [input definitions](../packages/profiles/gyms.ts).
+
+Evidence uses `evidenceType` of `reference` or `siteCheck` with an `evidence` string. Use DEMO- followed by 2–40 uppercase letters, digits or hyphens, or a 10–400 character fictional visit note. The review detail endpoint restricts this information to reviewers. Decisions accept `approve` or `reject` and the submitted revision. Rejection requires a reason and advances the draft revision to allow a corrected submission. A second decision returns 409.
 
 | Method and path | Access and input | Success result |
 | --- | --- | --- |

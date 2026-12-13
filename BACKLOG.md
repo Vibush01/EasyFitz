@@ -1,14 +1,14 @@
 # Backlog and decision queue
 
-The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. All implementation is pending. Work through the [development plan](PLANS.md) first.
+The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. Parts 1–4 are complete. Continue with the [development plan](PLANS.md).
 
 ## Decisions to resolve
 
 | ID | Decision and impact | Resolve by |
 | --- | --- | --- |
 | Q1 | The owner targets 9–10 January 2027 or earlier. Verify the official cutoff separately, confirm holiday availability and agree how to handle overruns. Protect the eight-day reserve. | Before locking the schedule |
-| Q2 | The owner approved the [backend architecture](docs/backend-architecture.md). Review the [build plan](docs/implementation-plan.md) and local database setup. | Before Part 1 |
-| Q3 | Use fictional trainer verification flags for the demo eligibility checks. Choose fictional gym evidence for the review flow. Before real onboarding, resolve evidence retention, deletion, alternative verification and disputes. | Before gym verification and recruitment |
+| Q2 | Part 3 uses a Train or Coach choice, one personal identity and editable profiles. Review real-user recovery, administrator MFA and production session settings separately. | Before any public rollout |
+| Q3 | Use fictional trainer verification flags for the demo eligibility checks. The local review flow accepts fictional references or site-check notes. Before real onboarding, resolve evidence retention, deletion, alternative verification and disputes. | Before real onboarding |
 | Q4 | Decide MVP area search and distance semantics, coordinate sourcing, location consent and public address visibility. | Before discovery |
 | Q5 | Agree time zones, month boundaries, free trials, renewal overlap, refunds and audit fields. Decide which records qualify as payment evidence. | Before membership work |
 | Q6 | Choose a traceable food source, serving rules and reviewed target calculations. Clarify nutrition streak tolerances, planned rest days and injury breaks. | Before nutrition and streaks |

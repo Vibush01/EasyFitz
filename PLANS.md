@@ -2,15 +2,15 @@
 
 ## Resume here
 
-**Stage 2, technical planning.** The owner approved the [competition priorities](docs/product/mvp-scope.md), documentation and evidence initialization, AGENTS.md and [TypeScript on MERN](docs/decisions/0001-mern-typescript.md) on 12 December 2026. The first discovery record reflects the owner's input. External validation is still open.
+**Stage 3 · Part 4 complete on 13 December 2026.** Gym drafts, plan creation, tenant access and review decisions passed [22 API tests and ten browser checks](evidence/04-test/README.md) including earlier regressions. Review the [local demo](README.md) before Part 5. External product validation remains open.
 
 **Frontend decision** — The owner approved the [frontend stack](docs/decisions/0002-frontend.md), including React Router, React Hook Form, Zod and the initial React state, Context and Fetch approach.
 
-**Release mode** — On 13 December the owner chose a synthetic competition demo with multiple accounts for each role and multiple gyms. The [demo roster and walkthrough](docs/demo/README.md) are ready for implementation. Include provisioning and sign-in checks in the identity milestone, then add linked gym, membership and hiring records as those modules land.
+**Release mode** — On 13 December the owner chose a synthetic competition demo with multiple accounts for each role and multiple gyms. The [demo roster and walkthrough](docs/demo/README.md) now support all 15 sign-ins. All four gyms, plans and review states are seeded. Membership and hiring records follow in their respective modules.
 
 **Backend approved on 13 December 2026** — Use a [same-origin modular Express API](docs/backend-architecture.md), npm workspaces, Mongoose and MongoDB-backed sessions with email and Argon2id password authentication.
 
-**Next decision** — Owner approval of the [implementation plan and Part 1 dependencies](docs/implementation-plan.md), including a disposable local MongoDB replica set, is pending. Read the [API contract](docs/api-contract.md) before building. Begin with the foundation only after approval. Request approval for future commits and pushes under the project instructions.
+**Next decision** — Review Part 4 before starting discovery. Resolve Q4 on area search, pricing filters and the role of saved distance preferences. The remaining parts have 32 estimated development hours. Preserve the eight-day testing reserve. Request authorization before commits and pushes.
 
 ## Planning sessions
 
@@ -23,7 +23,7 @@
 | 2.5 | Role navigation, themes and accessibility | Screen behavior proposed for incremental design review |
 | 2.6 | API contracts, validation, error handling and transitions | Six-journey contract drafted |
 | 2.7 | Tests, release, recovery and CI | Local demo and checks proposed |
-| 2.8 | Acceptance criteria, estimates and dependencies | Implementation approval pending |
+| 2.8 | Acceptance criteria, estimates and dependencies | Owner requested Stage 3 Parts 1–4 on 13 December. Later parts remain incremental. |
 
 ## Working calendar · 12 December 2026 to 10 January 2027
 

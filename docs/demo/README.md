@@ -1,6 +1,6 @@
 # Synthetic competition demo
 
-**Owner decision · 13 December 2026** — Use fictional people and businesses throughout the competition release. The [roster](roster.json) is prepared input for future database setup. Sign-in will be available after the identity module and demo seeding are implemented.
+**Owner decision · 13 December 2026** — Use fictional people and businesses throughout the competition release. The local server imports the 15 [roster](roster.json) identities on startup. Open a workspace card, select the email and use the matching password in the Git-ignored `private/demo-logins.csv`. Profiles, gym setup and reviews work locally. Membership processing and hiring are future scenarios.
 
 ## Who to sign in as
 
@@ -9,7 +9,7 @@ Each account uses its ID followed by `@easyfit.test`. For example, the first own
 | Login IDs | Starting scenario |
 | --- | --- |
 | admin1, admin2 | Two reviewers with separate audit identities. Both can access the gym queue. Personal fitness logs stay private. |
-| owner1 | Manages verified gym A. Can review requests and confirm full payment. |
+| owner1 | Manages verified gym A. Membership requests and payment confirmation follow in Part 6. |
 | owner2 | Manages verified gym B and pending gym C. Use B to test isolation from A. |
 | owner3 | Manages draft gym D. Can submit it for review. |
 | trainer1, trainer2 | Verified and unverified applicants respectively. Trainer1 also has a personal membership at B. |
@@ -19,7 +19,15 @@ Each account uses its ID followed by `@easyfit.test`. For example, the first own
 | member4 | Simultaneous active memberships at A and B. |
 | member5, member6 | Expired five and twenty days ago. Both lose gym services immediately. Only member5 is within the future chat and ticket window. |
 
-## Demo walkthrough
+## Available profile demo
+
+Start with member1 to edit saved home preferences or member2 for first-time setup. Add a trainer profile, then select Member to see the same fitness preferences. Trainer1 and trainer3 start verified. Trainer2 and trainer4 start unverified. These fictional flags are read-only. Choosing a gym preference or interest in coaching does not create any membership or employment record.
+
+## Available verification demo
+
+The four gyms start with 30-day plans. Lime Yard (₹1,200) and Summit Loop (₹1,500) are verified. Cedar Steps (₹1,100) awaits review. Riverline Studio (₹900) is a private draft. Use owner2 to compare Summit Loop and Cedar Steps. Submit Riverline Studio as owner3 with a fictional DEMO- reference or private site-check notes. Open the review as admin1 in a separate browser session. Reject with feedback and resubmit, or approve and open the public listing from the refreshed owner screen. Subsequent draft edits keep the approved version online.
+
+## Planned demo walkthrough
 
 1. **Verification** — Check that search shows only A and B. Submit D as owner3, approve as admin1 and check that D appears. Use an independent fresh submission for the second reviewer. Reject conflicting second decisions.
 2. **Membership** — As owner1, approve member2. Confirm the full ₹1,200 offline payment for member3. Sign in as member3 to check activation. Repeating confirmation must preserve the original dates. Try accessing this record as owner2 and expect denial.
@@ -28,7 +36,13 @@ Each account uses its ID followed by `@easyfit.test`. For example, the first own
 
 Run the full [six acceptance journeys](../product/user-journeys.md) with fresh synthetic registrations alongside these shortcuts. For the linked registration journey use a new fictional gym and fresh member so earlier walkthroughs cannot pre-complete its steps.
 
-## Provisioning contract for implementation
+## Provisioning and reset
+
+Running `npm run dev` or `npm start` in local demo mode provisions accounts only on a fresh, process-owned replica. Starting with an external URI bypasses all imports. Production mode refuses the disposable demo. A missing login sheet is generated once with owner-only file permissions. A malformed existing sheet stops provisioning without overwriting it. Browser tests use an independent sheet in `private/browser-tests/` and API tests use a temporary directory. Neither belongs in Git.
+
+At this stage, stop the demo and restart it to reset registrations, profile edits, gym changes, reviews and sessions. The private sheet survives. The remaining steps below apply as each feature lands.
+
+## Provisioning contract
 
 - Use a dedicated demo database and explicit operator action. Reject production or unknown targets. Test runs use their own isolated database. Keep signups synthetic, display a demo notice and suppress outbound messaging.
 - Prepare unique random passwords per installation. The local operator file is `private/demo-logins.csv`, excluded from Git. Keep passwords out of public data, logs, screenshots and evidence. Independent installations generate their own copy. Only the isolated demo provisioner can grant the two reviewer identities.

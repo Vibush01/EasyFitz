@@ -1,0 +1,16 @@
+{
+  "name": "@easyfittrack/profiles",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./gyms": "./gyms.ts"
+  },
+  "dependencies": {
+    "zod": "^4.3.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit --module NodeNext --strict --skipLibCheck --target ES2023 index.ts gyms.ts"
+  }
+}

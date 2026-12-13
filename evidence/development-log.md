@@ -121,3 +121,35 @@ The owner subsequently authorized pushing the checkpoint. `git push --set-upstre
 - **Environment** — Used `git status --short --branch`, `cat`, `rg`, `node --version`, `npm --version` and `command -v`. Found Node 24.16.0 and npm 11.13.0. MongoDB and Docker executables were absent from the shell path. Reviewed MongoDB Memory Server setup and USDA FoodData Central documentation. Proposed a disposable local database with a first-use download.
 - **Results** — Inline Node checks passed for 32 Markdown files, 160 local links, 108 requirement IDs, 41 unique planned method/path pairs, six journey references, all ten part estimates, seven demo memberships and two applications. Checked Markdown table structure and ran `git diff --check` successfully. These are documentation and fixture checks. Application behavior awaits implementation.
 - **Manual capture pending** — EasyFitTrack/Codex-Evidence/02-Plan/EFT-015-implementation-review.png. Include architecture approval, the proposed Part 1 checks and the actual model selection if visible. Keep the operator login sheet private.
+
+## EFT-016 · Stage 3, Part 1 foundation
+
+13 December 2026 · Codex IDE session · GPT-6.3 Astra, effort unverified. Owner request recorded in the [build record](03-build/README.md). Objective was a local, testable shell with the approved MERN stack.
+
+- Built root workspace scripts and strict TypeScript configs, apps/web, apps/api, Playwright configuration and tests/e2e. Updated the setup guide, plan, backlog, project instructions, requirement status and evidence. Used role previews so each link has a working destination before authentication.
+- Ran npm install, npm audit fix, npm ls mongodb, npm ci, npm audit, npm run typecheck, npm test, npm run build, npm run test:e2e and npm run dev. See [test outcomes and fixes](04-test/README.md). Saved the three actual browser captures under 03-build.
+- Local demo data is disposable. Account creation, sign-in and tenant authorization are Part 2. Git checkpoint and publication require owner authorization.
+
+## EFT-017 · Stage 3, Part 2 identity
+
+13 December 2026 · Codex IDE session · [Owner request, build and captures](03-build/README.md) · [Test results and fixes](04-test/README.md)
+
+- Reviewed the plan, role matrix, architecture, API contract, demo roster and private sheet structure. Chose Node's built-in Argon2id to avoid another native installation. Installed express-session, connect-mongo and session types after checking peer compatibility. Retained the existing private credentials.
+- Added API identity modules, session middleware, isolated provisioning, protected React screens and test fixtures. Updated the lockfile, server startup, browser configuration, [walkthrough](../docs/foundation-walkthrough.md), setup, API notes, plan, backlog and evidence.
+- Ran npm view, npm install, npm run typecheck, npm test, npm run test:e2e, npm audit, git check-ignore, local HTTP and credential checks and git diff --check. Fixed the logout race. Profile forms and production security remain future work. No commit, push or deployment.
+
+## EFT-018 · Stage 3, Part 3 profiles
+
+13 December 2026 · Codex IDE session · [Request and captures](03-build/README.md) · [Results and fixes](04-test/README.md)
+
+- Reviewed the role matrix, requirements, Part 3 plan, demo boundaries and API contract. Used a shared workspace to keep browser options and backend validation consistent. Chose editable training and coaching flows after sign-in so signup input cannot assign privileges.
+- Changed the API models, importer, access checks and routes. Added profile forms, summaries, shared schemas, React Hook Form, tests and the expanded [file guide](../docs/foundation-walkthrough.md). Updated the setup, milestone, scope notes, API details and evidence.
+- Ran npm install, npm ls, npm run typecheck, npm run build, npm test, npm run test:e2e, a lockfile dry run, npm audit, a development proxy smoke test and git diff --check. Inspected desktop and mobile captures. Local changes remain uncommitted. No deployment.
+
+## EFT-019 · Stage 3, Part 4 gym verification
+
+13 December 2026 · Codex IDE session · [Owner request and captures](03-build/README.md) · [Test record](04-test/README.md)
+
+- Reviewed the J2–J3 contract and implemented fictional references and site-check notes. Membership plans are embedded with listing revisions so approval publishes the exact reviewed terms. Discovery filters and membership actions remain in their planned parts.
+- Updated the shared contract, database setup, importer, identity checks, gym API, account screens, business forms, browser routes, tests, guide and planning records. Moved the earlier synthetic grant test to two accounts without seeded ownership.
+- Ran npm run typecheck, npm test, npm run test:e2e, npm audit, HTTP probes and git diff --check. Inspected Chrome screenshots. No Git checkpoint or deployment.

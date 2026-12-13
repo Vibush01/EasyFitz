@@ -11,5 +11,7 @@
 | EFT-013 | Workspace inspection, documentation lookup and planning | Read the tracked project scope, consulted Express, MongoDB, Mongoose, npm and OWASP guidance, and drafted the backend architecture with proposed boundary tests. |
 | EFT-014 | Data preparation, Node checks and Git ignore inspection | Prepared a synthetic demo roster and checked its links, isolation scenarios and private credential handling. |
 | EFT-015 | Repository review, documentation lookup, contract design and terminal checks | Recorded the architecture approval, mapped workflows to proposed routes and checked the plan against the demo and calendar. |
-
-No application testing, external interviews, pull requests, automation runs or deployment are claimed.
+| EFT-016 | Workspace edits, imagegen, npm, Vitest, Supertest and Playwright | Implemented the responsive shell, connected a replica set, diagnosed driver and shutdown issues, exercised API and browser behavior and captured desktop and mobile views. |
+| EFT-017 | Dependency checks, Node crypto, Vitest, Supertest and Playwright | Verified the private roster without displaying credentials, tested session and gym boundaries and diagnosed mobile logout timing. |
+| EFT-018 | Workspace edits, npm, Vitest, Supertest, Playwright and screenshot review | Shared validation across both apps, tested profile isolation and fixed a stale form warning spotted in a capture. |
+| EFT-019 | TypeScript, MongoDB transactions, Supertest and Chrome | Verified private drafts, repeated creation, concurrent decisions and the public view in a separate browser session. |

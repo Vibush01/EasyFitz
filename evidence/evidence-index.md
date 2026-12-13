@@ -13,5 +13,9 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-013 | Plan | [Backend proposal](../docs/backend-architecture.md), [planning log](development-log.md) | Architecture trade-offs, data ownership and release constraints |
 | EFT-014 | Plan | [Demo walkthrough](../docs/demo/README.md), [roster](../docs/demo/roster.json) | Multi-role demo planning and data checks |
 | EFT-015 | Plan | [Approved architecture](../docs/backend-architecture.md), [API](../docs/api-contract.md), [implementation plan](../docs/implementation-plan.md) | Decisions, engineering scope and acceptance checks |
+| EFT-016 | Build and test | [Foundation and screenshots](03-build/README.md), [test record](04-test/README.md), [setup](../README.md) | First runnable slice, regression tests and debugging |
+| EFT-017 | Build and test | [Identity and screenshots](03-build/README.md), [test record](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md) | Authentication, privacy and tenant isolation |
+| EFT-018 | Build and test | [Profile screens](03-build/README.md), [tests and fixes](04-test/README.md), [file guide](../docs/foundation-walkthrough.md) | Conditional onboarding, identity continuity and regression checks |
+| EFT-019 | Build and test | [Gym workspaces](03-build/README.md), [checks](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md) | J2–J3, scoped access and concurrent review |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

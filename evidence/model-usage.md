@@ -11,5 +11,9 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-013 | GPT-6.3 Astra, high, if available, for architecture review | Evaluate tenant authorization, payment transitions and session behavior together. | GPT-6.2 Sol / unknown |
 | EFT-014 | GPT-6.2 Sol, medium | Design synthetic records and verify references across roles and gyms. | GPT-6.3 Astra / unknown |
 | EFT-015 | GPT-6.3 Astra, high | Review API permissions, concurrent state changes, database relationships and estimates. | GPT-6.3 Astra / unknown |
+| EFT-016 | GPT-6.3 Astra, medium | Integrate two workspaces, database lifecycle and browser tests. | GPT-6.3 Astra / unknown |
+| EFT-017 | GPT-6.3 Astra, high | Review session expiry, synthetic provisioning and tenant boundaries. | Unknown / unknown |
+| EFT-018 | GPT-6.3 Astra, high | Check personal identity, verification and access boundaries across profile changes. | Unknown / unknown |
+| EFT-019 | GPT-6.3 Astra, high | Check isolation, rejected revisions and competing decisions. | GPT-6.3 Astra / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

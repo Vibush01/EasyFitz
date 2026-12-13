@@ -1,0 +1,133 @@
+import { Types } from 'mongoose'
+import { details, planInput } from '@easyfittrack/profiles/gyms'
+import { fitnessSchema, trainerSchema } from '@easyfittrack/profiles'
+import { randomBytes } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { z } from 'zod'
+import type { Models } from '../modules/identity/models.js'
+import { hashPassword } from '../modules/identity/password.js'
+
+const roster = z.object({
+  emailDomain: z.literal('easyfit.test'),
+  accounts: z.array(z.object({
+    id: z.string().regex(/^(admin[12]|owner[1-3]|trainer[1-4]|member[1-6])$/),
+    role: z.enum(['member', 'trainer', 'owner', 'admin']),
+    verified: z.boolean().optional(),
+    name: z.string().regex(/^[a-zA-Z ]+$/),
+  })).length(15),
+})
+const header = 'starting_view,name,email,password'
+const invalid = () => new Error('Check the private demo sheet against the synthetic roster.')
+
+export async function demoAccounts(directory: string) {
+  const source = new URL('../../../../docs/demo/roster.json', import.meta.url)
+  const { accounts, emailDomain } = roster.parse(JSON.parse(await readFile(source, 'utf8')))
+  if (new Set(accounts.map(a => a.id)).size !== accounts.length ||
+    accounts.some(a => !a.id.startsWith(a.role) || (a.role === 'trainer') !== (a.verified !== undefined))) throw invalid()
+
+  const file = join(directory, 'demo-logins.csv')
+  const rows = accounts.map(a => [a.role, a.name, a.id + '@' + emailDomain].join(','))
+  await mkdir(directory, { recursive: true, mode: 0o700 })
+  try {
+    const lines = rows.map(row => row + ',' + randomBytes(24).toString('base64url'))
+    await writeFile(file, [header, ...lines, ''].join('\n'), { flag: 'wx', mode: 0o600 })
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+  }
+  const [columns, ...lines] = (await readFile(file, 'utf8')).trimEnd().split(/\r?\n/)
+  if (columns !== header || lines.length !== rows.length) throw invalid()
+  const passwords = new Set<string>()
+  return accounts.map((account, index) => {
+    const line = lines.find(item => item.startsWith(rows[index] + ','))
+    const password = line?.split(',')[3]
+    if (!password || line?.split(',').length !== 4 || password.length < 12 ||
+        password.length > 128 || passwords.has(password)) throw invalid()
+    passwords.add(password)
+    return { ...account, email: account.id + '@' + emailDomain, password }
+  })
+}
+
+// Called only for a replica created by this process. Never accept an operator-supplied URI.
+export async function provisionDemo(models: Models, directory: string) {
+  const db = models.User.db
+  if (process.env.NODE_ENV === 'production' || db.name !== 'easyfittrack_demo' ||
+      db.host !== '127.0.0.1') throw new Error('Demo provisioning requires an isolated local replica.')
+  const accounts = await demoAccounts(directory)
+  for (const { id, name, email, role, password, verified } of accounts) {
+    if (await models.User.exists({ demoId: id })) continue
+    const passwordHash = await hashPassword(password)
+    await db.transaction(async session => {
+      const reviewer = role === 'admin'
+      const user = new models.User({
+        demoId: id, email, name, passwordHash, reviewer,
+        fitness: id === 'member1' ? fitnessSchema.parse({
+          goals: ['Stay consistent'], primaryGoal: 'Stay consistent', experience: 'Beginner',
+          setting: 'Home', gymIntent: 'No gym needed', equipment: ['Bodyweight'],
+        }) : undefined,
+      })
+      await user.save({ session })
+      if (role === 'trainer') {
+        const details = trainerSchema.parse({
+          summary: 'I coach small groups and help beginners build confidence.',
+          yearsExperience: verified ? 4 : 1, specializations: ['Strength', 'Mobility'],
+          seekingGymWork: true,
+        })
+        await new models.Trainer({ userId: user._id, ...details, verified }).save({ session })
+      }
+      if (reviewer) {
+        await new models.Audit({ event: 'demo-reviewer-created', userId: user._id }).save({ session })
+      }
+    })
+  }
+  await provisionGyms(models)
+}
+
+const businesses = z.object({
+  gyms: z.array(z.object({
+    id: z.string(), name: z.string(), area: z.string(), owner: z.string(),
+    status: z.enum(['verified', 'pending', 'draft']), reviewer: z.string().optional(),
+  })).length(4),
+  plans: z.array(z.object({ id: z.string(), gym: z.string(), days: z.number(), pricePaise: z.number() })).length(4),
+})
+
+async function provisionGyms({ Gym, Grant, Review, User }: Models) {
+  const source = new URL('../../../../docs/demo/roster.json', import.meta.url)
+  const { gyms, plans } = businesses.parse(JSON.parse(await readFile(source, 'utf8')))
+  const users = await User.find({ demoId: { $exists: true } }).select('demoId reviewer').lean()
+  const identities = new Map(users.map(user => [user.demoId, user]))
+  await Gym.db.transaction(async session => {
+    for (const item of gyms) {
+      if (await Gym.exists({ demoId: item.id }).session(session)) continue
+      const owner = identities.get(item.owner)
+      const reviewer = identities.get(item.reviewer)
+      const plan = plans.find(p => p.gym === item.id)
+      const approved = item.status === 'verified'
+      if (!owner || owner.reviewer || !plan || (approved && !reviewer?.reviewer)) {
+        throw new Error('Invalid synthetic gym references.')
+      }
+      const terms = planInput.parse({
+        revision: 1, title: 'Monthly access', durationValue: plan.days, durationUnit: 'days',
+        pricePaise: plan.pricePaise,
+      })
+      const draft = {
+        ...details.parse({ name: item.name, area: item.area,
+          description: 'A neighbourhood gym in ' + item.area + ' with strength equipment and group classes.' }),
+        revision: 1, plans: [{ ...terms, id: new Types.ObjectId().toString() }],
+      }
+      const status = approved ? 'approved' : item.status
+      const gym = await new Gym({
+        demoId: item.id, draft, status, published: approved ? draft : undefined,
+      }).save({ session })
+      await new Grant({ userId: owner._id, gymId: gym._id, active: true }).save({ session })
+      if (status !== 'draft') {
+        const now = new Date()
+        await new Review({
+          gymId: gym._id, revision: 1, snapshot: draft, status,
+          submittedBy: owner._id, submittedAt: now, evidenceType: 'reference', evidence: 'DEMO-GYM-' + item.id,
+          reviewerId: reviewer?._id, decidedAt: approved ? now : undefined,
+        }).save({ session })
+      }
+    }
+  })
+}

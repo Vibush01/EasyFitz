@@ -1,5 +1,61 @@
-# 03-build
+# EFT-016 · Stage 3, Part 1
 
-Collection guidance only. Link the approved slice to a real diff, the files changed, a working path, failure cases and an authorized commit if one exists.
+13 December 2026 · Local foundation · [Plan](../../docs/implementation-plan.md) · [Tests and fixes](../04-test/README.md)
 
-[Evidence index](../evidence-index.md)
+The owner asked “Let start with stage 3 part 1 if stage 1 and 2 completed”. The existing approved architecture, release scope, API proposal and Part 1 plan supported starting the foundation. Part 2 follows owner review.
+
+- The [root workspace](../../package.json) coordinates the two strict TypeScript apps. The [development runner](../../scripts/dev.mjs) starts Vite and Express. The production server serves the built browser files and JSON endpoints on one origin.
+- The [server](../../apps/api/src/server.ts) starts before the database so the [health endpoints](../../apps/api/src/app.ts) can report connection progress. The [database module](../../apps/api/src/db/connection.ts) checks connectivity and cleans up the replica set on shutdown.
+- The [React shell](../../apps/web/src/main.tsx) supports four preview links, keyboard navigation, saved themes and a [connection indicator](../../apps/web/src/app/Connection.tsx). Only synthetic account identifiers appear. Authentication and database provisioning of users belong to Part 2.
+- The hero is an original generated sports image prepared with the imagegen skill and converted to a local JPEG. The mark is a custom SVG. Manrope and Anton ship locally from Fontsource.
+
+## Captured previews
+
+Playwright captured these images from the production build. [Desktop](EFT-016-desktop.png) · [Light theme](EFT-016-light.png) · [Mobile](EFT-016-mobile.png)
+
+## MANUAL EVIDENCE REQUIRED
+
+Save the owner request and response with the actual model setting if visible as EFT-016-foundation.png under EasyFitTrack/Codex-Evidence/03-Build/. Capture the test summary under 04-Test/EFT-016-results.png. Keep a sanitized session export privately where available. The three app images above can be reused.
+
+# EFT-017 · Stage 3, Part 2
+
+13 December 2026 · The owner requested “Lets move to part 2 of stage 3”. The [identity plan](../../docs/implementation-plan.md) covers synthetic sign-in, registration, session protection and tenant isolation fixtures. [Test record](../04-test/README.md)
+
+- The [provisioner](../../apps/api/src/db/demo.ts) checks the private sheet and public roster, imports 15 identities and records both reviewer grants. It runs only for the local disposable replica. Browser tests use independent passwords.
+- The [identity routes](../../apps/api/src/modules/identity/routes.ts) and [middleware](../../apps/api/src/middleware/security.ts) enforce the initial session and access rules. Password hashing uses [Node’s Argon2 API](https://nodejs.org/docs/latest-v24.x/api/crypto.html#cryptoargon2algorithm-parameters-callback) with the 19 MiB, two-pass, one-lane configuration from [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+- [React account screens](../../apps/web/src/features/auth/Account.tsx) use the signed-in identity and permitted views. A demo owner landing screen grants no access to gym data. Gym grants are exercised with test-only records until Part 4.
+- Chrome captures show [desktop sign-in](EFT-017-signin.png) before password entry and [the mobile account](EFT-017-account.png) with a fictional name.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the owner request, completion summary and visible model settings as `EasyFitTrack/Codex-Evidence/03-Build/EFT-017-identity.png`.
+- [ ] Save the passing terminal summaries as `EasyFitTrack/Codex-Evidence/04-Test/EFT-017-results.png`. Crop personal paths and omit request details.
+- [ ] If supported, keep a sanitized session export in the private 03-Build folder. Exclude credentials, cookies, tokens and raw network traffic.
+
+# EFT-018 · Stage 3, Part 3
+
+13 December 2026 · The owner requested “let's continue with the stage 3 part 3”. See the [profile walkthrough](../../docs/foundation-walkthrough.md) and [test record](../04-test/README.md).
+
+- The [forms](../../apps/web/src/features/profiles/Forms.tsx) use React Hook Form and the [shared validation schema](../../packages/profiles/index.ts). The Train or Coach choice selects an onboarding flow after login. It cannot authorize a workspace.
+- The [API](../../apps/api/src/modules/profiles/routes.ts) stores personal preferences separately from professional details. The [access check](../../apps/api/src/modules/identity/access.ts) now looks up the trainer record. The importer creates four trainer profiles with fictional verification flags.
+- Chrome screenshots show [multiple goals](EFT-018-goals.png), [mobile gym preferences](EFT-018-distance.png) and [the trainer workspace](EFT-018-trainer.png). The name, area and coaching details are synthetic.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the request, completion summary and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-018-profiles.png`.
+- [ ] Capture the passing API and Chrome totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-018-results.png`. Crop personal paths.
+- [ ] If available, retain a sanitized session export in the private 03-Build folder. Exclude credentials, raw requests and private account files.
+
+# EFT-019 · Stage 3, Part 4
+
+13 December 2026 · The owner requested “lets start with step 3 part 4”. The [gym workflow](../../docs/foundation-walkthrough.md) implements J2–J3 on the local demo.
+
+- [Gym models](../../apps/api/src/modules/gyms/models.ts) embed the plan terms with the editable and approved listing versions. Separate review records preserve submitted snapshots and private evidence. Only the approved fields reach public visitors.
+- [API routes](../../apps/api/src/modules/gyms/routes.ts) check active gym grants, freeze pending revisions, require independent review and commit the decision with the publication change. The browser sends a creation key to protect retries.
+- Chrome captures show the [owner draft](EFT-019-owner.png), [admin queue](EFT-019-queue.png) and [mobile gym switcher](EFT-019-mobile.png) with fictional data. [Results](../04-test/README.md)
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the owner request, outcome and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-019-verification.png`.
+- [ ] Capture passing totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-019-results.png`. Crop personal paths and private evidence.
+- [ ] Keep a sanitized session export in the private 03-Build folder if available. Exclude credentials, private files, network details and raw verification notes.

@@ -1,0 +1,27 @@
+{
+  "name": "easyfittrack",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "overrides": {
+    "mongodb": "7.9.1"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspaces --if-present",
+    "start": "node apps/api/dist/server.js",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test -w @easyfittrack/api",
+    "test:e2e": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "mongodb-memory-server-core": "^11.0.0"
+  }
+}

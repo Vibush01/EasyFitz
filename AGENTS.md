@@ -11,7 +11,7 @@ The product owner is the sole developer. Work as an engineering partner and ment
 
 ## Approval boundaries
 
-- The competition priorities, frontend choices and [backend architecture](docs/backend-architecture.md) are approved. Review the [API contract](docs/api-contract.md) and [implementation plan](docs/implementation-plan.md). Obtain explicit implementation-plan approval before scaffolding, installing dependencies or writing application code. Check PLANS.md for later approvals and the owner's January 2027 submission target.
+- The competition priorities, frontend choices, [backend architecture](docs/backend-architecture.md) and Part 1 foundation were approved. Review the [API contract](docs/api-contract.md) and [implementation plan](docs/implementation-plan.md). Check PLANS.md for the current review point and the owner's January 2027 submission target.
 - Ask before significant dependency additions, destructive operations, committing, pushing, deploying or incurring costs. Do not silently expand the MVP, change the stack or publish material.
 - For a change request, record purpose, users, value, dependencies, privacy, complexity, deadline impact and suggested release in BACKLOG.md. After approval, update affected requirements, scope, plans, decisions and CHANGELOG.md. Keep IDs stable.
 - Keep unrelated edits separate. Never overwrite personal work, include employer or customer data, or put credentials, unsanitized transcripts, identity documents or health records into public artifacts.
@@ -34,4 +34,4 @@ The product owner is the sole developer. Work as an engineering partner and ment
 - Work through Understand → Plan → Build → Test → Review → Document → Ship → Automate. Use small end-to-end changes. State acceptance criteria, touched files, validation and authorization risks before implementing.
 - Run relevant checks. Test adverse cases such as cross-gym access, invalid input, stale privileges and duplicate actions. Report actual commands, failures, fixes and remaining gaps. Never weaken a valid test to hide a defect.
 - Update the evidence index and task log. At meaningful milestones provide a MANUAL EVIDENCE REQUIRED checklist with screenshot contents, filenames, Drive folder and any supported sanitized export. Never claim a capture, test, deployment, review, interview, score or commit without evidence.
-- There are no approved application commands yet. Add real setup and test instructions to README.md as they become available. Keep product and engineering artifacts in English.
+- See README.md for setup. Run `npm run typecheck`, `npm test` and `npm run test:e2e` for relevant work. Keep product and engineering artifacts in English.

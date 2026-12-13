@@ -1,5 +1,25 @@
 # Change log
 
+## 2026-12-13 · Stage 3, Part 4
+
+- Imported four fictional gyms and their plans. Added gym registration, owner grants, draft editing and independent workspace selection.
+- Added a private review queue, decisions with rejection feedback, resubmission and public approved listings. [Build](evidence/03-build/README.md) · [Checks](evidence/04-test/README.md)
+
+## 2026-12-13 · Stage 3, Part 3
+
+- Added a Train or Coach starting choice, editable personal preferences with conditional location fields and a professional profile with read-only verification. Member and trainer share one identity.
+- Added the shared Zod contract, React Hook Form, four protected endpoints and profile-based trainer access. Seeded a home profile and four fictional trainer profiles. [Build](evidence/03-build/README.md) · [Tests](evidence/04-test/README.md)
+
+## 2026-12-13 · Stage 3, Part 2
+
+- Added synthetic registration, Argon2id password verification, MongoDB sessions, origin and CSRF checks, attempt limits, protected workspaces and logout.
+- Enabled 15 local demo identities, isolated reviewer provisioning and repeatable login checks. Added live ownership checks and two test-only gym fixtures. [Build and screenshots](evidence/03-build/README.md) · [Results](evidence/04-test/README.md)
+
+## 2026-12-13 · Stage 3, Part 1
+
+- Built the React and Express workspaces, responsive light and dark start page, four role previews, live status and retry.
+- Added a disposable MongoDB replica set, explicit external configuration, health checks and six API tests plus three Chrome tests. [Results](evidence/04-test/README.md)
+
 ## 2026-12-13 · Backend approval and build plan
 
 - Recorded approval for the modular same-origin Express API, npm workspaces, Mongoose, Argon2id and MongoDB sessions.

@@ -1,0 +1,20 @@
+const paths = {
+  member: <g transform="rotate(-45 12 12)">
+    <rect x="4" y="5" width="4" height="14" rx="1.5"/>
+    <rect x="16" y="5" width="4" height="14" rx="1.5"/>
+    <path d="M8 12h8M1 9v6m22-6v6M1 12h3m16 0h3"/>
+  </g>,
+  trainer: <><circle cx="12" cy="14" r="7.5"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-3"/></>,
+  owner: <path d="M2 21h20M4 21V5l10-3v19m0-12h6v12M8 8h2m-2 4h2m-2 4h2m9-3h1m-1 4h1"/>,
+  admin: <path d="M12 2c3 2 6 3 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5c2 0 5-1 8-3Zm-3.5 9.5 2.5 2.6 4.7-5"/>,
+  sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></>,
+  moon: <path d="M20.6 14.5A9 9 0 0 1 9.5 3.4 9 9 0 1 0 20.6 14.5Z"/>,
+  arrow: <path d="M5 19 19 5M5 5h14v14"/>,
+  back: <path d="M20 12H4m7-7-7 7 7 7"/>,
+  refresh: <path d="M20 4v6h-6m6 0a8.5 8.5 0 1 0 0 5"/>,
+}
+
+export function Icon({ name, size = 22 }: { name: keyof typeof paths, size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
+}
