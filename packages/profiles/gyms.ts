@@ -40,3 +40,19 @@ export type ReviewSummary = {
   status: 'pending' | 'approved' | 'rejected'
 }
 export type Review = ReviewSummary & z.infer<typeof submission> & { snapshot: Listing, reason?: string }
+
+export const membershipStates = ['requested', 'awaitingPayment', 'active', 'expired', 'rejected'] as const
+export const paymentMethods = ['cash', 'upi', 'card', 'bankTransfer'] as const
+export const membershipRequest = z.strictObject({
+  planId: z.string().regex(/^[a-f0-9]{24}$/i).toLowerCase(), planRevision: revision,
+})
+export const membershipDecision = z.strictObject({ decision: z.enum(['approve', 'reject']) })
+export const paymentInput = z.strictObject({
+  amountPaise: planInput.shape.pricePaise.positive(), method: z.enum(paymentMethods), paymentId: z.uuid(),
+})
+export type MembershipView = {
+  id: string, gymId: string, gymName: string, memberName?: string, plan: Plan,
+  status: typeof membershipStates[number], requestedAt: string, decidedAt?: string,
+  startsAt?: string, endsAt?: string, access: boolean,
+  payment?: z.infer<typeof paymentInput> & { paidAt: string },
+}

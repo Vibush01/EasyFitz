@@ -1,18 +1,48 @@
 # Competition API contract
 
-**For implementation review · 13 December 2026.** The [architecture](backend-architecture.md) defines the trust boundaries. These proposed JSON routes support the [six demo journeys](product/user-journeys.md). All paths below use the prefix `/api/v1`. The two service probes alone use root paths.
+**Stage 2.6 review · 13 December 2026.** The [architecture](backend-architecture.md) defines the trust boundaries. All paths use `/api/v1` except the two root health probes. The [demo journeys](product/user-journeys.md) span both working endpoints and planned work.
+
+| Journey | Implemented through Stage 3 Part 6 | Proposed for later parts |
+| --- | --- | --- |
+| J1 | Identity, goals, training preferences and trainer profile | Workouts, weight, manual targets and meals |
+| J2–J3 | Gym drafts, plans, submission, review, rejection, correction and publication | No additional routes for the core verification flow |
+| J4–J5 | Discovery, plan requests, decisions, full payment, activation and expiry | No further routes for the core membership flow |
+| J6 | Trainer profile and account switching | Vacancies, applications and hiring decisions |
+
+The implemented sections cover 28 method and path pairs including the probes. The sections marked **Proposed** describe design choices for review. No workout, nutrition or hiring action should be presented as available until its route is implemented.
 
 ## Request and response rules
 
 - Use the same-origin session cookie. Fetch a CSRF token before the first write and refresh it on session rotation. Require `X-CSRF-Token` and an allowed origin on all writes, including login. Resolve the caller from the server session. Ignore the currently displayed dashboard when deciding permissions.
 - Use Zod to reject unknown body keys, invalid IDs, unexpected query operators and out-of-range values. Responses expose opaque string IDs and UTC timestamps. Use integer paise for INR. A date-only filter covers a local calendar day in Asia/Kolkata for the demo.
 - Return the documented object or `{items, nextCursor}` for lists, with 20 items by default and a limit of 50. Order by a deterministic key with ID as a tie-breaker. Return 200 for reads and successful changes, 201 for creation, 204 for logout. Use `Cache-Control: no-store` on private responses.
-- Errors use `{error: {code, message, fields?, requestId}}`. Use 400 for malformed input, 401 for missing or expired authentication, 403 for a forbidden action or invalid CSRF token, 404 for absent or out-of-scope objects, 409 for a stale version, duplicate or conflicting transition, 422 for failed value validation and 429 for throttling. Mask unexpected failures behind 500 and the request ID.
+- Send write bodies as JSON. The [router](../apps/api/src/modules/identity/routes.ts) checks the session origin and token before parsing the body. Invalid write credentials can therefore return 403 before validation. The JSON parser has an 8 KiB limit.
+- Current paged endpoints accept `limit` (1–50) and `cursor` (a 24-digit hexadecimal ID). Results are in ascending ID order. Keep the same filters when sending the returned cursor. A null `nextCursor` ends the list.
 - Every owner path checks current ownership of **that** gym before loading child records by both ID and gym. Public listings use an allowlist. Health fields, private verification notes and login data stay outside business and directory responses.
 
-## Foundation and profiles · J1, J2, J6
+### Errors and recovery
 
-Part 2 implements both health checks and the six auth routes below. Part 3 adds the four profile routes below. Manual nutrition targets are deferred to Part 8. Registration accepts only `name` (2–60 characters), `email` (normalized, ending in .test) and `password` (12–128 characters). Login and registration share limits of eight attempts per normalized email and 60 per IP in one minute, local to one server. The local session expires after 30 minutes idle or 12 hours total. Protected reads also return the current CSRF token in the X-CSRF-Token response header for logout.
+API failures return `{error: {code, message, requestId}}`. Treat the code as the machine-readable result. Show the safe message and retain the request ID for support. Never collect cookies, credentials or request bodies in support reports. The readiness probe is separate and returns `{status: "unavailable"}` on 503.
+
+| HTTP | Example codes from the running API | Client response |
+| --- | --- | --- |
+| 400 | `INVALID_BODY` | Correct malformed JSON or reduce its size. |
+| 401 | `INVALID_CREDENTIALS`, `SIGN_IN_REQUIRED` | Correct the sign-in details or start a new session. |
+| 403 | `CSRF`, `SESSION_CHANGED`, `PERSONAL_ONLY`, `FORBIDDEN` | Reload identity for a session change. Hide a forbidden action and never replay it automatically under another identity. |
+| 404 | `NOT_FOUND` | Treat missing and out-of-scope records alike. Return to the authorized list. |
+| 409 | `EMAIL_TAKEN`, `STALE_PROFILE`, `REUSED_KEY`, `CONFLICT` | Resolve the duplicate or reload the current revision. Ask for a new decision before overwriting edits. |
+| 422 | `INVALID_QUERY`, `INVALID_PROFILE`, `INVALID_TRAINER`, `INVALID_INPUT` | Correct the submitted fields. Never let the client set a permission or an ownership field. |
+| 429 | `RATE_LIMIT` | Wait the number of seconds in `Retry-After`. |
+| 500 | `SERVER_ERROR` | Retain the request ID. Check the current record before retrying a write with an uncertain outcome. |
+| 503 | `STARTING` | Wait for `/health/ready` before retrying a read. |
+
+See the [error middleware](../apps/api/src/middleware/security.ts), [foundation tests](../apps/api/tests/foundation.test.ts) and [identity tests](../apps/api/tests/identity.test.ts). The codes above are representative. For example, invalid logout fields also use `INVALID_BODY` with 422.
+
+## Foundation and profiles · Implemented · J1, J2, J6
+
+Part 2 implements both health checks and the six auth routes below. Part 3 adds the four profile routes below. Manual nutrition targets are deferred to Part 8. Registration accepts only `name` (2–60 characters), `email` (normalized, ending in .test) and `password` (12–128 characters). Login and registration share limits of eight attempts per normalized email and 60 per IP in one minute, local to one server. The local session expires after 30 minutes idle or 12 hours total. Only successful `GET /auth/me` and `GET /auth/workspaces/{view}` return the current token in the `X-CSRF-Token` response header. A login returns the rotated token in its JSON body. Use that token for subsequent writes, including logout. A profile read with a supplied stale token returns 403.
+
+For a fresh browser, call `GET /auth/csrf`, keep the session cookie and send the returned token in the header for registration or login. Registration leaves the browser signed out. A successful login replaces the anonymous session. Logout clears the cookie. Failed authentication requires a new sign-in when the session expires or the account loses access.
 
 | Method and path | Access and input | Success result |
 | --- | --- | --- |
@@ -34,7 +64,7 @@ The [shared schema](../packages/profiles/index.ts) defines the accepted options.
 - Fitness preferences include `goals`, `primaryGoal`, `experience`, `setting`, optional `equipment` and `gymIntent`. Only Find a gym uses `area` (2–80 characters) and `radiusKm` (whole kilometres from 1 to 100). Other choices remove both fields on save. A membership answer records a preference only.
 - Trainer input includes `summary` (10–400 characters), `yearsExperience` (whole years from 0 to 80), `specializations` and `seekingGymWork` (defaults to false). Creation returns 201 and edits return 200. A unique user reference prevents duplicate profiles. Verification defaults to false and edits preserve it.
 
-## Gyms and verification · J2, J3, J4
+## Gyms and verification · Implemented · J2, J3, J4
 
 Part 5 extends the public collection. `GET /api/v1/gyms?area=park&maxPricePaise=120000` returns approved listings with at least one plan costing ₹1,200 or less. Filters combine before cursor pagination.
 
@@ -42,7 +72,7 @@ Part 5 extends the public collection. `GET /api/v1/gyms?area=park&maxPricePaise=
 - Optional `maxPricePaise` accepts 1–9 decimal digits from 0 to 100,000,000 inclusive. Zero matches a free plan. `startingPricePaise` is the minimum across the published plans. The detail view returns every approved plan.
 - Invalid or repeated search fields and unsupported keys return 422. Only the approved snapshot participates, even while a new revision is pending. Searches require no account. The browser applies a saved area only on request. Search terms appear in the URL, so use fictional areas. Distance stays private and does not affect matching.
 
-The UI sends a unique Idempotency-Key per new gym form, scoped to the signed-in account. Retrying a creation with the same key and details returns the existing gym. Owner lists and review queues accept cursor and limit. The queue status filter accepts pending, approved or rejected.
+The UI sends an optional UUID `Idempotency-Key` per new gym form, scoped to the signed-in account. The first creation returns 201. Reusing the key with the current name, area and description returns the existing draft data with 200 if the grant is active. Different details return 409 and a revoked grant returns 404. Owner lists and review queues accept cursor and limit. The queue status filter accepts pending, approved or rejected.
 
 All owner writes on existing gyms include the displayed integer `revision`. New plans accept `durationUnit` of days (3–365) or months (1–12), a whole `durationValue`, a title and an integer `pricePaise` from 0 to 100,000,000. The zero price represents a free plan. Plans are embedded in each draft and frozen with its review snapshot. A gym needs one plan to submit. See the [input definitions](../packages/profiles/gyms.ts).
 
@@ -64,7 +94,19 @@ Evidence uses `evidenceType` of `reference` or `siteCheck` with an `evidence` st
 
 Keep one pending review per gym. Freeze the submitted draft while review is pending. After rejection, allow corrections and resubmission. Show a saved radius as a preference. The fictional areas support area matching without implying measured distances.
 
-## Memberships · J4, J5
+### Verification transitions
+
+| Current state | Authorized action | Result |
+| --- | --- | --- |
+| New | Personal account creates gym | Private `draft` at revision 1 and an owner grant |
+| Draft, rejected or approved | Owner edits details or adds a plan at the current revision | Increment revision, return to `draft`, retain any previous publication |
+| Draft or rejected with a plan | Owner submits evidence for the current revision | Freeze a `pending` review and prevent owner edits |
+| Pending | Independent reviewer approves the submitted revision | Publish exactly that snapshot and mark it `approved` |
+| Pending | Independent reviewer rejects with a reason | Mark it `rejected`, advance the draft revision and retain any previous publication |
+
+A reviewer cannot decide their own submission or one for a gym they control. Only one competing decision can succeed. A rejection response identifies the reviewed revision. Reload the owner detail for the new revision before resubmission. See [gym tests](../apps/api/tests/gyms.test.ts).
+
+## Memberships · Implemented · J4, J5
 
 | Method and path | Access and input | Success result |
 | --- | --- | --- |
@@ -74,14 +116,39 @@ Keep one pending review per gym. Freeze the submitted draft while review is pend
 | POST /owner/gyms/{gym}/memberships/{id}/decision | Owner, approve or reject | Reject, await full payment, or activate a free trial |
 | POST /owner/gyms/{gym}/memberships/{id}/payment | Owner, amountPaise, method, client-generated paymentId | Confirm full offline payment and return the active record with payment ID and dates |
 
-Proposed demo rules for REQ-056 through REQ-059 and REQ-085:
+### Request, decision and payment
 
-1. Enforce a single open or active request per user and gym. A user can join two distinct gyms. Close an elapsed record before accepting a new request. A rejected record stays in history.
-2. Paid plans move from `requested` to `awaitingPayment` to `active`. Reject amounts different from the snapshot. The server writes the actor, time, full amount, payment ID and activation dates together. A repeated matching payment ID and payload for that membership returns the original result. A conflicting retry returns 409.
-3. A free three-day trial activates on approval. Count fixed days for day plans, including the roster's 30-day plans. Add calendar months for monthly plans, clamping to the last valid date while preserving local time. A 31 January 2027 start plus one month ends on 28 February 2027. Validity covers the start instant and excludes the end instant.
-4. Return `expired` as soon as the end instant is reached, even with a stale stored flag. The future 15-day chat and ticket window grants zero additional gym access. Personal tracking continues.
+Local demo contract for [Q5](../BACKLOG.md) and REQ-056–059, 085. The following examples illustrate the wire format for a fictional 30-day plan priced at ₹1,200. The IDs are illustrative. No payment is sent to a provider.
 
-## Personal fitness and nutrition · J1
+| Step | Example JSON body | Preconditions and result |
+| --- | --- | --- |
+| Request | `{"planId":"000000000000000000000001","planRevision":1}` | Derive the applicant from the session. Find this plan in the selected gym’s published snapshot. Return 201 with a new `requested` record. |
+| Decide | `{"decision":"approve"}` or `{"decision":"reject"}` | Authorize the gym grant and load the membership within that gym. Only `requested` can change. Return 200 with `rejected`, `awaitingPayment` for a paid plan, or `active` for a free plan. |
+| Confirm | `{"amountPaise":120000,"method":"cash","paymentId":"ab3a7e81-46b6-48d8-b7ed-5f3bdf7fc3a4"}` | Require the gym owner, `awaitingPayment`, a UUID and the exact agreed amount. Return 200 with activation dates and the payment ID. Methods are `cash`, `upi`, `card` and `bankTransfer`. |
+
+Store the membership ID, applicant, gym, immutable plan terms, request time and state. Record decision actor and time, then payment actor, time, method, ID and amount on confirmation. Derive all timestamps and actor IDs on the server. Return only the member’s own history to the member. Add a display name for the scoped owner queue. Keep contact details, fitness data, login fields and review evidence out of both views.
+
+| Boundary case | Response and invariant |
+| --- | --- |
+| Wrong gym, unpublished plan or missing membership | 404 with no data from another gym. A missing grant must never disclose the membership. |
+| Invalid fields or incomplete, partial or excess payment | 422 with no change to the record. A free plan has no payment step. |
+| Changed offer on request, second open request or conflicting decision | 409. Refresh the offer or record. Preserve accepted terms after submission. |
+| Lost response after payment | Reuse the same payment ID and body on the same membership. Matching retry returns the original confirmation without moving dates. A conflicting payload or second payment ID returns 409. |
+| Two concurrent requests or confirmations | Enforce a unique open membership per person and gym and a conditional write for activation. One record may activate once. |
+
+### Dates and access
+
+A request stays open while requested or awaiting payment. A member may hold active memberships at independent gyms. Close an elapsed record before accepting a new request at that gym. Preserve rejected and expired records in history.
+
+Start a paid term when the owner confirms full payment and a free term on approval. Write the confirmation and activation dates atomically. Count fixed days for day plans. For calendar months preserve local time and clamp to the last valid day. For example, 31 January 2027 plus one month ends on 28 February 2027.
+
+Treat the start as inclusive and the end as exclusive. Return `expired` at the end instant even if a stored status is stale. The future 15-day chat and ticket window gives no additional gym access. Personal tracking continues.
+
+Use Asia/Kolkata for calendar rules and UTC for stored instants. For a 30-day term starting at `2026-12-13T04:30:00Z`, access is valid at `2027-01-12T04:29:59.999Z` and expires at `2027-01-12T04:30:00Z`. A retry cannot restore expired access. Test with a controlled clock and the [seven synthetic membership examples](demo/roster.json). Only one activated zero-price trial is allowed per person per gym. A rejected trial does not consume the opportunity. Renew by requesting a new published plan after expiry. Owners cannot apply to a gym they currently manage. Refunds and receipt uploads are outside the demo.
+
+The owner queue accepts `status` of `requested`, `awaitingPayment`, `active`, `expired` or `rejected`. Active and expired filters evaluate the clock at read time. Personal and owner views include `id`, `gymId`, `gymName`, `plan`, `requestedAt`, `status` and the server’s `access` decision. When available they include `decidedAt`, `startsAt`, `endsAt` and `payment` with the confirmed terms and timestamp. Only owners receive `memberName`. The [routes](../apps/api/src/modules/memberships/routes.ts) use the [shared inputs](../packages/profiles/gyms.ts).
+
+## Personal fitness and nutrition · Proposed · J1
 
 | Method and path | Access and input | Success result |
 | --- | --- | --- |
@@ -92,11 +159,12 @@ Proposed demo rules for REQ-056 through REQ-059 and REQ-085:
 | GET /me/weights | Personal account | Own measurements for chart and table |
 | GET /foods | Signed in, optional search term | Food IDs, source, nutrient basis and supported units |
 | POST /me/meals | Personal account, foodId, positive quantity, unit, category and eatenAt | Entry with a source and nutrient snapshot. Reject unsupported conversions. |
+| PUT /me/nutrition/targets | Personal account, manual daily calories and protein, carbohydrate and fat amounts in grams | Replace that user’s daily targets. Require finite nonnegative quantities and reject user IDs or calculated recommendations. |
 | GET /me/nutrition | Personal account, date | Day's entries, calories, protein, carbohydrates and fat totals, and current manual targets |
 
 Use grams and millilitres as separate base units. Convert kg to g and litres to mL within the same dimension. Servings require a food-specific quantity. Use a recorded density for cross-dimension conversion. Sum unrounded nutrient values, then round for display. Use an explicit missing value when source data is incomplete.
 
-## Hiring · J6
+## Hiring · Proposed · J6
 
 | Method and path | Access and input | Success result |
 | --- | --- | --- |
@@ -107,4 +175,4 @@ Use grams and millilitres as separate base units. Convert kg to g and litres to 
 | GET /owner/gyms/{gym}/applications | Owner, optional vacancy filter | Applicants, relevant professional details and status for this gym |
 | POST /owner/gyms/{gym}/applications/{id}/decision | Owner, shortlisted, accepted or rejected | Updated status visible to applicant |
 
-Enforce one application per trainer and vacancy. Reject ineligible applicants before insertion. Allow decisions from submitted or shortlisted and treat accepted and rejected as terminal. Hiring decisions alone confer no staff permissions.
+Enforce one application per trainer and vacancy. Reject ineligible applicants before insertion. Allow submitted → shortlisted, accepted or rejected. Allow shortlisted → accepted or rejected. Reject repeated or terminal decisions with 409. A decision requires an active grant for the gym owning the vacancy. Hiring decisions alone confer no staff permissions.

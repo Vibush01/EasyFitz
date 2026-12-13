@@ -1,6 +1,6 @@
 import { Schema, type Connection } from 'mongoose'
 
-const plan = new Schema({
+export const plan = new Schema({
   id: { type: String, required: true },
   revision: { type: Number, required: true },
   title: { type: String, required: true },

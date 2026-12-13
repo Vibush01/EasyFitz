@@ -1,3 +1,4 @@
+import { membershipSchema } from '../memberships/model.js'
 import { gymModels } from '../gyms/models.js'
 import { Schema, type Connection, type InferSchemaType, type Types } from 'mongoose'
 
@@ -45,6 +46,7 @@ export type Actor = InferSchemaType<typeof userSchema> & { _id: Types.ObjectId }
 export async function prepareIdentity(connection: Connection) {
   const models = {
     ...gymModels(connection),
+    Membership: connection.model('Membership', membershipSchema),
     User: connection.model('User', userSchema),
     Trainer: connection.model('TrainerProfile', trainerSchema, 'trainerProfiles'),
     Grant: connection.model('GymAccess', grantSchema, 'gymAccess'),

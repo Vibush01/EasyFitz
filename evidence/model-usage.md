@@ -18,5 +18,8 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-020 | GPT-6.3 Astra, medium | Verify staged content, tests and remote Git revision. | GPT-6.3 Astra / unknown |
 | EFT-021 | GPT-6.3 Astra, medium | Check the published listing boundary, price handling and UI state. | Unknown / unknown |
 | EFT-022 | GPT-6.3 Astra, medium | Diagnose the dev process and keep API secrets out of the web app. | Unknown / unknown |
+| EFT-024 | No separate recommendation | Publish the previously authorized project work. | Unknown / unknown |
+| EFT-025 | High reasoning | Review scope checks, transitions and payment retries. | Unknown / unknown |
+| EFT-026 | High reasoning | Review payment races, ownership, duplicate trials and calendar boundaries. | Unknown / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

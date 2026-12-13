@@ -184,3 +184,23 @@ The owner subsequently authorized pushing the checkpoint. `git push --set-upstre
 
 - Adjusted the ignored root environment file for external mode and selected the project database. Verified the configuration without displaying the connection string.
 - Used Node and Mongoose with automatic collection and index creation disabled. The read-only ping succeeded and the selected database returned zero collections. Closed the probe connection. No external data was written. The running process still uses its disposable local database. External mode skips automatic demo provisioning.
+
+## EFT-024 · Publish the previous work
+
+13 December 2026 · Codex IDE · The owner requested a commit and push of all previous changes before the next part. Checked the origin, Git ignore rules and indexed files. Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --cached --check`. Staged the reviewed files, committed, pushed to main and verified the [published commit](07-ship/README.md) with `git rev-parse HEAD` and `git ls-remote origin refs/heads/main`. The working tree was clean immediately after publication.
+
+## EFT-025 · Review Stage 2.6 and report every stage
+
+13 December 2026 · Codex IDE · Owner request in the private project conversation to start Stage 2 Part 6 and provide status for all parts.
+
+- Used planning session 2.6 for the API review. Compared the [contract](../docs/api-contract.md) with Express routing, the session checks, validation schemas and existing tests. Corrected the scope of token headers, documented error recovery and review transitions, and added a proposed target update to cover J1.
+- Documented proposed membership requests, payment retries, owner isolation and expiry. Kept Q5 open. The Stage 3 membership build remains pending. Added the [eight-stage tracker](../PLANS.md#eight-stage-status).
+- Ran type checking and the API suite. See [test results](04-test/README.md). No new application behavior, database migration or deployment.
+
+## EFT-026 · Membership management
+
+13 December 2026 · Codex IDE · Owner request “Lets start with stage 3 part 6” and follow-up choices in the private project conversation.
+
+- Built the [J4–J5 flow](../docs/api-contract.md#request-decision-and-payment) using the shared gym plan schema, scoped membership APIs, owner and personal screens, and seven disposable examples. Used explicit server-side dates, unique indexes and conditional updates instead of a scheduled expiry job. Treated zero-priced plans as trials and kept owners from requesting their own gym.
+- Added a disposable development command. Preserved the existing dev process, private settings and external database. Used a separate compiled local preview. Ran type checking, API tests, browser tests, a live sign-in check and screenshot review. [Results and fixes](04-test/README.md) include the initial failures.
+- Updated the project status, API and file guide. The next build part is workouts. No commit, deployment, paid integration or external data import for this task.

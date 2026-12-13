@@ -21,5 +21,8 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-021 | Build and test | [Gym search](03-build/README.md), [results](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md#check-part-5-in-a-browser) | J4 discovery, revision privacy and mobile preferences |
 | EFT-022 | Build and test | [Startup and configuration](../README.md#configuration-and-troubleshooting), [test results](04-test/README.md) | Vite recovery, private configuration and a free local demo |
 | EFT-023 | Test | [Atlas connection check](development-log.md#eft-023--atlas-connectivity) | Read-only connectivity and database state |
+| EFT-024 | Ship | [GitHub publication](07-ship/README.md) | Verified Part 5 revision and checks |
+| EFT-025 | Plan and test | [API contract](../docs/api-contract.md), [checks](04-test/README.md), [status](../PLANS.md#eight-stage-status) | Current and proposed routes across six journeys |
+| EFT-026 | Build and test | [Membership demo](03-build/README.md), [checks](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md#check-part-6-in-a-browser) | J4–J5, full offline payment, trials and expiry |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

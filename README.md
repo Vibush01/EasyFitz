@@ -2,9 +2,11 @@
 
 EasyFitTrack connects personal fitness tracking, gym discovery, membership management and trainer hiring. People can track workouts at home, join a gym or become a trainer without losing their history. One owner can operate multiple independent gyms and branches.
 
-**Stage 3 · Part 5 complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can browse approved listings and compare plan prices.
+**Stage 3 · Part 6 complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments.
 
 ![EasyFitTrack desktop preview](evidence/03-build/EFT-016-desktop.png)
+
+[All eight stages and current part status](PLANS.md#eight-stage-status)
 
 ## Run locally
 
@@ -12,12 +14,14 @@ Use Node 24.7 or newer and npm 11. From the repository root run
 
 ```sh
 npm ci
-npm run dev
+npm run dev:demo
 ```
+
+The `dev:demo` command explicitly uses the disposable database even when your private `.env` points to Atlas. Use `npm run dev` to respect your configured database instead.
 
 Open [EasyFitTrack](http://127.0.0.1:5173/). Vite proxies the API to 127.0.0.1 on port 3001. Stop both with Ctrl+C. Restart the development command after API source changes. The web app reloads automatically.
 
-The default demo starts a disposable single-member MongoDB 8.2.11 replica set on loopback. The first run needs internet access to download the MongoDB binary. The initial download was about 77 MB on macOS arm64. Each restart clears local edits, reviews, registrations and sessions, then restores four gyms and the 15 roster accounts from the same private sheet. Wait for **System online**.
+The default demo starts a disposable single-member MongoDB 8.2.11 replica set on loopback. The first run needs internet access to download the MongoDB binary. The initial download was about 77 MB on macOS arm64. Each restart clears local edits, reviews, registrations and sessions, then restores seven membership examples, four gyms and the 15 roster accounts from the same private sheet. Wait for **System online**.
 
 ### Try sign-in
 
@@ -45,6 +49,13 @@ The default demo starts a disposable single-member MongoDB 8.2.11 replica set on
 2. Enter **Park** and a maximum plan price of **1200**. Select **Search**. Only Lime Yard qualifies. Open **View plans** and use **Back to results** to keep your filters.
 3. Save **North Park** and **8 km** in your fitness profile. Choose **Use saved area** in the directory to apply the area. **Edit preference** opens the training step of the profile. Distance stays a preference because the fictional gyms have no coordinates.
 
+### Try memberships
+
+1. From **Member → member1**, choose **Find gyms → Lime Yard → Request membership → Send request**. Open **My memberships** for the current status.
+2. In a separate private window use **Gym owner → owner1 → Memberships**. Select **Requested**, find Vani Jain, and confirm approval. Select **Awaiting payment**, then **Record payment** for Vani.
+3. Try ₹1,199.99 to see the shortfall error. Enter ₹1,200, select UPI and confirm. Only record fictional offline payments. Refresh memberships in the member window to see the active dates.
+4. Try member4 for simultaneous memberships, trainer1 for personal access, or member5 for expired history. See [Part 6 checks](docs/foundation-walkthrough.md#check-part-6-in-a-browser) for free trials and renewals.
+
 For a built local preview run `npm run build` and then `npm start`. Open [the Express origin](http://127.0.0.1:3001/). Keep development dependencies installed for disposable MongoDB. Stop the dev server first if using the same API port.
 
 ### Configuration and troubleshooting
@@ -54,7 +65,7 @@ Use only free services across this project. The local demo needs no provider, cr
 - The API reads the optional `.env` beside the root `package.json`. To create it on a fresh checkout, run `cp -n .env.example .env`. Keep `DATABASE_MODE=demo` and leave `MONGODB_URI` empty for the disposable demo. The app generates the local URI on startup.
 - For a separately running free MongoDB replica set, set `DATABASE_MODE=external` and put the connection string, including a database name, in `MONGODB_URI` in the private file. See the [credential-free example](.env.example). External mode skips the synthetic import. Use only fictional data. Never paste secrets into chat, the example, or a `VITE_` variable.
 - Shell values override the file. Set `PORT` in the shell so the API and Vite proxy use the same port. Restart the development command after editing `.env`. Tests ignore the private file. Use the exact 127.0.0.1 URL above so the request origin matches.
-- If a file import error appears during an edit, confirm the new file is saved, then reload the page. If [gym search](http://127.0.0.1:5173/api/v1/gyms?area=North) still returns 404, stop the older combined server with Ctrl+C and start it once with `npm run dev`. Restarting resets the demo database.
+- If a file import error appears during an edit, confirm the new file is saved, then reload the page. If [gym search](http://127.0.0.1:5173/api/v1/gyms?area=North) still returns 404, stop the older combined server with Ctrl+C and start it once with `npm run dev:demo` for synthetic accounts. Restarting resets the demo database.
 - Check `/health/live` to verify Express is running. `/health/ready` returns 503 until MongoDB is reachable and 200 when ready. After a startup failure the server retries every ten seconds. The footer's Retry button checks status immediately.
 - Keep ports 5173 and 3001 available for development. The Chrome tests start an isolated server on port 3017.
 

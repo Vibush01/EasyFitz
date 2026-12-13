@@ -22,7 +22,7 @@ test('all 15 isolated demo accounts sign in through the form and sign out', asyn
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
     if (role === 'admin') await expect(page.getByRole('link', { name: 'Member' })).toHaveCount(0)
     if (email === 'trainer1@easyfit.test') {
-      await page.getByRole('link', { name: 'Member' }).click()
+      await page.getByRole('link', { name: 'Member', exact: true }).click()
       await page.reload()
       await expect(page.getByRole('heading', { name: 'Member workspace' })).toBeVisible()
       await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()

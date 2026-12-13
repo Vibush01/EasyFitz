@@ -40,6 +40,15 @@ afterAll(async () => {
   if (directory) await rm(directory, { recursive: true, force: true })
 })
 
+function errorCode(code: string) {
+  return (response: request.Response) => {
+    expect(response.headers['cache-control']).toBe('no-store')
+    expect(response.body).toEqual({ error: {
+      code, message: expect.any(String), requestId: expect.stringMatching(/^[a-f0-9-]{36}$/),
+    } })
+  }
+}
+
 async function browser() {
   const agent = request.agent(app)
   const result = await agent.get(auth + 'csrf').expect(200).expect('Cache-Control', 'no-store')
@@ -76,13 +85,14 @@ it('initializes unique accounts, indexes and reviewer audit events once without 
 
 it('protects login and signup before authentication, rejects malformed JSON and hides internal errors', async () => {
   const { agent, post, csrf } = await browser()
-  await agent.get(auth + 'me').expect(401)
-  await agent.post(auth + 'login').set('Origin', origin).send({}).expect(403)
+  await agent.get(auth + 'me').expect(401).expect(errorCode('SIGN_IN_REQUIRED'))
+  await agent.post(auth + 'login').set('Origin', origin).send({}).expect(403).expect(errorCode('CSRF'))
   await agent.post(auth + 'register').set('Origin', 'https://other.test').set('X-CSRF-Token', csrf).expect(403)
   await agent.post(auth + 'login').set('X-CSRF-Token', csrf).expect(403)
   await post('login').type('json').send('{"password":"sensitive"').expect(400)
-    .expect(res => { expect(res.text).not.toContain('sensitive') })
-  await agent.get(auth + 'me?owner=true').expect(422)
+    .expect(errorCode('INVALID_BODY')).expect(res => { expect(res.text).not.toContain('sensitive') })
+  await post('login').send({ data: 'x'.repeat(8192) }).expect(400).expect(errorCode('INVALID_BODY'))
+  await agent.get(auth + 'me?owner=true').expect(422).expect(errorCode('INVALID_QUERY'))
   const other = await browser()
   await other.post('login', csrf).send({}).expect(403)
 })
@@ -94,7 +104,7 @@ it('registers only synthetic personal identities and normalizes email under conc
     { password: 'tiny' }, { email: 'example@example.com' }]) {
     await post('register').send({ ...body, ...fields }).expect(422)
   }
-  await post('register').send({ ...body, email: 'Admin1@easyfit.test' }).expect(409)
+  await post('register').send({ ...body, email: 'Admin1@easyfit.test' }).expect(409).expect(errorCode('EMAIL_TAKEN'))
   const results = await Promise.all([post('register').send(body), post('register').send(body)])
   expect(results.map(r => r.status).sort()).toEqual([201, 409])
   await agent.get(auth + 'me').expect(401)
@@ -112,6 +122,12 @@ it('rotates session and CSRF token, rejects replay and destroys the signed-in se
   await request(app).get(auth + 'me').set('Cookie', original.split(';')[0]!).expect(401)
   const me = await agent.get(auth + 'me').expect(200)
   expect(Object.keys(me.body).sort()).toEqual(['gymIds', 'id', 'name', 'views'])
+  expect(me.headers['x-csrf-token'] === profile.csrfToken).toBe(true)
+  const workspace = await agent.get(auth + 'workspaces/member').expect(200)
+  expect(workspace.headers['x-csrf-token'] === profile.csrfToken).toBe(true)
+  await agent.get(base + '/me/profile').expect(200).expect(response => {
+    expect(response.headers['x-csrf-token']).toBeUndefined()
+  })
   await post('logout').expect(403)
   await post('logout', profile.csrfToken).expect(204).expect('Set-Cookie', /Expires=Thu, 01 Jan 1970/)
   await request(app).get(auth + 'me').set('Cookie', cookie.split(';')[0]!).expect(401)
@@ -189,7 +205,7 @@ it('returns generic credential errors and limits repeated attempts', async () =>
     const result = await attempt('unknown@example.test').expect(401)
     expect(result.body.error.message).toBe(first.body.error.message)
   }
-  await attempt('UNKNOWN@example.test').expect(429).expect('Retry-After', /\d+/)
+  await attempt('UNKNOWN@example.test').expect(429).expect(errorCode('RATE_LIMIT')).expect('Retry-After', /\d+/)
 })
 
 const fitnessPath = base + '/me/profile'

@@ -1,5 +1,16 @@
 # Change log
 
+## 2026-12-13 · Stage 3, Part 6
+
+- Added membership requests, owner decisions and full offline payment confirmation. Members and trainers can view access dates and history across multiple gyms.
+- Included one free trial per person per gym, renewal after expiry, India-time calendar months, and protections against duplicate requests and payments.
+- Seeded seven local examples. Added `npm run dev:demo` to select the disposable demo without editing private settings.
+
+## 2026-12-13 · Stage 2.6 contract review
+
+- Distinguished implemented routes from proposals, documented errors and recovery, and clarified verification and proposed membership transitions.
+- Added API response tests and an [eight-stage status tracker](PLANS.md#eight-stage-status).
+
 ## 2026-12-13 · Development setup
 
 - Separated shared role data from React component exports to address the Fast Refresh warning.

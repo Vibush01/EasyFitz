@@ -1,6 +1,6 @@
 # Synthetic competition demo
 
-**Owner decision · 13 December 2026** — Use fictional people and businesses throughout the competition release. The local server imports the 15 [roster](roster.json) identities on startup. Open a workspace card, select the email and use the matching password in the Git-ignored `private/demo-logins.csv`. Profiles, gym setup, reviews and discovery work locally. Membership processing and hiring are future scenarios.
+**Owner decision · 13 December 2026** — Use fictional people and businesses throughout the competition release. The local server imports the 15 [roster](roster.json) identities on startup. Open a workspace card, select the email and use the matching password in the Git-ignored `private/demo-logins.csv`. Profiles, gym setup, reviews and discovery work locally. The disposable demo also imports seven memberships and supports offline payment records. Hiring is a future scenario.
 
 ## Who to sign in as
 
@@ -9,7 +9,7 @@ Each account uses its ID followed by `@easyfit.test`. For example, the first own
 | Login IDs | Starting scenario |
 | --- | --- |
 | admin1, admin2 | Two reviewers with separate audit identities. Both can access the gym queue. Personal fitness logs stay private. |
-| owner1 | Manages verified gym A. Membership requests and payment confirmation follow in Part 6. |
+| owner1 | Manages verified gym A. Use the Memberships tab to approve requests and confirm full payment. |
 | owner2 | Manages verified gym B and pending gym C. Use B to test isolation from A. |
 | owner3 | Manages draft gym D. Can submit it for review. |
 | trainer1, trainer2 | Verified and unverified applicants respectively. Trainer1 also has a personal membership at B. |
@@ -40,9 +40,9 @@ Run the full [six acceptance journeys](../product/user-journeys.md) with fresh s
 
 ## Provisioning and reset
 
-Running `npm run dev` or `npm start` in local demo mode provisions accounts only on a fresh, process-owned replica. Starting with an external URI bypasses all imports. Production mode refuses the disposable demo. A missing login sheet is generated once with owner-only file permissions. A malformed existing sheet stops provisioning without overwriting it. Browser tests use an independent sheet in `private/browser-tests/` and API tests use a temporary directory. Neither belongs in Git.
+Run `npm run dev:demo` from the repository root to override an external URI for this process without changing the private file. The demo provisions a fresh, process-owned replica with accounts, gyms and memberships. Starting with an external URI bypasses all imports. Production mode refuses the disposable demo. A missing login sheet is generated once with owner-only file permissions. A malformed existing sheet stops provisioning without overwriting it. Browser tests use an independent sheet in `private/browser-tests/` and API tests use a temporary directory. Neither belongs in Git.
 
-At this stage, stop the demo and restart it to reset registrations, profile edits, gym changes, reviews and sessions. The private sheet survives. The remaining steps below apply as each feature lands.
+At this stage, stop the demo and restart it to reset registrations, profile edits, gym changes, reviews, membership edits, payments and sessions. The private sheet survives. The remaining steps below apply as each feature lands.
 
 ## Provisioning contract
 

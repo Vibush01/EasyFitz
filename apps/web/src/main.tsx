@@ -103,7 +103,7 @@ function App() {
           <Route path="/register" element={<AccountForm key="register" register/>}/>
           <Route path="/account/:view" element={<Workspace key={pathname}/>}/>
           <Route path="/gyms" element={<Directory user={user}/>}/>
-          <Route path="/gyms/:id" element={<PublicGym key={pathname}/>}/>
+          <Route path="/gyms/:id" element={<PublicGym key={pathname} user={user}/>}/>
           <Route path="*" element={<Missing/>}/>
         </Routes>
       </main>

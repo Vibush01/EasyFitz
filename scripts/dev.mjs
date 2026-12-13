@@ -7,6 +7,9 @@ web.printUrls()
 
 const api = spawn(process.execPath, ['--import', 'tsx', 'src/server.ts', '--dev'], {
   cwd: 'apps/api',
+  env: process.argv.includes('--demo')
+    ? { ...process.env, DATABASE_MODE: 'demo', MONGODB_URI: '' }
+    : process.env,
   stdio: 'inherit',
 })
 const shutdown = () => api.kill('SIGTERM')

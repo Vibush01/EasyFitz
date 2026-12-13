@@ -82,3 +82,23 @@ The first 24 API tests passed. Diff review showed the owner list had also inheri
 - `npm run typecheck` initially flagged an overly narrow dictionary type for Node’s environment parser. Using its return type fixed the error. All workspaces passed.
 - `npm test` passed 26 tests. The [configuration test](../../apps/api/tests/foundation.test.ts) covers a missing file, a quoted local example, explicit overrides, test isolation and sanitized errors. `npm run test:e2e` passed the build and all 12 Chrome tests.
 - Git ignored the private root file. Vite returned 403 for a direct filesystem request to it. A search of the compiled frontend found no MongoDB URI scheme or variable name. No external database was tested.
+
+# EFT-025 · Stage 2.6 API contract review
+
+13 December 2026 · `npm run typecheck` passed and `npm test` passed 27 tests on disposable local MongoDB. The [foundation tests](../../apps/api/tests/foundation.test.ts) verify 404, 500 and startup 503 codes, unique request IDs, response privacy and masked internal errors. The [identity tests](../../apps/api/tests/identity.test.ts) check error codes, no-store responses, the JSON size limit and session token headers. The preceding source checkpoint passed 12 browser tests. The review changed tests and documentation only.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Capture the implemented and proposed route distinction and status tracker in `EasyFitTrack/Codex-Evidence/02-Plan/EFT-025-contract.png`.
+- [ ] Capture passing local totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-025-results.png`. Exclude credentials, headers and private paths. Keep a sanitized private session export if available.
+
+# EFT-026 · Memberships · 13 December 2026
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | Passed after narrowing the MongoDB status filter to validated values. |
+| `npm test` | 34 passed. [Membership tests](../../apps/api/tests/memberships.test.ts) covered seven examples, multiple gyms, revoked grants, concurrent decisions, full payment, duplicate receipt protection, immutable terms, renewal, trial reuse, leap days and expiry at the exact end instant. |
+| `npm run test:e2e` | Build and 15 Chrome tests passed. [Browser flows](../../tests/e2e/gyms.spec.ts) covered paid membership, a rejected shortfall of one paisa, free trial after expiry, trainer access and gym switching. |
+| Local compiled demo | Launched in demo mode on port 3018. Chrome verified two active gyms for member4 and signed out. No external import or real payment. |
+
+The first browser run passed 13 of 14 checks. A partial “Member” match also selected “My memberships”. The role switch now uses an exact link name. The first screenshot showed a stale amount warning after correction. The shared form now clears it on input and the browser test checks that behavior. The final run includes an additional free-trial journey. The new combined development script passed a syntax check. The existing Vite server occupied port 5173, so the live check used the compiled preview.

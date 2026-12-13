@@ -1,0 +1,25 @@
+.gym-tabs { display: flex; gap: 8px; padding: 5px; background: var(--card); border-radius: 14px; margin-bottom: 16px; }
+.gym-tabs a { text-align: center; flex: 1; padding: 12px 4px; border-radius: 10px; font-size: .9rem; font-weight: 750; }
+.gym-tabs a[aria-current] { color: #101510; background: var(--lime); }
+.apply-plan { padding: 10px 20px; margin-bottom: 18px; min-height: 44px; font-size: .93rem; }
+.member-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.memberships .retry { justify-content: center; width: 42px; min-height: 42px; background: var(--icon-bg); border-radius: 12px; }
+.memberships .business-tools { margin-top: 12px; }
+.membership { background: var(--page); padding: clamp(14px, 2vw, 22px); border: 1px solid var(--line); border-radius: 16px; margin-top: 16px; }
+.membership h3 { margin: 0; font-size: 1.2rem; }
+.membership .badge { font-size: .77rem; font-weight: 800; border-radius: 8px; padding: 5px 10px; background: var(--line); }
+.membership .active { color: var(--accent); background: var(--icon-bg); }
+.membership :is(.requested, .awaitingPayment) { color: #ffd77b; background: #423216; }
+.terms-line { margin-top: 10px; font-size: .94rem; font-weight: 650; }
+.membership p, .membership dl.validity div { font-size: .85rem; }
+.membership p { margin-top: 10px; }
+.membership dl.validity { margin-top: 12px; }
+.membership dl.validity div { padding-block: 7px; }
+.membership .form-actions { margin-top: 14px; padding-top: 14px; }
+.membership .form-actions .primary { font-size: .9rem; min-height: 42px; padding-block: 9px; }
+.memberships > .public-link { margin-top: 14px; }
+@media (max-width: 540px) {
+  .memberships .member-line h2 { font-size: 1.4rem; }
+  .membership .form-actions .primary { width: auto; }
+  .membership .gym-form .form-actions .primary { width: 100%; }
+}

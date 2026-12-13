@@ -2,6 +2,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { Router } from 'express'
 import request from 'supertest'
 import { describe, expect, it } from 'vitest'
 import { createApp } from '../src/app.js'
@@ -50,6 +51,28 @@ describe('public endpoints', () => {
     await request(app).get('/health/live').expect(200, { status: 'live' })
     await request(app).get('/health/ready').expect('Cache-Control', 'no-store')
       .expect(503, { status: 'unavailable' })
+  })
+
+  it('keeps startup, unknown endpoint and unexpected API errors private and traceable', async () => {
+    const router = Router()
+    router.get('/failure', () => { throw new Error('internal database details') })
+    const app = createApp(async () => true, undefined, () => router)
+    const starting = createApp(async () => false, undefined, () => undefined)
+    const ids = new Set<string>()
+    for (const [server, path, status, code] of [
+      [starting, '/api/v1/gyms', 503, 'STARTING'],
+      [app, '/api/v1/unknown', 404, 'NOT_FOUND'],
+      [app, '/api/v1/failure', 500, 'SERVER_ERROR'],
+    ] as const) {
+      const result = await request(server).get(path).expect(status)
+        .expect('Cache-Control', 'no-store').expect('Content-Type', /json/)
+      expect(result.body).toEqual({ error: {
+        code, message: expect.any(String), requestId: expect.stringMatching(/^[a-f0-9-]{36}$/),
+      } })
+      expect(result.text).not.toContain('internal database details')
+      ids.add(result.body.error.requestId)
+    }
+    expect(ids.size).toBe(3)
   })
 
   it('serves client navigation while keeping missing API routes JSON', async () => {

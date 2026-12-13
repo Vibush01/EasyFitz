@@ -13,3 +13,14 @@
 - [ ] Save the passing terminal totals as `EasyFitTrack/Codex-Evidence/04-Test/EFT-020-checks.png`. Crop private paths. If available, keep a sanitized session export in the private 07-Ship folder.
 
 [Evidence index](../evidence-index.md)
+
+# EFT-024 · Stage 3 Part 5 source checkpoint
+
+13 December 2026 · The owner requested publication of previous changes. [Commit b80b570](https://github.com/Vibush01/EasyFitz/commit/b80b570220f8c3de8444a77fabff0bad6ff05304) included 40 files covering verified gym discovery, the private database configuration loader, the public environment template, documentation and evidence. After the push, local HEAD and GitHub main matched at `b80b570220f8c3de8444a77fabff0bad6ff05304`.
+
+Type checking, the build, 26 API tests and 12 Chrome tests passed before publication. Git ignored the private login files and environment file. A pattern scan of 102 indexed files returned no matches for the checked credentials and private paths. The [local setup](../../README.md) can replay this revision with the disposable demo. The subsequent Stage 2.6 review is separate.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Capture the GitHub revision and summary in `EasyFitTrack/Codex-Evidence/07-Ship/EFT-024-checkpoint.png`.
+- [ ] Capture pre-push totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-024-checks.png`. Crop private paths and unrelated tabs. Keep any supported sanitized session export in the private 07-Ship folder.

@@ -71,3 +71,14 @@ Save the owner request and response with the actual model setting if visible as 
 - [ ] Save the task request, result and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-021-discovery.png`.
 - [ ] Capture the passing type check, build and test totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-021-results.png`. Crop personal paths, private tabs and credentials.
 - [ ] If supported, keep a sanitized session export in the private `EasyFitTrack/Codex-Evidence/03-Build/` folder. Exclude login sheets, secrets, private paths and session details.
+
+# EFT-026 · Memberships · 13 December 2026
+
+The owner confirmed cash, UPI, card and bank transfer as offline methods, one trial per person per gym, renewal after expiry, and calendar months in India time. Paid access begins on full payment confirmation after approval. Free access begins on approval. The [membership API](../../apps/api/src/modules/memberships/routes.ts) records the agreed price, the payment and the responsible actors. A retry cannot extend access. All seven local examples use synthetic data.
+
+Chrome captures show the [owner recording a payment](EFT-026-payment.png) and [active membership on mobile](EFT-026-mobile.png). See the [test record](../04-test/README.md) and [demo instructions](../../docs/foundation-walkthrough.md#check-part-6-in-a-browser).
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the task, owner decisions, outcome and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-026-memberships.png`.
+- [ ] Capture the test totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-026-results.png`. Exclude paths, credentials, network details and private tabs. Keep any supported sanitized session export in the private 03-Build folder.

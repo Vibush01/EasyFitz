@@ -1,3 +1,4 @@
+import { membershipRoutes } from '../memberships/routes.js'
 import { gymRoutes } from '../gyms/routes.js'
 import express from 'express'
 import { z } from 'zod'
@@ -18,7 +19,7 @@ const registration = credentials.extend({
 })
 const reserved = /^(admin[12]|owner[1-3]|trainer[1-4]|member[1-6])@easyfit\.test$/
 
-export function createApi(models: Models, port: number, dev = false) {
+export function createApi(models: Models, port: number, dev = false, now = () => new Date()) {
   const api = express.Router()
   const { sessions, checkWrite, signedIn, destroy } = protect(models.User.db, models, port, dev)
   api.use(sessions, checkWrite, express.json({ limit: '8kb' }))
@@ -87,6 +88,7 @@ export function createApi(models: Models, port: number, dev = false) {
     await destroy(req, res)
     res.sendStatus(204)
   })
+  api.use(membershipRoutes(models, signedIn, now))
   api.use('/me', signedIn, profileRoutes(models))
   api.use(gymRoutes(models, signedIn))
   return { api, signedIn }

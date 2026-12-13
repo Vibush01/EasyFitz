@@ -1,65 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams, useParams } from 'react-router'
-import type { Gym, Listing, Review, ReviewSummary } from '@easyfittrack/profiles/gyms'
-import { api, messageFor, type Session } from '../auth/client'
+import type { Gym, Listing, MembershipView, Review, ReviewSummary } from '@easyfittrack/profiles/gyms'
+import type { Session } from '../auth/client'
 import { Icon } from '../../app/Icon'
 import { Loading, price, useResource } from './resources'
+import { ActionForm } from './ActionForm'
+import { Memberships, RequestPlan } from '../memberships/Memberships'
 import './business.css'
 
 type GymSummary = Pick<Gym, 'id' | 'name' | 'area' | 'status'>
-type FormProps = {
-  user: Session
-  path: string
-  label: string
-  method?: 'POST' | 'PATCH'
-  fields: (form: FormData) => object
-  done: (result: { id: string }) => void
-  cancel?: () => void
-  children: ReactNode
-}
-
-function ActionForm({ user, path, label, method = 'POST', fields, done, cancel, children }: FormProps) {
-  const [creationKey] = useState(() => path === 'gyms' ? crypto.randomUUID() : undefined)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const pending = useRef<AbortController | null>(null)
-  useEffect(() => () => pending.current?.abort(), [])
-
-  async function send(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (busy) return
-    const body = fields(new FormData(event.currentTarget))
-    setBusy(true)
-    setError('')
-    const controller = new AbortController()
-    pending.current = controller
-    try {
-      const response = await api(path, {
-        method, signal: controller.signal, body: JSON.stringify(body),
-        headers: {
-          'Content-Type': 'application/json', 'X-CSRF-Token': user.csrfToken,
-          ...(creationKey && { 'Idempotency-Key': creationKey }),
-        },
-      })
-      const result = await response.json()
-      if (!controller.signal.aborted) done(result)
-    } catch (err) {
-      if (!controller.signal.aborted) setError(messageFor(err))
-    } finally {
-      if (!controller.signal.aborted) setBusy(false)
-    }
-  }
-
-  return <form className="profile-form gym-form" onSubmit={send}>
-    {children}
-    {error && <p role="alert">{error}</p>}
-    <div className="form-actions">
-      {cancel && <button className="plain" type="button" disabled={busy} onClick={cancel}>Cancel</button>}
-      <button className="primary" disabled={busy}>{busy ? 'Saving…' : label}</button>
-    </div>
-  </form>
-}
-
 function DetailsFields({ gym }: { gym?: Gym }) {
   return <>
     <label>Gym name<input required name="name" minLength={2} maxLength={80} defaultValue={gym?.name}/></label>
@@ -83,13 +32,30 @@ export function RegisterGym({ user }: { user: Session }) {
   </div>
 }
 
-function Plans({ listing }: { listing: Listing }) {
+function PersonalPlans({ listing, user }: { listing: Listing, user: Session }) {
+  const { id } = useParams()
+  const [version, setVersion] = useState(0)
+  const { value, error } = useResource<MembershipView[]>('me/memberships', user, version, true)
+  const rows = value?.filter(row => row.gymId === id)
+  const current = rows?.find(row => row.status !== 'expired' && row.status !== 'rejected')
+  const trialUsed = rows?.some(row => !row.plan.pricePaise && row.startsAt)
+  return <>
+    {current && <p className="notice">{current.access ? 'Your membership is active.' : 'You already have an open request here.'}</p>}
+    <Plans listing={listing} applicant={rows && !current ? user : undefined} trialUsed={trialUsed}/>
+    {!value && <Loading error={error} retry={() => setVersion(v => v + 1)}/>}
+  </>
+}
+
+function Plans({ listing, applicant, trialUsed }: { listing: Listing, applicant?: Session, trialUsed?: boolean }) {
   return <section className="gym-plans">
     <h3>Membership plans</h3>
     {listing.plans.length === 0 && <p>Add a plan before submitting this gym for review.</p>}
-    {listing.plans.map(plan => <div className="plan-row" key={plan.id}>
+    {listing.plans.map(plan => <div key={plan.id}><div className="plan-row">
       <div><strong>{plan.title}</strong><small>{plan.durationValue} {plan.durationValue === 1 ? 'month' : plan.durationUnit}</small></div>
       <strong>{price(plan.pricePaise)}</strong>
+    </div>
+      {applicant && (trialUsed && !plan.pricePaise ? <p>Free trial already used.</p> :
+        <RequestPlan user={applicant} plan={plan}/>)}
     </div>)}
   </section>
 }
@@ -176,21 +142,29 @@ export function OwnerPanel({ user }: { user: Session }) {
   const { value: gyms, error } = useResource<GymSummary[]>('owner/gyms', user, version, true)
   if (!gyms) return <Loading error={error} retry={refresh}/>
   const id = params.get('gym') ?? gyms[0]?.id
+  const selected = gyms.find(gym => gym.id === id)
+  const managing = params.get('tab') === 'memberships'
   return <div className="profile-panel business">
     <div className="business-tools">
-      <label>Active gym<select value={id ?? ''} onChange={event => setParams({ gym: event.target.value })}>
+      <label>Active gym<select value={id ?? ''} onChange={event => setParams({ gym: event.target.value, ...(managing && { tab: 'memberships' }) })}>
         {!gyms.some(g => g.id === id) && <option value={id ?? ''}>Choose a gym</option>}
         {gyms.map(gym => <option key={gym.id} value={gym.id}>{gym.name} · {gym.area}</option>)}
       </select></label>
       <Link to="/account/owner?setup=gym">+ Register gym</Link>
       <button onClick={refresh} aria-label="Refresh gyms"><Icon name="refresh" size={19}/></button>
     </div>
-    {id && gyms.some(g => g.id === id) ? <OwnerDetail key={id} user={user} id={id} refresh={refresh}/> :
-      <p>Choose an available gym or register a new one.</p>}
+    {selected ? <>
+      <nav className="gym-tabs" aria-label="Gym management">
+        <Link aria-current={!managing ? 'page' : undefined} to={'?gym=' + id}>Gym details</Link>
+        <Link aria-current={managing ? 'page' : undefined} to={'?gym=' + id + '&tab=memberships'}>Memberships</Link>
+      </nav>
+      {managing ? <Memberships key={selected.id} user={user} gym={selected}/> :
+        <OwnerDetail key={selected.id} user={user} id={selected.id} refresh={refresh}/>}
+    </> : <p>Choose an available gym or register a new one.</p>}
   </div>
 }
 
-export function PublicGym() {
+export function PublicGym({ user }: { user?: Session }) {
   const { state } = useLocation()
   const search = typeof state?.search === 'string' ? state.search : undefined
   const { id } = useParams()
@@ -206,7 +180,10 @@ export function PublicGym() {
       <h1>{listing.name}</h1>
       <strong>{listing.area}</strong>
       <p className="description">{listing.description}</p>
-      <Plans listing={listing}/>
+      {user?.views.includes('member') && !user.gymIds.includes(id ?? '') ?
+        <PersonalPlans key={user.id} user={user} listing={listing}/> : <Plans listing={listing}/>}
+      {!user && <Link className="public-link" to={'/login?gym=' + id}>Sign in to request membership →</Link>}
+      {user?.views.includes('member') && <Link className="public-link" to="/account/member?tab=memberships">My memberships →</Link>}
     </div>}
   </section>
 }

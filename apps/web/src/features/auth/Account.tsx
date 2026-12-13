@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { AdminPanel, OwnerPanel, RegisterGym } from '../gyms/Business'
+import { Memberships } from '../memberships/Memberships'
 import { ProfilePanel } from '../profiles/ProfilePanel'
 import { Icon } from '../../app/Icon'
 import { ApiError, messageFor, readIdentity, signOut, submit, type Session } from './client'
@@ -45,6 +46,11 @@ export function AccountForm({ register = false }: { register?: boolean }) {
         form.reset()
       } else {
         const user = await submit('login', fields)
+        const gym = params.get('gym')
+        if (gym && /^[a-f0-9]{24}$/.test(gym) && user.views.includes('member')) {
+          navigate('/gyms/' + gym, { replace: true })
+          return
+        }
         const view = role && user.views.includes(role.id) ? role.id : user.views[0]
         const setup = start !== 'member' && view === 'member' && !user.views.includes(start)
         const setupQuery = start === 'owner' ? '?setup=gym' : '?setup=trainer'
@@ -125,6 +131,7 @@ export function Missing() {
 export function Workspace() {
   const { view } = useParams()
   const [params] = useSearchParams()
+  const history = params.get('tab') === 'memberships'
   const registering = view !== 'admin' && params.get('setup') === 'gym'
   const role = roles.find(r => r.id === view)
   const navigate = useNavigate()
@@ -189,6 +196,9 @@ export function Workspace() {
           {roles.find(item => item.id === id)?.name}
           {view === id ? <span>Current</span> : <Icon name="arrow" size={18}/>}
         </Link>)}
+        {personal && <Link className="account-view" to={history ? '/account/' + view : '?tab=memberships'}>
+          {history ? 'Back to profile' : 'My memberships'} <Icon name="arrow" size={18}/>
+        </Link>}
         {personal && <Link className="account-view" to="/gyms">Find gyms <Icon name="arrow" size={18}/></Link>}
         {personal && !registering && !user.views.includes('owner') &&
           <Link className="account-view" to={'/account/' + view + '?setup=gym'}>Register a gym <Icon name="arrow" size={18}/></Link>}
@@ -197,7 +207,8 @@ export function Workspace() {
       {registering && <RegisterGym key={user.id} user={user}/>}
       {view === 'owner' && !registering && <OwnerPanel key={user.id} user={user}/>}
       {view === 'admin' && <AdminPanel key={user.id} user={user}/>}
-      {personal && !registering && <ProfilePanel key={user.id} user={user} trainer={role.id === 'trainer'}/>}
+      {personal && !registering && history && <div className="profile-panel business"><Memberships key={user.id} user={user}/></div>}
+      {personal && !registering && !history && <ProfilePanel key={user.id} user={user} trainer={role.id === 'trainer'}/>}
     </div> : !error && <p>Checking access…</p>}
   </section>
 }

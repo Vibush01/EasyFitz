@@ -1,7 +1,8 @@
 import { Types } from 'mongoose'
 import { details, planInput } from '@easyfittrack/profiles/gyms'
 import { fitnessSchema, trainerSchema } from '@easyfittrack/profiles'
-import { randomBytes } from 'node:crypto'
+import { day, term } from '../modules/memberships/model.js'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
@@ -84,6 +85,10 @@ export async function provisionDemo(models: Models, directory: string) {
 }
 
 const businesses = z.object({
+  memberships: z.array(z.strictObject({
+    user: z.string(), plan: z.string(), status: z.enum(['requested', 'awaitingPayment', 'active', 'expired']),
+    startDay: z.number().int().optional(), paidPaise: z.number().int().positive().optional(),
+  })).length(7),
   gyms: z.array(z.object({
     id: z.string(), name: z.string(), area: z.string(), owner: z.string(),
     status: z.enum(['verified', 'pending', 'draft']), reviewer: z.string().optional(),
@@ -91,10 +96,10 @@ const businesses = z.object({
   plans: z.array(z.object({ id: z.string(), gym: z.string(), days: z.number(), pricePaise: z.number() })).length(4),
 })
 
-async function provisionGyms({ Gym, Grant, Review, User }: Models) {
+async function provisionGyms({ Gym, Grant, Review, User, Membership }: Models) {
   const source = new URL('../../../../docs/demo/roster.json', import.meta.url)
-  const { gyms, plans } = businesses.parse(JSON.parse(await readFile(source, 'utf8')))
-  const users = await User.find({ demoId: { $exists: true } }).select('demoId reviewer').lean()
+  const { gyms, plans, memberships } = businesses.parse(JSON.parse(await readFile(source, 'utf8')))
+  const users = await User.find({ demoId: { $exists: true } }).select('demoId name reviewer').lean()
   const identities = new Map(users.map(user => [user.demoId, user]))
   await Gym.db.transaction(async session => {
     for (const item of gyms) {
@@ -128,6 +133,32 @@ async function provisionGyms({ Gym, Grant, Review, User }: Models) {
           reviewerId: reviewer?._id, decidedAt: approved ? now : undefined,
         }).save({ session })
       }
+    }
+    const anchor = Date.now()
+    for (const sample of memberships) {
+      const demoId = sample.user + '/' + sample.plan
+      if (await Membership.exists({ demoId }).session(session)) continue
+      const sourcePlan = plans.find(p => p.id === sample.plan)
+      const business = gyms.find(g => g.id === sourcePlan?.gym)
+      const member = identities.get(sample.user)
+      const owner = business && identities.get(business.owner)
+      if (!business || !member || member.reviewer || !owner || !sourcePlan) throw invalid()
+      const gym = await Gym.findOne({ demoId: business.id }).session(session).lean()
+      const plan = gym?.published?.plans.find(p => p.revision === 1)
+      if (!gym?.published || !plan || plan.pricePaise !== sourcePlan.pricePaise) throw invalid()
+      const paid = sample.status === 'active' || sample.status === 'expired'
+      const start = new Date(anchor + (sample.startDay ?? 0) * day)
+      const dates = term(start, plan)
+      if (paid && (sample.startDay === undefined || sample.paidPaise !== plan.pricePaise ||
+        (dates.endsAt.getTime() <= anchor) !== (sample.status === 'expired'))) throw invalid()
+      await new Membership({
+        demoId, gymId: gym._id, gymName: gym.published.name, userId: member._id, memberName: member.name,
+        plan, status: sample.status, requestedAt: new Date(start.getTime() - 2 * 3600000),
+        ...(sample.status !== 'requested' && { decidedBy: owner._id, decidedAt: new Date(start.getTime() - 3600000) }),
+        ...(paid && { ...dates, payment: {
+          amountPaise: sample.paidPaise, confirmedBy: owner._id, method: 'cash', paymentId: randomUUID(), paidAt: start,
+        } }),
+      }).save({ session })
     }
   })
 }

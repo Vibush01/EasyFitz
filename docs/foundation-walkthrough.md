@@ -1,16 +1,16 @@
-# Parts 1–5 walkthrough
+# Parts 1–6 walkthrough
 
-Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans.
+Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans. Part 6 covers membership requests, owner decisions, payments and access dates.
 
 ## Start the app
 
 Open a terminal at the repository root, the `EasyFitz` folder containing the root `package.json`. Use Node 24.7 or newer and npm 11. On a fresh checkout, or after the lockfile changes, run `npm ci` once. Then use the development command below.
 
 ```sh
-npm run dev
+npm run dev:demo
 ```
 
-Leave that terminal open. The command starts Vite on port 5173 and Express on port 3001. Express then starts a disposable local MongoDB replica set. The first run downloads the database binary if it is missing. When you see `MongoDB connected (demo)`, start with the [frontend](http://127.0.0.1:5173/). Press Ctrl+C in the server terminal to stop both services. The web app reloads when frontend files change. With the combined command, restart it after editing API source.
+Leave that terminal open. The demo command overrides external MongoDB settings for this process only. The command starts Vite on port 5173 and Express on port 3001. Express then starts a disposable local MongoDB replica set. The first run downloads the database binary if it is missing. When you see `MongoDB connected (demo)`, start with the [frontend](http://127.0.0.1:5173/). Press Ctrl+C in the server terminal to stop both services. The web app reloads when frontend files change. With the combined command, restart it after editing API source.
 
 ### Run the servers separately
 
@@ -26,7 +26,7 @@ npm run dev -w @easyfittrack/api
 npm run dev -w @easyfittrack/web
 ```
 
-The browser still uses port 5173. The API workspace uses `tsx watch` to restart Express after API edits. In demo mode, each API restart recreates the disposable database. MongoDB is managed by Express, so there is no third command to run.
+The separate API command reads the root `.env`. On macOS, prefix it with `DATABASE_MODE=demo MONGODB_URI=` to explicitly use the synthetic demo. The browser still uses port 5173. The API workspace uses `tsx watch` to restart Express after API edits. In demo mode, each API restart recreates the disposable database. MongoDB is managed by Express, so there is no third command to run.
 
 To see how the compiled app is served, stop the development servers, run `npm run build`, then run `npm start` and open [port 3001](http://127.0.0.1:3001/). In this mode Express serves the built React pages and the API from the same address.
 
@@ -48,7 +48,7 @@ Developer Tools → **Network** shows the browser's `/health/live` and `/health/
 
 ## Check Part 2 in a browser
 
-1. Stop the existing combined server with Ctrl+C before restarting `npm run dev`. An older API can still show **System online** while `/api/v1/auth/me` returns 404. An updated API returns 401 when signed out.
+1. Stop the existing combined server with Ctrl+C before restarting `npm run dev:demo`. An older API can still show **System online** while `/api/v1/auth/me` returns 404. An updated API returns 401 when signed out.
 2. Choose **Trainer** and select trainer1. Find the matching row in `private/demo-logins.csv` locally. Keep that file and all credentials private. After sign-in the trainer and member links show the same name. Refresh each. Sign out and open [the trainer page](http://127.0.0.1:5173/account/trainer) directly. Expect a sign-in prompt.
 3. Choose **Sign in → Create account**. Enter a fictional name, a unique address like `sample@example.test` and a fresh demo password of 12–128 characters. Sign in after registration. Try [Admin](http://127.0.0.1:5173/account/admin). The API should deny access. A reviewer can open Admin but has no member view.
 4. Sign in as owner1. The owner screen shows Lime Yard and its public listing.
@@ -76,7 +76,7 @@ Look for `GET /api/v1/me/profile` or `GET /api/v1/me/trainer` (200, initially nu
 
 ## Check Part 4 in a browser
 
-1. If the earlier combined server is running, stop it with Ctrl+C before starting `npm run dev` in the project root. This resets the disposable database. [The gym collection](http://127.0.0.1:5173/api/v1/gyms) should show Lime Yard and Summit Loop.
+1. If the earlier combined server is running, stop it with Ctrl+C before starting `npm run dev:demo` in the project root. This resets the disposable database. [The gym collection](http://127.0.0.1:5173/api/v1/gyms) should show Lime Yard and Summit Loop.
 2. Sign in as owner2. Switch between Summit Loop and Cedar Steps. Check each gym’s area, price and status. Cedar Steps is locked while pending.
 3. Use owner3 to open Riverline Studio. Choose **Request verification**, provide a fictional reference such as `DEMO-RIVER-42` or alternative site-check notes and submit. Use a private window for a separate reviewer session.
 4. As admin1, open Riverline Studio from the pending queue. Reject with a reason and confirm. As owner3, refresh gyms, read the feedback, correct the details and submit again. Refresh the admin queue, approve the correction and confirm.
@@ -97,6 +97,22 @@ The server creates a private gym and an owner grant in one transaction. Every ow
 ### Trace a gym search
 
 In the browser’s Network panel, inspect [a filtered collection](http://127.0.0.1:5173/api/v1/gyms?area=north&maxPricePaise=120000). The browser converts rupees to integer paise. Express validates the query, then MongoDB filters the published fields before pagination. The directory follows the cursor and displays the cheapest approved plan per gym. Opening a card fetches the approved details by ID. A 422 means the filters failed validation. Clear them and retry. If a running server rejects all new filters, restart the combined development process after saving any demo evidence you need.
+
+## Check Part 6 in a browser
+
+Use two separate browser sessions so the owner and member have different cookies. Start from a fresh disposable demo. External mode skips all roster imports.
+
+1. Sign in as member1. Select **Find gyms → Lime Yard → Request membership → Send request**. The new entry appears in **My memberships** with no access.
+2. Sign in as owner1 in a private window. Choose **Memberships → Requested** and approve Vani Jain. Refresh the member’s history to see **Awaiting payment**. Rejection instead preserves a historical entry and allows a new request.
+3. Filter the owner queue by **Awaiting payment**. Choose **Record payment**, select a method and enter 1199.99. Check that the API rejects this amount. Enter 1200 and confirm. Only use fictional payment data. Refresh the member history and verify the payment method and exclusive end date in IST.
+4. Sign in as member4 to see two independent active gyms or trainer1 to see a personal membership. Switch between gyms as owner2 to check queue isolation. Inspect member5’s expired history and follow **View current plans** to request a new term.
+5. For a trial, add a three-day ₹0 plan as owner1. Resubmit the gym and approve it with admin2. As member5, request the free trial from the approved listing. Approve that request as owner1. The trial begins immediately without payment. A second trial at that gym is blocked after use.
+
+### Trace a membership
+
+The public listing sends the plan ID and revision. The API copies the published terms into the request and gets the user from the session. A unique index prevents two open records for one person at one gym. The owner must have an active grant for the selected gym. The payment form reuses its payment ID on retry. The API confirms the exact amount and sets the dates in one conditional write. Access ends at the exclusive end instant even before another request closes the record.
+
+An unexpected 404 on the entire membership list can indicate an older server. A 409 after a retry means the client should refresh and check the latest record before acting. If a fresh start shows no demo users, check that the server says **MongoDB connected (demo)**. Keep the environment file private.
 
 ## Follow one request through the code
 
@@ -151,6 +167,9 @@ In the browser’s Network panel, inspect [a filtered collection](http://127.0.0
 | [src/features/gyms/Directory.tsx](../apps/web/src/features/gyms/Directory.tsx) | Search form, saved-area action, result count, empty state and links to approved plans. |
 | [src/features/gyms/directory.css](../apps/web/src/features/gyms/directory.css) | Home discovery link, responsive filters, preferences and gym cards. |
 | [src/features/gyms/resources.tsx](../apps/web/src/features/gyms/resources.tsx) | Shared fetching, cancellation, cursor handling, retry control and INR formatting. |
+| [src/features/gyms/ActionForm.tsx](../apps/web/src/features/gyms/ActionForm.tsx) | Shared authenticated submission, cancellation and error handling for gym and membership forms. |
+| [src/features/memberships/Memberships.tsx](../apps/web/src/features/memberships/Memberships.tsx) | Plan requests, personal history, gym queue, decisions, payments and expiry refresh. |
+| [src/features/memberships/memberships.css](../apps/web/src/features/memberships/memberships.css) | Responsive memberships, status text, management tabs and actions. |
 | [src/features/gyms/Business.tsx](../apps/web/src/features/gyms/Business.tsx) | Owner forms, gym selection, review queue, approval and public gym page. |
 | [src/features/gyms/business.css](../apps/web/src/features/gyms/business.css) | Responsive workspace controls, plan prices and status labels. |
 | [src/styles.css](../apps/web/src/styles.css) | Tailwind import, font setup, theme colors, layout, breakpoints and focus styles. |
@@ -180,6 +199,9 @@ In the browser’s Network panel, inspect [a filtered collection](http://127.0.0
 | [src/modules/profiles/routes.ts](../apps/api/src/modules/profiles/routes.ts) | Protected reads, partial fitness updates and trainer creation or edits. |
 | [src/modules/gyms/models.ts](../apps/api/src/modules/gyms/models.ts) | Draft and published listings, embedded plans, review snapshots and unique indexes. |
 | [src/modules/gyms/routes.ts](../apps/api/src/modules/gyms/routes.ts) | Checks ownership and reviewer permissions, applies revision checks and searches approved listings. |
+| [src/modules/memberships/model.ts](../apps/api/src/modules/memberships/model.ts) | Request snapshot, uniqueness indexes, offline payments, term calculations and the access check. |
+| [src/modules/memberships/routes.ts](../apps/api/src/modules/memberships/routes.ts) | Five scoped APIs for requests, lists, decisions and payment retries. |
+| [tests/memberships.test.ts](../apps/api/tests/memberships.test.ts) | Controlled clock, trial, concurrency, price snapshot, expiry, authorization and repeat import checks. |
 | [tests/gyms.test.ts](../apps/api/tests/gyms.test.ts) | Database tests for isolation, retries, review races, publication privacy, price thresholds and pagination. |
 | [tests/identity.test.ts](../apps/api/tests/identity.test.ts) | Exercises real authentication, session expiry, invalid requests, cross-gym fixtures and profile privacy. |
 | [tests/foundation.test.ts](../apps/api/tests/foundation.test.ts) | Tests config validation, health responses, route fallback, transaction commit and rollback, and database shutdown. |
@@ -215,13 +237,14 @@ In the browser’s Network panel, inspect [a filtered collection](http://127.0.0
 | [competition-scorecard.md](../evidence/competition-scorecard.md) | Remaining gaps against the submission criteria. |
 | [01-understand/discovery.md](../evidence/01-understand/discovery.md) | Discovery decisions and product scope history. |
 | [02-plan/approval.md](../evidence/02-plan/approval.md) | Initial scope and planning approvals. |
-| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–5 build record and captured previews. |
+| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–6 build record and captured previews. |
 | [Desktop](../evidence/03-build/EFT-016-desktop.png), [light](../evidence/03-build/EFT-016-light.png) and [mobile](../evidence/03-build/EFT-016-mobile.png) PNG files | Reference screenshots captured in Chrome. |
 | [Sign-in](../evidence/03-build/EFT-017-signin.png) and [mobile account](../evidence/03-build/EFT-017-account.png) | Part 2 Chrome screenshots. |
 | [Goals](../evidence/03-build/EFT-018-goals.png), [gym preferences](../evidence/03-build/EFT-018-distance.png) and [trainer view](../evidence/03-build/EFT-018-trainer.png) | Part 3 browser screenshots with fictional data. |
 | [Owner](../evidence/03-build/EFT-019-owner.png), [queue](../evidence/03-build/EFT-019-queue.png) and [mobile gym](../evidence/03-build/EFT-019-mobile.png) | Part 4 captures. |
 | [Directory](../evidence/03-build/EFT-021-discovery.png) and [saved area](../evidence/03-build/EFT-021-mobile.png) | Part 5 desktop and mobile captures. |
-| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–5 test results, failures and resolutions. |
+| [Owner payment](../evidence/03-build/EFT-026-payment.png) and [mobile access](../evidence/03-build/EFT-026-mobile.png) | Part 6 Chrome screenshots. |
+| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–6 test results, failures and resolutions. |
 | [05-review/README.md](../evidence/05-review/README.md), [06-document/README.md](../evidence/06-document/README.md), [07-ship/README.md](../evidence/07-ship/README.md), [08-automate/README.md](../evidence/08-automate/README.md) | Instructions for collecting evidence in later stages. |
 
 ### Local and generated directories

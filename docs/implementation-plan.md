@@ -1,6 +1,6 @@
 # Competition build plan
 
-**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–5 individually. Review discovery and the membership rules before Part 6.
+**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–6 individually. Review the membership demo before Part 7.
 
 ## Part 1 · Foundation
 
@@ -51,6 +51,10 @@ Implemented the local J2 and J3 demo journeys on 13 December 2026. The [walkthro
 
 Implemented the search and plan inspection portion of J4 on 13 December 2026. [Find gyms](foundation-walkthrough.md#check-part-5-in-a-browser) combines an area, name and inclusive price ceiling on the last approved revision. The directory offers the saved area and a shortcut to edit the preferred distance. Coordinate-based matching remains open. Part 6 covers membership requests, payment and expiry.
 
+## Part 6 · Memberships
+
+Implemented J4 and J5 in the disposable demo on 13 December 2026. [Membership checks](foundation-walkthrough.md#check-part-6-in-a-browser) cover owner approval, offline payment, demo history and renewal. The API uses a snapshot of the selected plan, a unique open membership per person and gym, and an exclusive end instant. Chat and ticket access remain separate future features.
+
 ## Parts 2–10 · Incremental delivery
 
 Each part includes its tests, review, setup changes and evidence. Use the [calendar](../PLANS.md) for target dates and the [journeys](product/user-journeys.md) for cross-feature acceptance. The hours are estimates.
@@ -70,7 +74,7 @@ Each part includes its tests, review, setup changes and evidence. Use the [calen
 ## Planning assumptions and risks
 
 - Use a private synthetic reference or an alternative site-check note for gym review. Discard demo evidence on reset. Keep real document collection out of the demo.
-- Use area and price filtering plus a saved distance preference. Propose membership terms and repeat-request rules as detailed in the API contract. These choices need owner review alongside this plan.
+- Use area and price filtering plus a saved distance preference. Use the confirmed membership rules in the API contract.
 - For the first food catalog, choose a small set of ingredients common in Indian meals with verified values, food IDs, preparation state, quantity basis and publication metadata. Review individual entries before use. [USDA FoodData Central data documentation](https://fdc.nal.usda.gov/data-documentation/).
 - The 54-hour estimate uses all 18 three-hour days. Database setup, login and seed integration are the largest early uncertainties. Re-estimate after Parts 1 and 2 using actual time and failures. Defer optional work and review any required scope change with the owner. Protect the eight-day release reserve.
 
