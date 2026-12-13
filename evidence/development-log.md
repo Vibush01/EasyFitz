@@ -226,3 +226,11 @@ Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --check`. 
 ## EFT-031 · Trainer recruitment
 
 13 December 2026 · Codex workspace · Build and test. Private session excerpt — “complete the part 9 and 10 and commit and push complete stage 3 uncommited data”. Isolated Part 8 in local commit `ccd088a`. Added six [hiring endpoints](../docs/api-contract.md#hiring--implemented--j6), shared validation, owner and trainer interfaces, a professional snapshot and both synthetic vacancy policies. Used the published listing to keep later private edits separate. Accepted candidates do not receive staff privileges. [Screens and files](../docs/foundation-walkthrough.md#check-part-9-in-a-browser) · [Checks](04-test/README.md).
+
+## EFT-032 · Integration and scope freeze
+
+13 December 2026 · Codex workspace · Build, test and review. Same private request as EFT-031. Connected six journeys with fresh registration, independent browser contexts and the existing synthetic roster. Exercised reimport on one replica, then restarted with a fresh disposable replica and the same temporary credentials. Extended expiry regression to real saved synthetic logs. Added strict type checks for the browser suite. [Outcome and fixes](04-test/README.md#eft-032--integration-and-reset--13-december-2026) · [File guide](../docs/foundation-walkthrough.md#check-part-10-in-a-browser) · [Deferred work](../docs/product/mvp-scope.md#stage-3-freeze).
+
+## EFT-033 · Stage 3 source delivery
+
+13 December 2026 · Codex workspace · Ship. Owner requested all pending Stage 3 changes be committed and pushed. Kept nutrition, hiring and the integrated rehearsal in separate commits for debugging. [Checkpoint record and verification](07-ship/README.md). This is source delivery only. Hosting and competition submission remain separate.

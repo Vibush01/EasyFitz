@@ -26,5 +26,7 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-029 | No separate recommendation | Publish the verified workout changes. | Unknown / unknown |
 | EFT-030 | High reasoning | Check health record isolation, day boundaries and conversions. | Unknown / unknown |
 | EFT-031 | GPT-6, high reasoning | Review hiring permissions, applicant privacy and concurrent submissions. | Unknown / unknown |
+| EFT-032 | GPT-6, high reasoning | Check session boundaries and linked transitions across six journeys. | Unknown / unknown |
+| EFT-033 | No separate recommendation | Publish the requested Stage 3 work. | Unknown / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

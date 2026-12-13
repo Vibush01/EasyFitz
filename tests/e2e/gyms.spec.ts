@@ -1,18 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { randomBytes } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-
-async function signIn(page: Page, id: string) {
-  const email = id + '@easyfit.test'
-  const row = readFileSync('private/browser-tests/demo-logins.csv', 'utf8')
-    .split(/\r?\n/).map(line => line.split(',')).find(fields => fields[2] === email)
-  if (!row) throw new Error('Missing test fixture')
-  await page.goto('/login')
-  await page.getByLabel('Email').fill(email)
-  await page.getByLabel('Password', { exact: true }).fill(row[3])
-  await page.getByRole('button', { name: 'Sign in' }).click()
-  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible()
-}
+import { register, signIn } from './steps.js'
 
 function click(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true }).click()
@@ -56,16 +43,7 @@ test('visitors filter approved gyms, inspect plans and return to their search', 
 test('independent review, owner correction and publication of a new fictional gym', async ({ page, browser }) => {
   const reviewer = await browser.newPage()
   try {
-    await page.goto('/register')
-    await click(page, 'Run a gym')
-    const password = randomBytes(18).toString('hex')
-    await page.getByLabel('Display name').fill('Sam Das')
-    await page.getByLabel('Email').fill(randomBytes(6).toString('hex') + '@example.test')
-    await page.getByLabel('Password', { exact: true }).fill(password)
-    await click(page, 'Create account')
-    await expect(page.getByText(/Account created/)).toBeVisible()
-    await page.getByLabel('Password', { exact: true }).fill(password)
-    await click(page, 'Sign in')
+    await register(page, 'owner', 'Sam Das')
     await page.getByLabel('Gym name').fill('Parkside Fitness')
     await page.getByLabel('Area', { exact: true }).fill('North Park')
     await page.getByLabel('Description').fill('A local studio with weights and group classes.')

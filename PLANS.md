@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**13 December 2026 · Stage 2.6 reviewed, Stage 3 built locally through Part 9.** The [API contract](docs/api-contract.md) covers all 43 routes. The [test record](evidence/04-test/README.md) covers 48 API tests and 20 Chrome tests locally. The final build part is the linked rehearsal and scope freeze. See the [eight-stage status](#eight-stage-status).
+**13 December 2026 · Stage 2.6 reviewed, Stage 3 complete for the synthetic competition demo.** The [API contract](docs/api-contract.md) covers all 43 routes. The [test record](evidence/04-test/README.md) covers 49 API tests and 21 Chrome tests locally, including all six connected journeys. [Build scope is frozen](docs/product/mvp-scope.md#stage-3-freeze). See the [eight-stage status](#eight-stage-status).
 
 **Free services only** — The owner confirmed this constraint for all development, testing, deployment and integrations on 13 December 2026. Prefer the free local demo. Verify any hosted option has no billable overages before use.
 
@@ -12,7 +12,7 @@
 
 **Backend approved on 13 December 2026** — Use a [same-origin modular Express API](docs/backend-architecture.md), npm workspaces, Mongoose and MongoDB-backed sessions with email and Argon2id password authentication.
 
-**Next decision** — Complete Part 10 with the linked rehearsal and repeat import and reset checks. The original estimate allows five hours. Preserve the eight-day testing reserve. Request authorization before commits and pushes.
+**Next work** — Stage 4 release testing. Repeat the [linked flow](docs/foundation-walkthrough.md#check-part-10-in-a-browser) from a clean checkout, check access boundaries and log reproducible defects. Keep optional features in the backlog. Preserve the eight-day testing reserve. Request authorization before commits and pushes.
 
 ## Eight-stage status
 
@@ -47,7 +47,7 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 | 2.7 | Tests, release, recovery and CI | Local tests running. Release rehearsal, recovery and CI pending. |
 | 2.8 | Acceptance criteria, estimates and dependencies | Ten-part estimate and six journeys documented. Revisit timing as work lands. |
 
-### 3 · Build — nine of ten parts complete
+### 3 · Build — all ten parts complete
 
 | Part | Deliverable | Status |
 | --- | --- | --- |
@@ -60,20 +60,20 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 | 3.7 | Workout logging and history | Complete for personal quick logging |
 | 3.8 | Nutrition, weight and progress | Complete for manual targets, basic foods and weight history |
 | 3.9 | Recruitment and applications | Complete for verified gyms and trainer decisions |
-| 3.10 | Integrate the six journeys and freeze scope | Next |
+| 3.10 | Integrate the six journeys and freeze scope | Complete for the local competition demo |
 
 ### 4–8 · Verification and delivery
 
 | Stage | Part | Status |
 | --- | --- | --- |
-| 4 · Test | API and database checks | 48 passing locally |
-| 4 | Browser checks | 20 passing locally |
-| 4 | Complete six-journey regression and final access checks | Pending remaining features |
+| 4 · Test | API and database checks | 49 passing locally |
+| 4 | Browser checks | 21 passing locally |
+| 4 | Linked six-journey regression and final access checks | Linked rehearsal passed locally. Release regression and final access review pending |
 | 5 · Review | Code, privacy and interface checks during development | Ongoing |
 | 5 | Independent review, accessibility, fixes and retesting | Pending |
-| 6 · Document | Setup, file walkthrough, API and demo guide | Current for Parts 1–9 |
+| 6 · Document | Setup, file walkthrough, API and demo guide | Current for Parts 1–10 |
 | 6 | Final user guide, known limitations and clean setup verification | Pending |
-| 7 · Ship | GitHub source checkpoints | Published through [Part 7](https://github.com/Vibush01/EasyFitz/commit/f4e335650e7e0a083cb32391511bd82b7531b9cb) |
+| 7 · Ship | GitHub source checkpoints | Stage 3 [source history](https://github.com/Vibush01/EasyFitz/commits/main/) and [checkpoint record](evidence/07-ship/README.md) |
 | 7 | Runnable release verification, demo rehearsal and submission | Pending |
 | 8 · Automate | Repeatable local build, tests and disposable demo setup | Available |
 | 8 | CI, failure handling and recorded automation run | Pending |
@@ -91,7 +91,7 @@ The owner aims to submit on **9–10 January 2027**, earlier if ready. The offic
 
 ### Development allocation
 
-The day numbers below count from 12 December. Each date has a three-hour baseline. If two parts share a date, finish one and use the remaining time for the next. For example, 16 December has two hours for the foundation and one for authentication.
+The original estimates below are retained for comparison. The local build finished early on 13 December. The day numbers count from 12 December. Each date has a three-hour baseline. If two parts share a date, finish one and use the remaining time for the next. For example, 16 December has two hours for the foundation and one for authentication.
 
 | Part | Days | Hours | Dates | Checkpoint |
 | --- | --- | ---: | --- | --- |

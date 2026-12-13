@@ -29,5 +29,7 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-029 | Ship | [Part 7 checkpoint](07-ship/README.md) | Verified GitHub revision and clean tree |
 | EFT-030 | Build and test | [Nutrition and progress](03-build/README.md), [checks](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md#check-part-8-in-a-browser) | J1 daily totals, traceable foods, personal chart and table |
 | EFT-031 | Build and test | [Hiring](03-build/README.md), [checks](04-test/README.md), [file guide](../docs/foundation-walkthrough.md#check-part-9-in-a-browser) | J6 credential checks, vacancy creation, branch isolation, applications and decisions |
+| EFT-032 | Build and test | [Connected rehearsal](04-test/README.md#eft-032--integration-and-reset--13-december-2026), [screenshot](04-test/EFT-032-journeys.png), [scope freeze](../docs/product/mvp-scope.md#stage-3-freeze) | J1–J6, session invalidation, reimport, restart and personal history at expiry |
+| EFT-033 | Ship | [Stage 3 source checkpoints](07-ship/README.md) | Parts 8–10 source, documentation and evidence |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

@@ -26,3 +26,5 @@
 | EFT-029 | Git, npm and Chrome | Checked pending files, ran regression checks and verified GitHub main. |
 | EFT-030 | USDA CSV comparison, Zod, MongoDB, Supertest, React and Chrome | Checked food records, calculated totals, fixed retry status codes and verified both views. |
 | EFT-031 | TypeScript, React, MongoDB, Supertest, Chrome and Git | Tested publication boundaries, competing writes and dashboard handoffs. Saved the Part 8 work locally. |
+| EFT-032 | Playwright browser contexts, TypeScript, Vitest and MongoDB | Rehearsed connected roles, repeated provisioning, verified reset, tested expiration and checked browser test types. |
+| EFT-033 | Git and local file checks | Reviewed Stage 3 changes, ignored files, local documentation links and source history. |

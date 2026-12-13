@@ -1,6 +1,6 @@
-# Competition journeys and proposed acceptance checks
+# Competition journeys and acceptance checks
 
-These are test scenarios, not execution results. Use synthetic identities and two unrelated gyms. The first gym connects journeys 2–6. The second exposes missing authorization checks.
+The [linked browser test](../../tests/e2e/journeys.spec.ts) exercises J1–J6. See the [results and adverse cases](../../evidence/04-test/README.md#eft-032--integration-and-reset--13-december-2026). Use synthetic identities and two unrelated gyms. The first gym connects journeys 2–6. The second exposes missing authorization checks.
 
 | ID | Journey | Expected result | Failure case to exercise |
 | --- | --- | --- | --- |

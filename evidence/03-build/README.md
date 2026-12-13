@@ -110,3 +110,7 @@ A verified owner can post a coaching role and review a professional snapshot for
 ## MANUAL EVIDENCE REQUIRED
 
 - [ ] Capture the task, visible model settings and hiring result in `EasyFitTrack/Codex-Evidence/03-Build/EFT-031-recruitment.png`. Keep any supported sanitized session export in the same private folder.
+
+# EFT-032 · Integrated demo · 13 December 2026
+
+The final build connects the six [acceptance journeys](../../docs/product/user-journeys.md) in one [browser rehearsal](../../tests/e2e/journeys.spec.ts). The [test record](../04-test/README.md#eft-032--integration-and-reset--13-december-2026) covers the connected flow and reset. The [frozen scope](../../docs/product/mvp-scope.md#stage-3-freeze) excludes optional extensions while release checks proceed.

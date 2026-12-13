@@ -144,6 +144,15 @@ it('keeps the agreed price, confirms full payment once and expires exactly at th
   await pay({ ...payment, method: 'cash' }).expect(409)
   await pay(receipt()).expect(409)
   await member.post(gym.path, gym.body).expect(409)
+  const timestamp = now.toISOString()
+  const date = new Date(now.getTime() + 330 * 60_000).toISOString().slice(0, 10)
+  const workout = await member.post('/me/workouts', {
+    performedAt: timestamp, exercises: [{ exerciseId: 'squat', sets: [{ reps: 11 }] }],
+  }).expect(201)
+  const weight = await member.post('/me/weights', { measuredAt: timestamp, kg: 67.4 }).expect(201)
+  const meal = await member.post('/me/meals', {
+    eatenAt: timestamp, foodId: '173944', category: 'Breakfast', quantity: 1, unit: 'serving',
+  }).expect(201)
   const end = Date.parse(one.body.endsAt)
   expect(end - now.getTime()).toBe(30 * day)
   const previous = now
@@ -155,6 +164,9 @@ it('keeps the agreed price, confirms full payment once and expires exactly at th
     expect((await manager.get(gym.queue + '?status=expired')).body.items.some((r: { id: string }) => r.id === row.id)).toBe(true)
     expect((await manager.get(gym.queue + '?status=active')).body.items).toHaveLength(0)
     await member.get('/me/profile').expect(200)
+    expect((await member.get('/me/workouts').expect(200)).body.items).toContainEqual(workout.body)
+    expect((await member.get('/me/weights').expect(200)).body.items).toContainEqual(weight.body)
+    expect((await member.get('/me/nutrition?date=' + date).expect(200)).body.entries).toContainEqual(meal.body)
     const renewed = await member.post(gym.path, gym.body).expect(201)
     expect(renewed.body.plan.pricePaise).toBe(140000)
     expect((await pay(payment)).body).toMatchObject({ status: 'expired', access: false, endsAt: one.body.endsAt })

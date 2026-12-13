@@ -1,6 +1,16 @@
 # Competition release scope
 
-**Approved by the product owner on 12 December 2026.** This is a scope decision. Technical design, detailed acceptance criteria, estimates and implementation still need review. This page governs release priority where a [product requirement](requirements.md) spans multiple phases.
+**Approved by the product owner on 12 December 2026.** The [implementation plan](../implementation-plan.md) records delivery of the ten build parts. This page governs release priority where a [product requirement](requirements.md) spans multiple phases.
+
+## Stage 3 freeze
+
+The 13 December 2026 build includes the Must have features below for the synthetic demo. The linked [acceptance rehearsal](../../tests/e2e/journeys.spec.ts) and [results](../../evidence/04-test/README.md#eft-032--integration-and-reset--13-december-2026) define the regression baseline. During release testing, prioritize reproducible failures in these journeys, privacy, usability and setup. Keep optional additions in the [backlog](../../BACKLOG.md).
+
+- The app uses fictional accounts, verification, payments and applications. Trainer verification comes from demo flags. Acceptance records a decision without creating staff permissions.
+- Gym results use text and price filters. A preferred radius can be saved. Distance matching needs coordinates.
+- Nutrition uses manual targets and 11 sourced foods. Personal records are private and the local demo resets on restart.
+- Hiring updates are fetched on refresh. Employment onboarding and real credential processing are outside this demo.
+- The tests cover local Chrome and a disposable replica. Clean release installation, broader accessibility and privacy review, recovery, CI and submission remain open.
 
 ## Must have
 

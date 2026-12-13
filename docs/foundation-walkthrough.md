@@ -1,6 +1,6 @@
-# Parts 1–9 walkthrough
+# Parts 1–10 walkthrough
 
-Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans. Part 6 covers membership requests, owner decisions, payments and access dates. Part 7 adds the personal exercise library, set editor and workout history. Part 8 adds daily nutrition, manual targets and a weight chart. Part 9 connects verified gym vacancies to trainer applications.
+Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans. Part 6 covers membership requests, owner decisions, payments and access dates. Part 7 adds the personal exercise library, set editor and workout history. Part 8 adds daily nutrition, manual targets and a weight chart. Part 9 connects verified gym vacancies to trainer applications. Part 10 exercises the connected demo and checks reset behaviour.
 
 ## Start the app
 
@@ -44,7 +44,7 @@ To see how the compiled app is served, stop the development servers, run `npm ru
 
 In development, a 404 at the backend root on port 3001 is expected. Use a health endpoint to check that server. If the page loads but says **API offline**, check the port 3001 terminal and liveness endpoint. If it says **Database offline** while liveness is healthy, check the backend terminal for the MongoDB download or retry message. Use **Retry** in the footer to refresh the status. If a terminal reports that a port is in use, `lsof -nP -iTCP:5173 -iTCP:3001 -sTCP:LISTEN` shows whether a copy is already running.
 
-Developer Tools → **Network** shows the browser's `/health/live` and `/health/ready` requests. In a separate terminal, `npm run typecheck` checks both workspaces, `npm test` tests the API and real database transactions, and `npm run test:e2e` builds the app and tests it in local Google Chrome.
+Developer Tools → **Network** shows the browser's `/health/live` and `/health/ready` requests. In a separate terminal, `npm run typecheck` checks all workspaces and the browser tests, `npm test` tests the API and real database transactions, and `npm run test:e2e` builds the app and tests it in local Google Chrome.
 
 ## Check Part 2 in a browser
 
@@ -148,6 +148,29 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 3. As owner2, choose Summit Loop, refresh hiring and filter by Floor Trainer. Compare the seeded applicant with the new applicant. Shortlist the new one. Refresh applications as trainer2 to see the change. Acceptance and rejection are final and require confirmation.
 4. If the board or queue looks stale, use its refresh control. Inspect `GET /api/v1/vacancies`, `GET /api/v1/me/applications` and the [gym-specific endpoints](api-contract.md#hiring--implemented--j6) in separate sessions. A 409 usually means the application already exists or a decision changed. A 403 can indicate an unverified gym or missing trainer credentials.
 
+## Check Part 10 in a browser
+
+Use the [connected Playwright test](../tests/e2e/journeys.spec.ts) to rehearse the competition demo on a separate local server. From the root with dependencies and Chrome installed, run the following commands. Leave port 3017 available. No changes to the private environment file are needed.
+
+```sh
+npm run typecheck
+npm test
+npm run test:e2e
+```
+
+To replay only the linked browser journey with a visible window, run `npm run test:e2e -- tests/e2e/journeys.spec.ts --headed`. Each test step names a journey. Use the first failing step, the session’s role and the [API contract](api-contract.md) to locate the fault. Keep local failure reports private.
+
+| Step | Check |
+| --- | --- |
+| J1 | A new member chooses home training and saves a workout, weight, daily targets and a meal before joining a gym. |
+| J2 | A separate new owner submits Willow Lane Fitness and a paid plan. The private listing cannot recruit and is absent from area search. |
+| J3 | An independent reviewer verifies the submission. The owner refreshes and gains hiring controls. |
+| J4 | The member finds the approved plan by area. Only the intended gym receives the request. |
+| J5 | Approval leaves the member awaiting payment. Recording full cash payment activates access with dates. |
+| J6 | The member creates a trainer profile and applies at that same gym. The owner accepts. The applicant sees the decision, switches back to Member and reopens the membership and all personal logs. |
+
+The [reset test](../apps/api/tests/demo.test.ts) uses its own temporary credentials and disposable replicas. It checks that reimport retains edits and restarting restores the initial records, with new dates and no old sessions. It never drops an external database. [Known limits and remaining review](product/mvp-scope.md#stage-3-freeze)
+
 ## Follow one request through the code
 
 1. The root `package.json` maps `npm run dev` to [scripts/dev.mjs](../scripts/dev.mjs), which starts Vite and launches the Express process.
@@ -165,6 +188,9 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [package.json](../package.json) | Declares the npm workspaces and shared commands. |
 | [package-lock.json](../package-lock.json) | Records exact dependency versions for `npm ci`. npm updates it when dependencies change. |
 | [tsconfig.base.json](../tsconfig.base.json) | Shared strict TypeScript settings inherited by the web and API workspaces. |
+| [tests/tsconfig.json](../tests/tsconfig.json) | Adds browser checks and the Playwright configuration to strict type checking. |
+| [tests/e2e/steps.ts](../tests/e2e/steps.ts) | Shared fictional registration, validated test account loading, sign-in and trainer setup. |
+| [tests/e2e/journeys.spec.ts](../tests/e2e/journeys.spec.ts) | Links J1–J6 through one fresh account, one new gym and independent browser sessions. |
 | [scripts/dev.mjs](../scripts/dev.mjs) | Launches Vite and Express together and coordinates stopping them. |
 | [playwright.config.ts](../playwright.config.ts) | Directs Playwright to Chrome and starts an isolated compiled app on port 3017. |
 | [tests/e2e/foundation.spec.ts](../tests/e2e/foundation.spec.ts) | Browser checks for theme persistence, keyboard use, mobile sign-in screens, roster IDs and service failure recovery. |
@@ -260,6 +286,7 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [tests/memberships.test.ts](../apps/api/tests/memberships.test.ts) | Controlled clock, trial, concurrency, price snapshot, expiry, authorization and repeat import checks. |
 | [tests/gyms.test.ts](../apps/api/tests/gyms.test.ts) | Database tests for isolation, retries, review races, publication privacy, price thresholds and pagination. |
 | [tests/identity.test.ts](../apps/api/tests/identity.test.ts) | Exercises real authentication, session expiry, invalid requests, cross-gym fixtures and profile privacy. |
+| [tests/demo.test.ts](../apps/api/tests/demo.test.ts) | Checks repeat import and clean local restart with a private temporary sheet and separate databases. |
 | [tests/foundation.test.ts](../apps/api/tests/foundation.test.ts) | Tests config validation, health responses, route fallback, transaction commit and rollback, and database shutdown. |
 
 ### Product and engineering docs · `docs/`
@@ -268,7 +295,7 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | --- | --- |
 | [foundation-walkthrough.md](foundation-walkthrough.md) | This run guide and file map. |
 | [backend-architecture.md](backend-architecture.md) | Approved system shape, permissions, MongoDB relationships and backend conventions. |
-| [api-contract.md](api-contract.md) | API design and expected responses. Future routes become available in their feature slices. |
+| [api-contract.md](api-contract.md) | All 43 Stage 3 routes, access requirements, inputs and expected responses. |
 | [implementation-plan.md](implementation-plan.md) | Ten parts with feature order, acceptance checks and effort estimates. |
 | [technology-options.md](technology-options.md) | Technology choices and options still under review. |
 | [decisions/0001-mern-typescript.md](decisions/0001-mern-typescript.md) | Why the project uses MERN and TypeScript. |
@@ -293,7 +320,7 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [competition-scorecard.md](../evidence/competition-scorecard.md) | Remaining gaps against the submission criteria. |
 | [01-understand/discovery.md](../evidence/01-understand/discovery.md) | Discovery decisions and product scope history. |
 | [02-plan/approval.md](../evidence/02-plan/approval.md) | Initial scope and planning approvals. |
-| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–9 build record and captured previews. |
+| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–10 build record and captured previews. |
 | [Desktop](../evidence/03-build/EFT-016-desktop.png), [light](../evidence/03-build/EFT-016-light.png) and [mobile](../evidence/03-build/EFT-016-mobile.png) PNG files | Reference screenshots captured in Chrome. |
 | [Sign-in](../evidence/03-build/EFT-017-signin.png) and [mobile account](../evidence/03-build/EFT-017-account.png) | Part 2 Chrome screenshots. |
 | [Goals](../evidence/03-build/EFT-018-goals.png), [gym preferences](../evidence/03-build/EFT-018-distance.png) and [trainer view](../evidence/03-build/EFT-018-trainer.png) | Part 3 browser screenshots with fictional data. |
@@ -303,7 +330,8 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [Daily nutrition](../evidence/03-build/EFT-030-nutrition.png) and [weight history](../evidence/03-build/EFT-030-progress.png) | Part 8 desktop and mobile screenshots with fictional values. |
 | [Owner hiring](../evidence/03-build/EFT-031-hiring.png) and [mobile application](../evidence/03-build/EFT-031-apply.png) | Part 9 screenshots with synthetic applicants. |
 | [Quick log](../evidence/03-build/EFT-028-workout.png) and [mobile history](../evidence/03-build/EFT-028-mobile.png) | Part 7 screenshots with fictional activity. |
-| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–9 test results, failures and resolutions. |
+| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–10 test results, failures and resolutions. |
+| [Linked rehearsal](../evidence/04-test/EFT-032-journeys.png) | Accepted trainer application from the connected Chrome run. |
 | [05-review/README.md](../evidence/05-review/README.md), [06-document/README.md](../evidence/06-document/README.md), [07-ship/README.md](../evidence/07-ship/README.md), [08-automate/README.md](../evidence/08-automate/README.md) | Instructions for collecting evidence in later stages. |
 
 ### Local and generated directories

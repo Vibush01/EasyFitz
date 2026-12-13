@@ -1,6 +1,6 @@
 # Backlog and decision queue
 
-The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. Parts 1–9 are complete. Continue with the [development plan](PLANS.md).
+The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. Stage 3 is complete. Keep the [frozen demo scope](docs/product/mvp-scope.md#stage-3-freeze) stable during Stage 4. Record reproducible defects with the affected journey, role, steps, expected and actual behaviour, and retest result. Continue with the [development plan](PLANS.md).
 
 ## Decisions to resolve
 

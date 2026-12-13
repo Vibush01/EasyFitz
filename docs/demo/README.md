@@ -41,6 +41,10 @@ Use trainer2 to log a timed exercise and a repetition exercise without a members
 
 Use owner1 to review Tej Kumar (trainer3) at Lime Yard. Strength Coach requires verification. Trainer1 is verified and eligible. Trainer2 can apply to Floor Trainer at Summit Loop, where owner2 can also see Anya Roy (trainer4) shortlisted. Open the Hiring tab and switch to Cedar Steps to check the pending gym has no hiring tools. Refresh after changing roles in another session. See the [hiring guide](../foundation-walkthrough.md#check-part-9-in-a-browser).
 
+## Connected rehearsal
+
+Run `npm run test:e2e -- tests/e2e/journeys.spec.ts` with Chrome installed and port 3017 free. The test creates a new member, an independent new owner and Willow Lane Fitness. It uses admin2 and owner1 in separate browser contexts. Its records belong to the disposable test server. Use the [rehearsal guide](../foundation-walkthrough.md#check-part-10-in-a-browser) for checkpoints and the shortcuts below to explore the seeded accounts.
+
 ## Demo walkthrough
 
 1. **Verification** — Check that search shows only A and B. Submit D as owner3, approve as admin1 and check that D appears. Use an independent fresh submission for the second reviewer. Reject conflicting second decisions.

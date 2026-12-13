@@ -1,33 +1,5 @@
-import { randomBytes } from 'node:crypto'
-import { expect, test, type Page } from '@playwright/test'
-
-function button(page: Page, name: string) {
-  return page.getByRole('button', { name, exact: true })
-}
-
-async function register(page: Page, coach = false) {
-  const email = randomBytes(8).toString('hex') + '@example.test'
-  const password = randomBytes(16).toString('hex')
-  await page.goto('/register')
-  if (coach) await button(page, 'Coach').click()
-  await page.getByLabel('Display name').fill('Riya Patel')
-  await page.getByLabel('Email').fill(email)
-  await page.getByLabel('Password', { exact: true }).fill(password)
-  await button(page, 'Create account').click()
-  await expect(page.getByText(/Account created/)).toBeVisible()
-  await page.getByLabel('Password', { exact: true }).fill(password)
-  await button(page, 'Sign in').click()
-  await expect(page.getByRole('heading', { name: 'Riya Patel' })).toBeVisible()
-}
-
-async function coachProfile(page: Page) {
-  await page.getByLabel('Coaching summary').fill('I help new runners build endurance with group training.')
-  await page.getByLabel('Years of coaching experience').fill('0')
-  await button(page, 'Cardio').click()
-  await page.getByLabel('Interested in finding work at a gym').check()
-  await button(page, 'Save trainer profile').click()
-  await expect(page.getByText('Unverified', { exact: true })).toBeVisible()
-}
+import { expect, test } from '@playwright/test'
+import { button, coachProfile, register } from './steps.js'
 
 test('home onboarding, multiple goals, editable discovery preferences and trainer switching', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 940 })
@@ -109,7 +81,7 @@ test('home onboarding, multiple goals, editable discovery preferences and traine
 })
 
 test('coach-first sign-up offers a personal profile under the same login', async ({ page }) => {
-  await register(page, true)
+  await register(page, 'trainer')
   await expect(page.getByRole('heading', { name: 'Start coaching' })).toBeVisible()
   await coachProfile(page)
   await expect(page.getByText('Interested', { exact: true })).toBeVisible()
@@ -140,7 +112,7 @@ test('removing the primary goal keeps the remaining goal and cancelling preserve
 })
 
 test('trainer logs mixed sets without a gym and sees the private history as a member on mobile', async ({ page }) => {
-  await register(page, true)
+  await register(page, 'trainer')
   await coachProfile(page)
   await expect(page).toHaveURL('/account/trainer')
   await page.getByRole('link', { name: 'My workouts' }).click()
@@ -217,7 +189,7 @@ test('mobile workout editor keeps a failed save for retry and cancellation disca
 })
 
 test('nutrition targets and food persist across member and trainer views, including a lost response', async ({ page }) => {
-  await register(page, true)
+  await register(page, 'trainer')
   await coachProfile(page)
   await page.getByRole('link', { name: 'My nutrition' }).click()
   await button(page, 'Set targets').click()

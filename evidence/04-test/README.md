@@ -130,3 +130,30 @@ Two API tests initially returned 201 on retries. Express had set the success cod
 # EFT-031 · Recruitment · 13 December 2026
 
 Type checking passed. All four [targeted API tests](../../apps/api/tests/recruitment.test.ts) passed. The full `npm test` run passed 48 tests and `npm run test:e2e` built both apps and passed 20 Chrome tests. The checks covered stale grants, professional snapshots, verification rules, duplicate publication retries, competing submissions and decisions, shortlist preservation on reimport and terminal status. The [browser test](../../tests/e2e/gyms.spec.ts) checked the unverified trainer’s restricted vacancy, an open role, mobile application, owner shortlist, acceptance and switching to a pending gym.
+
+# EFT-032 · Integration and reset · 13 December 2026
+
+| Check | Observed outcome |
+| --- | --- |
+| `npm run typecheck` | Passed for the API, web app, shared schemas and browser suite. |
+| `npm test` | 49 passed across eight files, including the disposable [database rehearsal](../../apps/api/tests/demo.test.ts) and [membership expiry regression](../../apps/api/tests/memberships.test.ts). |
+| `npm run test:e2e` | Both builds succeeded and 21 local Chrome tests passed. The [linked run](../../tests/e2e/journeys.spec.ts) also passed in isolation. |
+| Compiled local preview | Port 3021 returned ready, the owner hiring page returned 200 and signed-out vacancy access returned 401. |
+
+### Linked rehearsal
+
+A new fictional member logged a workout, a meal, manual targets and weight at home. An independent owner created Willow Lane Fitness and its plan. The member could not discover the gym before review. A reviewer approved it, the member requested its plan, and the owner confirmed the full payment after approval. The same member then created a trainer profile, applied and saw the [accepted decision](EFT-032-journeys.png). Returning to Member preserved all four personal records and active membership. The unrelated owner had neither the membership request nor the application.
+
+The other suites check adverse cases, including private records, rejected submissions, overlapping requests, partial payment, restricted vacancies, duplicate applications and stale decisions. At the exact membership end instant the API denied gym access while retaining workouts, weight and nutrition.
+
+### Data lifecycle and fixes
+
+Repeated provisioning preserved the reference membership, profile edit, application decision, added weight and record counts. A fresh test replica restored the 15 accounts, four gyms, seven memberships, two vacancies, two applications and empty fitness logs. The same temporary login worked, the prior cookie failed and membership dates were rebuilt. No external database was reset.
+
+The first independent browser TypeScript check found extensionless helper imports under NodeNext. Using explicit `.js` imports resolved those errors. Strict indexed access then exposed unchecked CSV fields. A shared loader now validates test rows without printing credentials. The root check includes [tests/tsconfig.json](../../tests/tsconfig.json).
+
+No blocking failure remained in this run. Testing was local in Chrome with synthetic data. Independent review, broader device and accessibility checks, clean release setup and recovery remain open.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the test totals and linked journey result as `EasyFitTrack/Codex-Evidence/04-Test/EFT-032-results.png`. Crop private paths, credentials and headers. Keep any supported sanitized session export in the same private folder.

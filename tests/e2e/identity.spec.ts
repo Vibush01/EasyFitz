@@ -1,14 +1,13 @@
 import { expect, test } from '@playwright/test'
-import { readFileSync } from 'node:fs'
+import { testAccounts } from './steps.js'
 import { randomBytes } from 'node:crypto'
 
 test('all 15 isolated demo accounts sign in through the form and sign out', async ({ page }) => {
   test.setTimeout(90_000)
-  const lines = readFileSync('private/browser-tests/demo-logins.csv', 'utf8').trim().split(/\r?\n/).slice(1)
-  expect(lines.length).toBe(15)
+  const accounts = testAccounts()
+  expect(accounts.length).toBe(15)
   await page.goto('/')
-  for (const line of lines) {
-    const [role, name, email, password] = line.split(',')
+  for (const { role, name, email, password } of accounts) {
     await page.locator('a[href="/workspaces/' + role + '"]').click()
     await page.getByRole('button', { name: email, exact: true }).click()
     await expect(page.getByLabel('Email')).toHaveValue(email)

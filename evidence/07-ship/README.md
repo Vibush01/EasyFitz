@@ -43,3 +43,13 @@ Published all 31 pending workout, documentation and evidence files to [GitHub ma
 ## MANUAL EVIDENCE REQUIRED
 
 - [ ] Capture the GitHub commit page and changed file count in `EasyFitTrack/Codex-Evidence/07-Ship/EFT-029-checkpoint.png`. Exclude private tabs and paths.
+
+# EFT-033 · Stage 3 source checkpoints · 13 December 2026
+
+The owner authorized all outstanding Stage 3 work for GitHub main. The [source history](https://github.com/Vibush01/EasyFitz/commits/main/) separates [Part 8 nutrition](https://github.com/Vibush01/EasyFitz/commit/ccd088afd9474bf22ecf338b5811f02f52cfb6ed), [Part 9 recruitment](https://github.com/Vibush01/EasyFitz/commit/bd97a7e162a0075e5fa0a224b51a71f89ea04af2) and Part 10, the commit containing this record. [Local checks](../04-test/README.md#eft-032--integration-and-reset--13-december-2026) cover all three.
+
+Confirm publication by comparing `git rev-parse HEAD` with `git ls-remote origin refs/heads/main` at handoff. Use `git status -sb` to check for remaining files. The private environment and login sheets are excluded. The local preview is disposable and no public deployment is included.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the three GitHub commits and matching main revision as `EasyFitTrack/Codex-Evidence/07-Ship/EFT-033-stage-3.png`. Exclude private tabs and paths.

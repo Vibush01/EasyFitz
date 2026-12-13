@@ -2,11 +2,13 @@
 
 EasyFitTrack connects personal fitness tracking, gym discovery, membership management and trainer hiring. People can track workouts at home, join a gym or become a trainer without losing their history. One owner can operate multiple independent gyms and branches.
 
-**Stage 3 · Part 9 complete locally · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts, food and weight at home or at the gym. Verified gyms can publish roles and review trainer applications.
+**Stage 3 · All 10 build parts complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts, food and weight at home or at the gym. Verified gyms can publish roles and review trainer applications.
 
 ![EasyFitTrack desktop preview](evidence/03-build/EFT-016-desktop.png)
 
 [All eight stages and current part status](PLANS.md#eight-stage-status)
+
+The [six-journey rehearsal](docs/foundation-walkthrough.md#check-part-10-in-a-browser) follows a new home exerciser through a paid membership and trainer application. It uses fictional data in separate browser sessions. The [scope freeze](docs/product/mvp-scope.md#stage-3-freeze) lists demo limits and remaining release checks.
 
 ## Run locally
 
@@ -91,7 +93,7 @@ Use only free services across this project. The local demo needs no provider, cr
 
 | Command | Purpose |
 | --- | --- |
-| `npm run typecheck` | Strict TypeScript checks for the web app, API and shared schemas |
+| `npm run typecheck` | Strict TypeScript checks for the web app, API, shared schemas and Playwright tests |
 | `npm test` | API tests including real transactions against disposable MongoDB |
 | `npm run test:e2e` | Build, start and exercise the UI using locally installed Google Chrome. Screenshots go to test-results/. |
 | `npm audit` | Check the lockfile for reported dependency vulnerabilities |
@@ -110,4 +112,4 @@ Use only free services across this project. The local demo needs no provider, cr
 | Competition demo | [Accounts, gym scenarios and provisioning plan](docs/demo/README.md) |
 | Competition evidence | [Evidence pack](evidence/README.md) · [Index](evidence/evidence-index.md) · [Change history](CHANGELOG.md) |
 
-Use only synthetic demo data and sanitized evidence in this workspace. Keep private source material outside a future public repository.
+Use only synthetic demo data and sanitized evidence in this workspace. Keep private source material outside the repository.

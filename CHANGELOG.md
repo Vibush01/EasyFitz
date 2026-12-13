@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-13 · Stage 3, Part 10
+
+- Connected J1–J6 in one browser rehearsal with a fresh member, owner and gym, an independent reviewer and an unrelated gym owner.
+- Verified reimport, disposable restart, stale sessions and access to personal records at the membership expiry boundary.
+- Extended strict TypeScript checks to the Playwright suite. Froze the [Stage 3 scope](docs/product/mvp-scope.md#stage-3-freeze) for release testing.
+
 ## 2026-12-13 · Stage 3, Part 9
 
 - Added vacancy publication, optional verification requirements, trainer job search and application history.
