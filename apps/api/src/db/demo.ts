@@ -1,3 +1,5 @@
+import { vacancyInput } from '@easyfittrack/profiles/recruitment'
+import { applicationFor } from '../modules/recruitment/models.js'
 import { Types } from 'mongoose'
 import { details, planInput } from '@easyfittrack/profiles/gyms'
 import { fitnessSchema, trainerSchema } from '@easyfittrack/profiles'
@@ -85,6 +87,10 @@ export async function provisionDemo(models: Models, directory: string) {
 }
 
 const businesses = z.object({
+  vacancies: z.array(vacancyInput.extend({ id: z.string(), gym: z.string() })).length(2),
+  applications: z.array(z.strictObject({
+    vacancy: z.string(), applicant: z.string(), status: z.enum(['submitted', 'shortlisted']),
+  })).length(2),
   memberships: z.array(z.strictObject({
     user: z.string(), plan: z.string(), status: z.enum(['requested', 'awaitingPayment', 'active', 'expired']),
     startDay: z.number().int().optional(), paidPaise: z.number().int().positive().optional(),
@@ -96,9 +102,9 @@ const businesses = z.object({
   plans: z.array(z.object({ id: z.string(), gym: z.string(), days: z.number(), pricePaise: z.number() })).length(4),
 })
 
-async function provisionGyms({ Gym, Grant, Review, User, Membership }: Models) {
+async function provisionGyms({ Gym, Grant, Review, User, Membership, Trainer, Vacancy, Application }: Models) {
   const source = new URL('../../../../docs/demo/roster.json', import.meta.url)
-  const { gyms, plans, memberships } = businesses.parse(JSON.parse(await readFile(source, 'utf8')))
+  const { gyms, plans, memberships, vacancies, applications } = businesses.parse(JSON.parse(await readFile(source, 'utf8')))
   const users = await User.find({ demoId: { $exists: true } }).select('demoId name reviewer').lean()
   const identities = new Map(users.map(user => [user.demoId, user]))
   await Gym.db.transaction(async session => {
@@ -159,6 +165,27 @@ async function provisionGyms({ Gym, Grant, Review, User, Membership }: Models) {
           amountPaise: sample.paidPaise, confirmedBy: owner._id, method: 'cash', paymentId: randomUUID(), paidAt: start,
         } }),
       }).save({ session })
+    }
+    for (const { id, gym: gymKey, ...details } of vacancies) {
+      const gym = await Gym.findOne({ demoId: gymKey }).session(session).lean()
+      if (!gym?.published) throw new Error('Demo vacancy requires a published gym.')
+      const job = await Vacancy.findOneAndUpdate({ demoId: id }, {
+        $setOnInsert: { gymId: gym._id, publishedAt: new Date(anchor), ...details },
+      }, { upsert: true, returnDocument: 'after', session }).lean()
+      if (!job || !job.gymId.equals(gym._id)) throw new Error('Invalid demo vacancy.')
+      for (const sample of applications.filter(row => row.vacancy === id)) {
+        const user = identities.get(sample.applicant)
+        const owner = identities.get(gyms.find(g => g.id === gymKey)?.owner)
+        if (!user || !owner) throw new Error('Invalid demo applicant or owner.')
+        const profile = await Trainer.findOne({ userId: user._id }).session(session).lean()
+        if (!profile || (job.verifiedOnly && !profile.verified)) throw new Error('Ineligible demo trainer.')
+        const fields = applicationFor(job, gym.published.name, user.name, profile, new Date(anchor))
+        await Application.updateOne({ trainerId: profile._id, vacancyId: job._id }, {
+          $setOnInsert: { ...fields, status: sample.status, ...(sample.status === 'shortlisted' && {
+            decidedBy: owner._id, decidedAt: new Date(anchor),
+          }) },
+        }, { upsert: true, session })
+      }
     }
   })
 }

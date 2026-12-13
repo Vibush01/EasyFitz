@@ -2,7 +2,7 @@
 
 EasyFitTrack connects personal fitness tracking, gym discovery, membership management and trainer hiring. People can track workouts at home, join a gym or become a trainer without losing their history. One owner can operate multiple independent gyms and branches.
 
-**Stage 3 · Part 8 complete locally · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts, food and weight at home or at the gym.
+**Stage 3 · Part 9 complete locally · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts, food and weight at home or at the gym. Verified gyms can publish roles and review trainer applications.
 
 ![EasyFitTrack desktop preview](evidence/03-build/EFT-016-desktop.png)
 
@@ -21,7 +21,7 @@ The `dev:demo` command explicitly uses the disposable database even when your pr
 
 Open [EasyFitTrack](http://127.0.0.1:5173/). Vite proxies the API to 127.0.0.1 on port 3001. Stop both with Ctrl+C. Restart the development command after API source changes. The web app reloads automatically.
 
-The default demo starts a disposable single-member MongoDB 8.2.11 replica set on loopback. The first run needs internet access to download the MongoDB binary. The initial download was about 77 MB on macOS arm64. Each restart clears local edits, reviews, registrations and sessions, then restores seven membership examples, four gyms and the 15 roster accounts from the same private sheet. Wait for **System online**.
+The default demo starts a disposable single-member MongoDB 8.2.11 replica set on loopback. The first run needs internet access to download the MongoDB binary. The initial download was about 77 MB on macOS arm64. Each restart clears local edits, reviews, registrations and sessions, then restores two vacancies, two applications, seven membership examples, four gyms and the 15 roster accounts from the same private sheet. Wait for **System online**.
 
 ### Try sign-in
 
@@ -55,6 +55,12 @@ The default demo starts a disposable single-member MongoDB 8.2.11 replica set on
 2. In a separate private window use **Gym owner → owner1 → Memberships**. Select **Requested**, find Vani Jain, and confirm approval. Select **Awaiting payment**, then **Record payment** for Vani.
 3. Try ₹1,199.99 to see the shortfall error. Enter ₹1,200, select UPI and confirm. Only record fictional offline payments. Refresh memberships in the member window to see the active dates.
 4. Try member4 for simultaneous memberships, trainer1 for personal access, or member5 for expired history. See [Part 6 checks](docs/foundation-walkthrough.md#check-part-6-in-a-browser) for free trials and renewals.
+
+### Try hiring
+
+1. In **Gym owner → Hiring**, use owner2 to post a role for Summit Loop. Choose whether verification is required. Switching to Cedar Steps keeps hiring locked until gym verification.
+2. In a separate browser session, sign in as trainer2 and open **Trainer jobs**. Try a role that accepts all trainers. Only a verified trainer such as trainer1 can apply for the seeded Strength Coach role.
+3. Refresh hiring as the owner, filter by vacancy and shortlist, accept or reject the application. The trainer can refresh **My applications** to check the result. Acceptance leaves staff permissions unchanged.
 
 ### Try nutrition and weight tracking
 

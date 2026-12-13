@@ -2,17 +2,17 @@
 
 ## Resume here
 
-**13 December 2026 · Stage 2.6 reviewed, Stage 3 built locally through Part 8.** The [API contract](docs/api-contract.md) distinguishes live routes from proposals. The [test record](evidence/04-test/README.md) covers 44 API tests and 19 Chrome tests locally. The next build part is trainer recruitment and applications. See the [eight-stage status](#eight-stage-status).
+**13 December 2026 · Stage 2.6 reviewed, Stage 3 built locally through Part 9.** The [API contract](docs/api-contract.md) covers all 43 routes. The [test record](evidence/04-test/README.md) covers 48 API tests and 20 Chrome tests locally. The final build part is the linked rehearsal and scope freeze. See the [eight-stage status](#eight-stage-status).
 
 **Free services only** — The owner confirmed this constraint for all development, testing, deployment and integrations on 13 December 2026. Prefer the free local demo. Verify any hosted option has no billable overages before use.
 
 **Frontend decision** — The owner approved the [frontend stack](docs/decisions/0002-frontend.md), including React Router, React Hook Form, Zod and the initial React state, Context and Fetch approach.
 
-**Release mode** — On 13 December the owner chose a synthetic competition demo with multiple accounts for each role and multiple gyms. The [demo roster and walkthrough](docs/demo/README.md) now support all 15 sign-ins. The disposable demo seeds all four gyms, plans and review states. The owner’s Atlas connection passed a read-only check on 13 December. External mode skips the demo import and the selected database had no collections at the time of the check. The local demo now imports seven membership records. Hiring records follow in Part 9.
+**Release mode** — On 13 December the owner chose a synthetic competition demo with multiple accounts for each role and multiple gyms. The [demo roster and walkthrough](docs/demo/README.md) now support all 15 sign-ins. The disposable demo seeds all four gyms, plans and review states. The owner’s Atlas connection passed a read-only check on 13 December. External mode skips the demo import and the selected database had no collections at the time of the check. The local demo imports seven memberships, two vacancies and two applications.
 
 **Backend approved on 13 December 2026** — Use a [same-origin modular Express API](docs/backend-architecture.md), npm workspaces, Mongoose and MongoDB-backed sessions with email and Argon2id password authentication.
 
-**Next decision** — Review the [Part 8 demo](docs/foundation-walkthrough.md#check-part-8-in-a-browser) and the hiring flow for Part 9. The remaining parts have 10 estimated development hours. Preserve the eight-day testing reserve. Request authorization before commits and pushes.
+**Next decision** — Complete Part 10 with the linked rehearsal and repeat import and reset checks. The original estimate allows five hours. Preserve the eight-day testing reserve. Request authorization before commits and pushes.
 
 ## Eight-stage status
 
@@ -40,14 +40,14 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 | --- | --- | --- |
 | 2.1 | Language and supporting technology | Approved stack. Local tooling in use. |
 | 2.2 | System boundaries, data flow, directory structure and deployment topology | Architecture approved. Local demo running. Atlas connectivity checked separately. |
-| 2.3 | MongoDB ownership, relationships, embedding, indexes and discovery | Designed. Identity, profile, gym, membership, workout, nutrition and weight storage implemented. Later collections pending. |
+| 2.3 | MongoDB ownership, relationships, embedding, indexes and discovery | Designed. Identity, profile, gym, membership, workout, nutrition, weight and recruitment storage implemented. Later collections pending. |
 | 2.4 | Authentication, authorization and privacy | Architecture approved. Demo checks specified. Review real-user controls before a future public rollout. |
 | 2.5 | Role navigation, themes and accessibility | Current screens tested on desktop and mobile. Full accessibility review pending. |
-| 2.6 | API contracts, validation, error handling and transitions | 37 implemented routes including health probes. The other 6 are proposed. |
+| 2.6 | API contracts, validation, error handling and transitions | 43 implemented routes including health probes. |
 | 2.7 | Tests, release, recovery and CI | Local tests running. Release rehearsal, recovery and CI pending. |
 | 2.8 | Acceptance criteria, estimates and dependencies | Ten-part estimate and six journeys documented. Revisit timing as work lands. |
 
-### 3 · Build — eight of ten parts complete
+### 3 · Build — nine of ten parts complete
 
 | Part | Deliverable | Status |
 | --- | --- | --- |
@@ -59,19 +59,19 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 | 3.6 | Memberships, offline payment and expiry | Complete for the disposable demo |
 | 3.7 | Workout logging and history | Complete for personal quick logging |
 | 3.8 | Nutrition, weight and progress | Complete for manual targets, basic foods and weight history |
-| 3.9 | Recruitment and applications | Next |
-| 3.10 | Integrate the six journeys and freeze scope | Planned |
+| 3.9 | Recruitment and applications | Complete for verified gyms and trainer decisions |
+| 3.10 | Integrate the six journeys and freeze scope | Next |
 
 ### 4–8 · Verification and delivery
 
 | Stage | Part | Status |
 | --- | --- | --- |
-| 4 · Test | API and database checks | 44 passing locally |
-| 4 | Browser checks | 19 passing locally |
+| 4 · Test | API and database checks | 48 passing locally |
+| 4 | Browser checks | 20 passing locally |
 | 4 | Complete six-journey regression and final access checks | Pending remaining features |
 | 5 · Review | Code, privacy and interface checks during development | Ongoing |
 | 5 | Independent review, accessibility, fixes and retesting | Pending |
-| 6 · Document | Setup, file walkthrough, API and demo guide | Current for Parts 1–8 |
+| 6 · Document | Setup, file walkthrough, API and demo guide | Current for Parts 1–9 |
 | 6 | Final user guide, known limitations and clean setup verification | Pending |
 | 7 · Ship | GitHub source checkpoints | Published through [Part 7](https://github.com/Vibush01/EasyFitz/commit/f4e335650e7e0a083cb32391511bd82b7531b9cb) |
 | 7 | Runnable release verification, demo rehearsal and submission | Pending |

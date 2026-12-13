@@ -1,15 +1,15 @@
 # Competition API contract
 
-**Stage 2.6 review · 13 December 2026.** The [architecture](backend-architecture.md) defines the trust boundaries. All paths use `/api/v1` except the two root health probes. The [demo journeys](product/user-journeys.md) span both working endpoints and planned work.
+**Stage 2.6 review · 13 December 2026.** The [architecture](backend-architecture.md) defines the trust boundaries. All paths use `/api/v1` except the two root health probes. The [demo journeys](product/user-journeys.md) use the implemented routes below.
 
-| Journey | Implemented through Stage 3 Part 8 | Proposed for later parts |
+| Journey | Implemented through Stage 3 Part 9 | Scope notes |
 | --- | --- | --- |
 | J1 | Identity, goals, preferences, trainer profile, workouts, weight, manual targets and meals | No additional routes for core personal tracking |
 | J2–J3 | Gym drafts, plans, submission, review, rejection, correction and publication | No additional routes for the core verification flow |
 | J4–J5 | Discovery, plan requests, decisions, full payment, activation and expiry | No further routes for the core membership flow |
-| J6 | Trainer profile and account switching | Vacancies, applications and hiring decisions |
+| J6 | Trainer profile, switching, vacancies, applications and hiring decisions | Staff onboarding is outside the demo |
 
-The implemented sections cover 37 method and path pairs including the probes. The sections marked **Proposed** describe design choices for review. The six hiring routes are pending.
+The implemented sections cover 43 method and path pairs including the probes.
 
 ## Request and response rules
 
@@ -17,7 +17,7 @@ The implemented sections cover 37 method and path pairs including the probes. Th
 - Use Zod to reject unknown body keys, invalid IDs, unexpected query operators and out-of-range values. Responses expose opaque string IDs and UTC timestamps. Use integer paise for INR. A date-only filter covers a local calendar day in Asia/Kolkata for the demo.
 - Return the documented object or `{items, nextCursor}` for lists, with 20 items by default and a limit of 50. Order by a deterministic key with ID as a tie-breaker. Return 200 for reads and successful changes, 201 for creation, 204 for logout. Use `Cache-Control: no-store` on private responses.
 - Send write bodies as JSON. The [router](../apps/api/src/modules/identity/routes.ts) checks the session origin and token before parsing the body. Invalid write credentials can therefore return 403 before validation. The JSON parser has an 8 KiB limit.
-- Gym and membership lists accept `limit` (1–50) and `cursor` (a 24-digit hexadecimal ID). Results are in ascending ID order. Keep the same filters when sending the returned cursor. A null `nextCursor` ends the list.
+- Gym, membership and recruitment lists accept `limit` (1–50) and `cursor` (a 24-digit hexadecimal ID). Results are in ascending ID order. Keep the same filters when sending the returned cursor. A null `nextCursor` ends the list.
 - Every owner path checks current ownership of **that** gym before loading child records by both ID and gym. Public listings use an allowlist. Health fields, private verification notes and login data stay outside business and directory responses.
 
 ### Errors and recovery
@@ -190,7 +190,7 @@ Use `date=YYYY-MM-DD` for the India calendar day. The interval includes midnight
 
 Use `g`, `kg`, `serving` or, where supported, `mL` and `L`. Use grams and millilitres as separate base units. Convert kg to g and litres to mL within the same dimension. Servings require a food-specific quantity. Use a recorded density for cross-dimension conversion. Sum unrounded nutrient values, then round for display. Use an explicit missing value when source data is incomplete.
 
-## Hiring · Proposed · J6
+## Hiring · Implemented · J6
 
 | Method and path | Access and input | Success result |
 | --- | --- | --- |
@@ -202,3 +202,7 @@ Use `g`, `kg`, `serving` or, where supported, `mL` and `L`. Use grams and millil
 | POST /owner/gyms/{gym}/applications/{id}/decision | Owner, shortlisted, accepted or rejected | Updated status visible to applicant |
 
 Enforce one application per trainer and vacancy. Reject ineligible applicants before insertion. Allow submitted → shortlisted, accepted or rejected. Allow shortlisted → accepted or rejected. Reject repeated or terminal decisions with 409. A decision requires an active grant for the gym owning the vacancy. Hiring decisions alone confer no staff permissions.
+
+The [recruitment inputs](../packages/profiles/recruitment.ts) require a 2–80 character title, a 10–600 character description and a boolean `verifiedOnly`. An optional UUID `Idempotency-Key` on vacancy creation returns the original vacancy on an identical retry and 409 for a different payload. Filter the vacancy list by `gym` and an owner queue by `vacancy`. Both filters take a gym or vacancy ID. The owner gym list includes `publishedRevision` when approved content exists. The last published listing stays in use during private edits.
+
+Application bodies accept an optional `message` of up to 400 characters. The server derives the trainer and employer. A submitted snapshot shares only the trainer’s name, summary, experience, specializations, verification flag and message with that gym. The owner submits `{"decision":"shortlisted"}`, `{"decision":"accepted"}` or `{"decision":"rejected"}`. A missing trainer profile or required verification returns 403. An inaccessible gym or application returns 404. A duplicate submission or invalid transition returns 409. Reload the relevant queue before another decision.

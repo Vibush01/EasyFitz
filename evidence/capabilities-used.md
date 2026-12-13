@@ -25,3 +25,4 @@
 | EFT-028 | Shared Zod schemas, MongoDB, React, Supertest and Chrome | Checked workout privacy, stable history, retries after response loss, navigation and responsive layout. |
 | EFT-029 | Git, npm and Chrome | Checked pending files, ran regression checks and verified GitHub main. |
 | EFT-030 | USDA CSV comparison, Zod, MongoDB, Supertest, React and Chrome | Checked food records, calculated totals, fixed retry status codes and verified both views. |
+| EFT-031 | TypeScript, React, MongoDB, Supertest, Chrome and Git | Tested publication boundaries, competing writes and dashboard handoffs. Saved the Part 8 work locally. |

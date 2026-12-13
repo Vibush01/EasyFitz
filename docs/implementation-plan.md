@@ -1,6 +1,6 @@
 # Competition build plan
 
-**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–8 incrementally. Recruitment is next.
+**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 9 and 10 together after the first eight parts.
 
 ## Part 1 · Foundation
 
@@ -62,6 +62,10 @@ Implemented J4 and J5 in the disposable demo on 13 December 2026. [Membership ch
 ## Part 8 · Nutrition and progress
 
 The [personal tracking demo](foundation-walkthrough.md#check-part-8-in-a-browser) completes the individual features for J1. Food snapshots preserve the basis of each entry. Daily totals use India time, and both views share private manual targets and weight history. The chart and table show the same page of up to 20 measurements. Rehearse J1 end to end in Part 10.
+
+## Part 9 · Recruitment
+
+The [hiring walkthrough](foundation-walkthrough.md#check-part-9-in-a-browser) covers credential policies, applicant snapshots, verified gym access, application status and terminal decisions. Both seed roles and their applicants are included. No employment or staff permissions are created.
 
 ## Parts 2–10 · Incremental delivery
 

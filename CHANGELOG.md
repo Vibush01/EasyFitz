@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-13 · Stage 3, Part 9
+
+- Added vacancy publication, optional verification requirements, trainer job search and application history.
+- Added branch-specific applicant queues, shortlisting and final decisions. Kept credentials and health data out of applicant responses.
+- Included two vacancies and two existing applicants in the disposable demo.
+
 ## 2026-12-13 · Stage 3, Part 8
 
 - Added manual daily targets, a searchable 11-food catalogue with citations, serving previews and nutrition totals by India date.

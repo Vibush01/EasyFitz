@@ -222,3 +222,7 @@ Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --check`. 
 ## EFT-030 · Personal nutrition and progress
 
 13 December 2026 · Codex workspace · Build and test. Owner request excerpt from the same private session — “start with next part”. Followed Stage 3 Part 8. Selected a small local USDA catalogue with documented servings so the demo runs without an external service. Kept manual targets and private, account-scoped histories. Added shared calculations, six routes and two personal screens. [Files, data sources and demo steps](../docs/foundation-walkthrough.md#check-part-8-in-a-browser) · [Test failures and fixes](04-test/README.md) · [Screenshots and pending captures](03-build/README.md). Local work after the Part 7 push. No deployment.
+
+## EFT-031 · Trainer recruitment
+
+13 December 2026 · Codex workspace · Build and test. Private session excerpt — “complete the part 9 and 10 and commit and push complete stage 3 uncommited data”. Isolated Part 8 in local commit `ccd088a`. Added six [hiring endpoints](../docs/api-contract.md#hiring--implemented--j6), shared validation, owner and trainer interfaces, a professional snapshot and both synthetic vacancy policies. Used the published listing to keep later private edits separate. Accepted candidates do not receive staff privileges. [Screens and files](../docs/foundation-walkthrough.md#check-part-9-in-a-browser) · [Checks](04-test/README.md).

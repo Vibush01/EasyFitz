@@ -1,3 +1,4 @@
+import { Hiring } from '../recruitment/Recruitment'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams, useParams } from 'react-router'
 import type { Gym, Listing, MembershipView, Review, ReviewSummary } from '@easyfittrack/profiles/gyms'
@@ -8,7 +9,7 @@ import { ActionForm } from './ActionForm'
 import { Memberships, RequestPlan } from '../memberships/Memberships'
 import './business.css'
 
-type GymSummary = Pick<Gym, 'id' | 'name' | 'area' | 'status'>
+type GymSummary = Pick<Gym, 'id' | 'name' | 'area' | 'status' | 'publishedRevision'>
 function DetailsFields({ gym }: { gym?: Gym }) {
   return <>
     <label>Gym name<input required name="name" minLength={2} maxLength={80} defaultValue={gym?.name}/></label>
@@ -144,9 +145,10 @@ export function OwnerPanel({ user }: { user: Session }) {
   const id = params.get('gym') ?? gyms[0]?.id
   const selected = gyms.find(gym => gym.id === id)
   const managing = params.get('tab') === 'memberships'
+  const hiring = params.get('tab') === 'hiring'
   return <div className="profile-panel business">
     <div className="business-tools">
-      <label>Active gym<select value={id ?? ''} onChange={event => setParams({ gym: event.target.value, ...(managing && { tab: 'memberships' }) })}>
+      <label>Active gym<select value={id ?? ''} onChange={event => setParams({ gym: event.target.value, ...(managing && { tab: 'memberships' }), ...(hiring && { tab: 'hiring' }) })}>
         {!gyms.some(g => g.id === id) && <option value={id ?? ''}>Choose a gym</option>}
         {gyms.map(gym => <option key={gym.id} value={gym.id}>{gym.name} · {gym.area}</option>)}
       </select></label>
@@ -155,10 +157,13 @@ export function OwnerPanel({ user }: { user: Session }) {
     </div>
     {selected ? <>
       <nav className="gym-tabs" aria-label="Gym management">
-        <Link aria-current={!managing ? 'page' : undefined} to={'?gym=' + id}>Gym details</Link>
+        <Link aria-current={!managing && !hiring ? 'page' : undefined} to={'?gym=' + id}>Gym details</Link>
         <Link aria-current={managing ? 'page' : undefined} to={'?gym=' + id + '&tab=memberships'}>Memberships</Link>
+        <Link aria-current={hiring ? 'page' : undefined} to={'?gym=' + id + '&tab=hiring'}>Hiring</Link>
       </nav>
-      {managing ? <Memberships key={selected.id} user={user} gym={selected}/> :
+      {hiring ? (selected.publishedRevision ? <Hiring key={selected.id} user={user} gymId={selected.id}/> :
+        <div className="profile-card"><h2>Hiring</h2><p>Verify this gym before posting vacancies or reviewing applicants.</p></div>) :
+        managing ? <Memberships key={selected.id} user={user} gym={selected}/> :
         <OwnerDetail key={selected.id} user={user} id={selected.id} refresh={refresh}/>}
     </> : <p>Choose an available gym or register a new one.</p>}
   </div>

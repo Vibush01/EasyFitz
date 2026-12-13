@@ -7,12 +7,13 @@
     ".": "./index.ts",
     "./gyms": "./gyms.ts",
     "./workouts": "./workouts.ts",
-    "./nutrition": "./nutrition.ts"
+    "./nutrition": "./nutrition.ts",
+    "./recruitment": "./recruitment.ts"
   },
   "dependencies": {
     "zod": "^4.3.0"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit --module NodeNext --strict --skipLibCheck --target ES2023 index.ts gyms.ts workouts.ts nutrition.ts"
+    "typecheck": "tsc --noEmit --module NodeNext --strict --skipLibCheck --target ES2023 index.ts gyms.ts workouts.ts nutrition.ts recruitment.ts"
   }
 }

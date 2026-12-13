@@ -1,6 +1,6 @@
 # Synthetic competition demo
 
-**Owner decision · 13 December 2026** — Use fictional people and businesses throughout the competition release. The local server imports the 15 [roster](roster.json) identities on startup. Open a workspace card, select the email and use the matching password in the Git-ignored `private/demo-logins.csv`. Profiles, gym setup, reviews and discovery work locally. The disposable demo also imports seven memberships and supports offline payment records. Hiring is a future scenario.
+**Owner decision · 13 December 2026** — Use fictional people and businesses throughout the competition release. The local server imports the 15 [roster](roster.json) identities on startup. Open a workspace card, select the email and use the matching password in the Git-ignored `private/demo-logins.csv`. Profiles, gym setup, reviews and discovery work locally. The disposable demo also imports seven memberships and supports offline payment records. Two vacancies and two applications are imported with the gyms.
 
 ## Who to sign in as
 
@@ -37,7 +37,11 @@ Use fictional entries only. Open **My nutrition** as trainer2, enter targets and
 
 Use trainer2 to log a timed exercise and a repetition exercise without a membership. Switch to Member and reopen **My workouts**. The same sets appear. Use a separate browser session for member1 to verify isolation. The demo does not seed personal activity and resets logged workouts on restart.
 
-## Planned demo walkthrough
+## Hiring check
+
+Use owner1 to review Tej Kumar (trainer3) at Lime Yard. Strength Coach requires verification. Trainer1 is verified and eligible. Trainer2 can apply to Floor Trainer at Summit Loop, where owner2 can also see Anya Roy (trainer4) shortlisted. Open the Hiring tab and switch to Cedar Steps to check the pending gym has no hiring tools. Refresh after changing roles in another session. See the [hiring guide](../foundation-walkthrough.md#check-part-9-in-a-browser).
+
+## Demo walkthrough
 
 1. **Verification** — Check that search shows only A and B. Submit D as owner3, approve as admin1 and check that D appears. Use an independent fresh submission for the second reviewer. Reject conflicting second decisions.
 2. **Membership** — As owner1, approve member2. Confirm the full ₹1,200 offline payment for member3. Sign in as member3 to check activation. Repeating confirmation must preserve the original dates. Try accessing this record as owner2 and expect denial.
@@ -48,9 +52,9 @@ Run the full [six acceptance journeys](../product/user-journeys.md) with fresh s
 
 ## Provisioning and reset
 
-Run `npm run dev:demo` from the repository root to override an external URI for this process without changing the private file. The demo provisions a fresh, process-owned replica with accounts, gyms and memberships. Starting with an external URI bypasses all imports. Production mode refuses the disposable demo. A missing login sheet is generated once with owner-only file permissions. A malformed existing sheet stops provisioning without overwriting it. Browser tests use an independent sheet in `private/browser-tests/` and API tests use a temporary directory. Neither belongs in Git.
+Run `npm run dev:demo` from the repository root to override an external URI for this process without changing the private file. The demo provisions a fresh, process-owned replica with accounts, gyms, memberships, vacancies and applications. Starting with an external URI bypasses all imports. Production mode refuses the disposable demo. A missing login sheet is generated once with owner-only file permissions. A malformed existing sheet stops provisioning without overwriting it. Browser tests use an independent sheet in `private/browser-tests/` and API tests use a temporary directory. Neither belongs in Git.
 
-At this stage, stop the demo and restart it to reset registrations, profile edits, gym changes, reviews, membership edits, payments, workouts, meals, targets, weights and sessions. The private sheet survives. The remaining steps below apply as each feature lands.
+At this stage, stop the demo and restart it to reset registrations, profile edits, gym changes, reviews, membership edits, payments, workouts, meals, targets, weights, hiring data and sessions. The private sheet survives.
 
 ## Provisioning contract
 

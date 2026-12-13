@@ -1,6 +1,6 @@
-# Parts 1–8 walkthrough
+# Parts 1–9 walkthrough
 
-Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans. Part 6 covers membership requests, owner decisions, payments and access dates. Part 7 adds the personal exercise library, set editor and workout history. Part 8 adds daily nutrition, manual targets and a weight chart.
+Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans. Part 6 covers membership requests, owner decisions, payments and access dates. Part 7 adds the personal exercise library, set editor and workout history. Part 8 adds daily nutrition, manual targets and a weight chart. Part 9 connects verified gym vacancies to trainer applications.
 
 ## Start the app
 
@@ -141,6 +141,13 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 
 [Whole milk, FDC 171265](https://fdc.nal.usda.gov/food-details/171265/nutrients) has a 30.5 g fluid-ounce portion. [NIST Handbook 44, Appendix C](https://www.nist.gov/system/files/documents/2026/12/08/appc-27-HB44-20261202.pdf#page=16) gives 29.57353 mL per US fluid ounce. The app applies that ratio only to this milk. The browser previews the portion and the API independently computes and stores the result from the food ID, amount and unit. It adds the unrounded values before display. Unknown nutrients stay unknown. The app makes no external request for calculations.
 
+## Check Part 9 in a browser
+
+1. Sign in as owner2. Select **Hiring → New vacancy**. Enter a job title, description and eligibility rule for Summit Loop. Publish it. A new vacancy immediately appears on the board. Switch gyms to confirm Cedar Steps cannot recruit.
+2. Use a separate browser session for trainer2. Under **Trainer jobs**, search by area, title or gym. The Strength Coach vacancy requires verification. Apply to Floor Trainer with an optional message. The application moves to **My applications**.
+3. As owner2, choose Summit Loop, refresh hiring and filter by Floor Trainer. Compare the seeded applicant with the new applicant. Shortlist the new one. Refresh applications as trainer2 to see the change. Acceptance and rejection are final and require confirmation.
+4. If the board or queue looks stale, use its refresh control. Inspect `GET /api/v1/vacancies`, `GET /api/v1/me/applications` and the [gym-specific endpoints](api-contract.md#hiring--implemented--j6) in separate sessions. A 409 usually means the application already exists or a decision changed. A 403 can indicate an unverified gym or missing trainer credentials.
+
 ## Follow one request through the code
 
 1. The root `package.json` maps `npm run dev` to [scripts/dev.mjs](../scripts/dev.mjs), which starts Vite and launches the Express process.
@@ -166,6 +173,7 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [packages/profiles/package.json](../packages/profiles/package.json) | Declares the shared TypeScript workspace and Zod dependency. |
 | [packages/profiles/index.ts](../packages/profiles/index.ts) | Fitness and trainer options, TypeScript types and validation rules used by both apps. |
 | [packages/profiles/nutrition.ts](../packages/profiles/nutrition.ts) | Shared input schemas, food units, portion calculations and daily totals. |
+| [packages/profiles/recruitment.ts](../packages/profiles/recruitment.ts) | Shared vacancy, message and decision validation and response types. |
 | [packages/profiles/workouts.ts](../packages/profiles/workouts.ts) | Stable exercise catalogue, measurement rules and shared workout types. |
 | [packages/profiles/gyms.ts](../packages/profiles/gyms.ts) | Gym, plan and review input rules and response types. |
 | [tests/e2e/gyms.spec.ts](../tests/e2e/gyms.spec.ts) | Owner registration, mobile switching, correction, independent approval, discovery, price filters and retry. |
@@ -194,6 +202,8 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [src/features/nutrition/Nutrition.tsx](../apps/web/src/features/nutrition/Nutrition.tsx) | Target editor, food selection, portion preview and day log. |
 | [src/features/nutrition/Progress.tsx](../apps/web/src/features/nutrition/Progress.tsx) | Measurement entry, chart selection and paginated table. |
 | [src/features/nutrition/nutrition.css](../apps/web/src/features/nutrition/nutrition.css) | Responsive nutrition cards, food picker and chart styles. |
+| [Recruitment.tsx](../apps/web/src/features/recruitment/Recruitment.tsx) | Trainer job board, applications, owner publishing and candidate decisions. |
+| [recruitment.css](../apps/web/src/features/recruitment/recruitment.css) | Responsive job cards, status, search and filters. |
 | [src/features/workouts/Workouts.tsx](../apps/web/src/features/workouts/Workouts.tsx) | Search, quick logging, set editing, safe save retries and paged history. |
 | [src/features/workouts/workouts.css](../apps/web/src/features/workouts/workouts.css) | Responsive exercise picker, set grid and history layout. |
 | [src/features/profiles/Forms.tsx](../apps/web/src/features/profiles/Forms.tsx) | Two-step fitness form, professional form and selectable options using React Hook Form. |
@@ -240,6 +250,9 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [src/modules/nutrition/foods.ts](../apps/api/src/modules/nutrition/foods.ts) | Verified USDA food and portion data. |
 | [src/modules/nutrition/model.ts](../apps/api/src/modules/nutrition/model.ts) | Schemas and indexes for meals, current targets and weights. |
 | [src/modules/nutrition/routes.ts](../apps/api/src/modules/nutrition/routes.ts) | Six personal routes, account isolation, retries and India date boundaries. |
+| [recruitment/models.ts](../apps/api/src/modules/recruitment/models.ts) | Vacancy and application schemas, uniqueness and professional snapshots. |
+| [recruitment/routes.ts](../apps/api/src/modules/recruitment/routes.ts) | Signed-in job board, trainer eligibility and owner-scoped decisions. |
+| [recruitment.test.ts](../apps/api/tests/recruitment.test.ts) | Duplicate submissions, grant changes, publication and competing decisions. |
 | [src/modules/workouts/model.ts](../apps/api/src/modules/workouts/model.ts) | Embedded exercise snapshots, account and time index, and unique save keys per account. |
 | [src/modules/workouts/routes.ts](../apps/api/src/modules/workouts/routes.ts) | Catalogue, workout creation, access checks and newest-first history. |
 | [tests/nutrition.test.ts](../apps/api/tests/nutrition.test.ts) | Privacy, validation, units, daily cutoffs and pagination. |
@@ -280,7 +293,7 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [competition-scorecard.md](../evidence/competition-scorecard.md) | Remaining gaps against the submission criteria. |
 | [01-understand/discovery.md](../evidence/01-understand/discovery.md) | Discovery decisions and product scope history. |
 | [02-plan/approval.md](../evidence/02-plan/approval.md) | Initial scope and planning approvals. |
-| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–8 build record and captured previews. |
+| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–9 build record and captured previews. |
 | [Desktop](../evidence/03-build/EFT-016-desktop.png), [light](../evidence/03-build/EFT-016-light.png) and [mobile](../evidence/03-build/EFT-016-mobile.png) PNG files | Reference screenshots captured in Chrome. |
 | [Sign-in](../evidence/03-build/EFT-017-signin.png) and [mobile account](../evidence/03-build/EFT-017-account.png) | Part 2 Chrome screenshots. |
 | [Goals](../evidence/03-build/EFT-018-goals.png), [gym preferences](../evidence/03-build/EFT-018-distance.png) and [trainer view](../evidence/03-build/EFT-018-trainer.png) | Part 3 browser screenshots with fictional data. |
@@ -288,8 +301,9 @@ The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract f
 | [Directory](../evidence/03-build/EFT-021-discovery.png) and [saved area](../evidence/03-build/EFT-021-mobile.png) | Part 5 desktop and mobile captures. |
 | [Owner payment](../evidence/03-build/EFT-026-payment.png) and [mobile access](../evidence/03-build/EFT-026-mobile.png) | Part 6 Chrome screenshots. |
 | [Daily nutrition](../evidence/03-build/EFT-030-nutrition.png) and [weight history](../evidence/03-build/EFT-030-progress.png) | Part 8 desktop and mobile screenshots with fictional values. |
+| [Owner hiring](../evidence/03-build/EFT-031-hiring.png) and [mobile application](../evidence/03-build/EFT-031-apply.png) | Part 9 screenshots with synthetic applicants. |
 | [Quick log](../evidence/03-build/EFT-028-workout.png) and [mobile history](../evidence/03-build/EFT-028-mobile.png) | Part 7 screenshots with fictional activity. |
-| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–8 test results, failures and resolutions. |
+| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–9 test results, failures and resolutions. |
 | [05-review/README.md](../evidence/05-review/README.md), [06-document/README.md](../evidence/06-document/README.md), [07-ship/README.md](../evidence/07-ship/README.md), [08-automate/README.md](../evidence/08-automate/README.md) | Instructions for collecting evidence in later stages. |
 
 ### Local and generated directories

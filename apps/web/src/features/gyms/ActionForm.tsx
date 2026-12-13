@@ -13,7 +13,7 @@ type FormProps = {
 }
 
 export function ActionForm({ user, path, label, method = 'POST', fields, done, cancel, children }: FormProps) {
-  const [creationKey] = useState(() => path === 'gyms' ? crypto.randomUUID() : undefined)
+  const [creationKey] = useState(() => path === 'gyms' || path.endsWith('/vacancies') ? crypto.randomUUID() : undefined)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const pending = useRef<AbortController | null>(null)

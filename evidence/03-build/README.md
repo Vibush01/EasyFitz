@@ -102,3 +102,11 @@ Members and trainers can log meals and weight without gym access. [Daily targets
 
 - [ ] Capture the task request, result and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-030-nutrition.png`.
 - [ ] Capture test totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-030-results.png`. Exclude private paths, credentials, headers and real records. Keep any supported sanitized session export privately in 03-Build.
+
+# EFT-031 · Recruitment · 13 December 2026
+
+A verified owner can post a coaching role and review a professional snapshot for each submission. A trainer can search by role, gym or area and see the application decision. The [light mobile application](EFT-031-apply.png) and [dark owner shortlist](EFT-031-hiring.png) are Chrome captures from the same synthetic flow. Eligibility depends on the vacancy and current trainer credentials. Hiring grants no staff access. [Walkthrough](../../docs/foundation-walkthrough.md#check-part-9-in-a-browser)
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Capture the task, visible model settings and hiring result in `EasyFitTrack/Codex-Evidence/03-Build/EFT-031-recruitment.png`. Keep any supported sanitized session export in the same private folder.

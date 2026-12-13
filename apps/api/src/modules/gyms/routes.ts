@@ -110,7 +110,7 @@ export function gymRoutes(models: Models, signedIn: RequestHandler) {
     const gyms = await Gym.find({ _id: { $in: ids, ...(cursor && { $gt: cursor }) } })
       .sort({ _id: 1 }).limit(limit + 1).lean()
     res.json(paginate(gyms.map(g => ({
-      id: String(g._id), name: g.draft.name, area: g.draft.area, status: g.status,
+      id: String(g._id), name: g.draft.name, area: g.draft.area, status: g.status, publishedRevision: g.published?.revision,
     })), limit))
   })
 

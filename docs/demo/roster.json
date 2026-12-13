@@ -39,8 +39,8 @@
     { "user": "trainer1", "plan": "B30", "status": "active", "startDay": -10, "paidPaise": 150000 }
   ],
   "vacancies": [
-    { "id": "coachA", "gym": "A", "title": "Strength Coach", "verifiedOnly": true },
-    { "id": "coachB", "gym": "B", "title": "Floor Trainer", "verifiedOnly": false }
+    { "id": "coachA", "gym": "A", "title": "Strength Coach", "description": "Lead small-group strength sessions and teach safe lifting technique in the morning.", "verifiedOnly": true },
+    { "id": "coachB", "gym": "B", "title": "Floor Trainer", "description": "Welcome new members, demonstrate equipment and support evening workouts.", "verifiedOnly": false }
   ],
   "applications": [
     { "vacancy": "coachA", "applicant": "trainer3", "status": "submitted" },

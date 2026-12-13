@@ -28,5 +28,6 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-028 | Build and test | [Workout screens](03-build/README.md), [tests](04-test/README.md), [file guide](../docs/foundation-walkthrough.md#check-part-7-in-a-browser) | Personal J1 workout logging, private history and retries |
 | EFT-029 | Ship | [Part 7 checkpoint](07-ship/README.md) | Verified GitHub revision and clean tree |
 | EFT-030 | Build and test | [Nutrition and progress](03-build/README.md), [checks](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md#check-part-8-in-a-browser) | J1 daily totals, traceable foods, personal chart and table |
+| EFT-031 | Build and test | [Hiring](03-build/README.md), [checks](04-test/README.md), [file guide](../docs/foundation-walkthrough.md#check-part-9-in-a-browser) | J6 credential checks, vacancy creation, branch isolation, applications and decisions |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

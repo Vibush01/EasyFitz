@@ -1,0 +1,26 @@
+.hiring .primary { min-height: 44px; font-size: .91rem; padding: 10px 16px; }
+.hiring-line, .hiring-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hiring-line { justify-content: space-between; font-weight: 700; font-size: .88rem; color: var(--subtle); }
+.hiring-line h2 { margin-right: auto; color: var(--text); }
+.hiring .refresh-jobs {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  border: 1px solid var(--line); color: var(--text);
+}
+.hiring-filters { margin: 12px 0 18px; border-bottom: 1px solid var(--line); }
+.hiring-filters button { flex: auto; font-size: .9rem; font-weight: 800; color: var(--subtle); padding: 12px 0; border-bottom: 3px solid transparent; }
+.hiring-filters button[aria-pressed=true] { color: var(--accent); border-color: currentColor; }
+.hiring .refresh-jobs:hover { border-color: var(--accent); }
+.hiring h3 { margin: 22px 0 8px; font-size: 1.18rem; }
+.hiring article { background: var(--page); border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 2vw, 22px); margin-top: 16px; }
+.hiring article h3 { margin: 10px 0 4px; font-size: 1.32rem; }
+.hiring .state.shortlisted, .hiring .state.accepted { color: var(--accent); background: var(--icon-bg); }
+.hiring small, .hiring .job-rule { display: block; color: var(--subtle); font-size: .84rem; font-weight: 600; margin: 6px 0; }
+.hiring .job-rule { color: var(--accent); margin: 12px 0; }
+.hiring p { white-space: pre-wrap; font-size: .95rem; margin-top: 10px; }
+.hiring .profile-form input, .hiring .profile-form select { min-width: 0; max-width: 100%; }
+.hiring .form-actions { margin-top: 16px; padding-top: 14px; }
+@media (max-width: 540px) {
+  .hiring .hiring-line h2 { font-size: 1.4rem; }
+  .hiring .primary { padding-inline: 10px; font-size: .83rem; }
+  .hiring-filters button, .gym-tabs a { font-size: .8rem; }
+}

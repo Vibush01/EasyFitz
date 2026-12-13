@@ -1,3 +1,4 @@
+import { TrainerJobs } from '../recruitment/Recruitment'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { AdminPanel, OwnerPanel, RegisterGym } from '../gyms/Business'
@@ -134,6 +135,7 @@ export function Missing() {
 export function Workspace() {
   const { view } = useParams()
   const [params] = useSearchParams()
+  const jobs = view === 'trainer' && params.get('tab') === 'jobs'
   const history = params.get('tab') === 'memberships'
   const nutrition = params.get('tab') === 'nutrition'
   const progress = params.get('tab') === 'progress'
@@ -202,7 +204,8 @@ export function Workspace() {
           {roles.find(item => item.id === id)?.name}
           {view === id ? <span>Current</span> : <Icon name="arrow" size={18}/>}
         </Link>)}
-        {personal && (history || workouts || nutrition || progress) && <Link className="account-view" to={'/account/' + view}>Back to profile <Icon name="arrow" size={18}/></Link>}
+        {personal && (history || workouts || nutrition || progress || jobs) && <Link className="account-view" to={'/account/' + view}>Back to profile <Icon name="arrow" size={18}/></Link>}
+        {view === 'trainer' && !jobs && <Link className="account-view" to="?tab=jobs">Trainer jobs <Icon name="arrow" size={18}/></Link>}
         {personal && !workouts && <Link className="account-view" to="?tab=workouts">My workouts <Icon name="member" size={18}/></Link>}
         {personal && !nutrition && <Link className="account-view" to="?tab=nutrition">My nutrition <Icon name="arrow" size={18}/></Link>}
         {personal && !progress && <Link className="account-view" to="?tab=progress">Weight history <Icon name="arrow" size={18}/></Link>}
@@ -219,7 +222,8 @@ export function Workspace() {
       {personal && !registering && workouts && <Workouts key={user.id} user={user}/>}
       {personal && !registering && nutrition && <Nutrition key={user.id} user={user}/>}
       {personal && !registering && progress && <Progress key={user.id} user={user}/>}
-      {personal && !registering && !nutrition && !progress && !workouts && !history && <ProfilePanel key={user.id} user={user} trainer={role.id === 'trainer'}/>}
+      {jobs && !registering && <TrainerJobs key={user.id} user={user}/>}
+      {personal && !registering && !jobs && !nutrition && !progress && !workouts && !history && <ProfilePanel key={user.id} user={user} trainer={role.id === 'trainer'}/>}
     </div> : !error && <p>Checking access…</p>}
   </section>
 }

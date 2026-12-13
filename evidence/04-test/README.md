@@ -126,3 +126,7 @@ A live Chrome check on the local compiled demo at port 3019 opened the timed exe
 | Local compiled demo on port 3020 | Readiness returned ready, the account page returned 200 and a signed-out food request returned 401. |
 
 Two API tests initially returned 201 on retries. Express had set the success code before awaiting the insert. Setting 201 only after a successful insert restored 200 for replays and 409 for conflicting keys. The first Chrome run timed out on the exact label lookup for the meal menu. The accessibility tree identified a combobox named Meal. The test now uses that role and name and verifies the saved totals. Independent accessibility review and the complete six-journey rehearsal are still pending.
+
+# EFT-031 · Recruitment · 13 December 2026
+
+Type checking passed. All four [targeted API tests](../../apps/api/tests/recruitment.test.ts) passed. The full `npm test` run passed 48 tests and `npm run test:e2e` built both apps and passed 20 Chrome tests. The checks covered stale grants, professional snapshots, verification rules, duplicate publication retries, competing submissions and decisions, shortlist preservation on reimport and terminal status. The [browser test](../../tests/e2e/gyms.spec.ts) checked the unverified trainer’s restricted vacancy, an open role, mobile application, owner shortlist, acceptance and switching to a pending gym.
