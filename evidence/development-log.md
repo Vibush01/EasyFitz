@@ -161,3 +161,26 @@ The owner subsequently authorized pushing the checkpoint. `git push --set-upstre
 - Reviewed Git status, origin, staged paths, ignore rules and the staged diff. An initial local-path scan matched a literal path-check example across lines. Restricted that pattern to a single path and confirmed zero credential matches across 95 indexed files.
 - Ran npm run typecheck, npm test and npm run test:e2e. The build, 22 API checks and ten Chrome tests passed. Used git add, git diff --cached --check, git commit and git push origin main. Verified the remote SHA with git ls-remote and git rev-parse.
 - [Implementation commit and replay instructions](07-ship/README.md) cover EFT-016 through EFT-019. Recorded the confirmed remote revision in this separate evidence commit.
+
+## EFT-021 · Search approved gyms
+
+13 December 2026 · Codex IDE session · Owner request “Let's continue with stage 3 part 5” in the private project conversation.
+
+- Reviewed J4, Q4 and the discovery contract. Used the published revision for both filtering and display. Kept the demo area-based because the roster has no reliable coordinates. Kept the distance editable from the directory through the existing profile form.
+- Extended the public gym API, React navigation, shared data loading, profile editing, UI styles and tests. Updated the [file guide](../docs/foundation-walkthrough.md), requirements coverage, project status and API contract. Corrected the Riverline guide price against the roster.
+- Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --check`. Reviewed desktop and mobile Chrome captures and restored strict owner query handling after diff review. See the [build](03-build/README.md) and [test results](04-test/README.md). No commit, push or deployment for this task.
+
+## EFT-022 · Local startup and private configuration
+
+13 December 2026 · Codex IDE session · Sanitized request from the private project conversation to resolve a Vite directory import error, load MongoDB settings from a private environment file and use only free services.
+
+- Compared the live Vite imports and API responses. The directory module was already present and served successfully. The API returned 404 for discovery. The original processes subsequently exited. Started a fresh combined server once both ports were free.
+- Moved shared role metadata out of the React component module. Added an optional API-only MongoDB configuration loader, a public template, tests and [setup instructions](../README.md#configuration-and-troubleshooting). Kept the generated demo URI because no external database was configured. Recorded the free-service requirement in AGENTS.md, GOALS.md and PLANS.md.
+- Ran type checking, API and browser tests, a live Chrome check, Git ignore and diff checks. See [test results](04-test/README.md). No paid service, external database connection, deployment or Git checkpoint.
+
+## EFT-023 · Atlas connectivity
+
+13 December 2026 · Codex IDE session · The owner configured a private MongoDB URI and confirmed the free cluster and network access.
+
+- Adjusted the ignored root environment file for external mode and selected the project database. Verified the configuration without displaying the connection string.
+- Used Node and Mongoose with automatic collection and index creation disabled. The read-only ping succeeded and the selected database returned zero collections. Closed the probe connection. No external data was written. The running process still uses its disposable local database. External mode skips automatic demo provisioning.

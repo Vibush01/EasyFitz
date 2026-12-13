@@ -3,12 +3,14 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router'
 import { Icon } from './app/Icon'
 import { Connection } from './app/Connection'
-import { readIdentity, type Identity } from './features/auth/client'
+import { readIdentity, type Identity, type Session } from './features/auth/client'
 import '@fontsource/anton/latin-400.css'
 import './styles.css'
 
+import { Directory } from './features/gyms/Directory'
 import { PublicGym } from './features/gyms/Business'
-import { AccountForm, Missing, roles, Workspace } from './features/auth/Account'
+import { roles } from './features/auth/roles'
+import { AccountForm, Missing, Workspace } from './features/auth/Account'
 
 function Home({ user }: { user?: Identity }) {
   return (
@@ -18,7 +20,10 @@ function Home({ user }: { user?: Identity }) {
         <p>One place to train, coach and manage your gym.</p>
       </div>
       <section aria-labelledby="workspaces">
-        <h2 id="workspaces">Explore workspaces</h2>
+        <div className="workspace-heading">
+          <h2 id="workspaces">Explore workspaces</h2>
+          <Link to="/gyms">Find gyms <Icon name="arrow" size={18}/></Link>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {roles.map(role => (
             <Link to={user?.views.includes(role.id) ? '/account/' + role.id :
@@ -41,7 +46,7 @@ function Home({ user }: { user?: Identity }) {
 
 function App() {
   const { pathname } = useLocation()
-  const [user, setUser] = useState<Identity>()
+  const [user, setUser] = useState<Session>()
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
@@ -97,6 +102,7 @@ function App() {
           <Route path="/login" element={<AccountForm key="login"/>}/>
           <Route path="/register" element={<AccountForm key="register" register/>}/>
           <Route path="/account/:view" element={<Workspace key={pathname}/>}/>
+          <Route path="/gyms" element={<Directory user={user}/>}/>
           <Route path="/gyms/:id" element={<PublicGym key={pathname}/>}/>
           <Route path="*" element={<Missing/>}/>
         </Routes>

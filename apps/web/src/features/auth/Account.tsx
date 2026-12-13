@@ -4,17 +4,7 @@ import { AdminPanel, OwnerPanel, RegisterGym } from '../gyms/Business'
 import { ProfilePanel } from '../profiles/ProfilePanel'
 import { Icon } from '../../app/Icon'
 import { ApiError, messageFor, readIdentity, signOut, submit, type Session } from './client'
-
-export const roles = [
-  { id: 'member', name: 'Member', summary: 'Track workouts, log meals and discover gyms.',
-    count: 6, detail: 'Your personal account works with or without a gym.' },
-  { id: 'trainer', name: 'Trainer', summary: 'Build your profile and find coaching opportunities.',
-    count: 4, detail: 'Your trainer and member views share one personal account.' },
-  { id: 'owner', name: 'Gym owner', summary: 'Manage gyms, memberships and recruitment.',
-    count: 3, detail: 'Manage each gym’s listing, plans and verification.' },
-  { id: 'admin', name: 'Admin', summary: 'Review gym applications and verify listings.',
-    count: 2, detail: 'Review submitted listings and private evidence.' },
-] as const
+import { roles } from './roles'
 
 export function AccountForm({ register = false }: { register?: boolean }) {
   const navigate = useNavigate()
@@ -199,6 +189,7 @@ export function Workspace() {
           {roles.find(item => item.id === id)?.name}
           {view === id ? <span>Current</span> : <Icon name="arrow" size={18}/>}
         </Link>)}
+        {personal && <Link className="account-view" to="/gyms">Find gyms <Icon name="arrow" size={18}/></Link>}
         {personal && !registering && !user.views.includes('owner') &&
           <Link className="account-view" to={'/account/' + view + '?setup=gym'}>Register a gym <Icon name="arrow" size={18}/></Link>}
         <button className="primary" onClick={logout} disabled={busy}>{busy ? 'Signing out…' : 'Sign out'}</button>

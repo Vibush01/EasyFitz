@@ -11,6 +11,8 @@ const paths = {
   moon: <path d="M20.6 14.5A9 9 0 0 1 9.5 3.4 9 9 0 1 0 20.6 14.5Z"/>,
   arrow: <path d="M5 19 19 5M5 5h14v14"/>,
   back: <path d="M20 12H4m7-7-7 7 7 7"/>,
+  search: <><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></>,
+  pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
   refresh: <path d="M20 4v6h-6m6 0a8.5 8.5 0 1 0 0 5"/>,
 }
 

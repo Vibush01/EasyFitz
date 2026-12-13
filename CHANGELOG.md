@@ -1,5 +1,17 @@
 # Change log
 
+## 2026-12-13 · Development setup
+
+- Separated shared role data from React component exports to address the Fast Refresh warning.
+- Added private root `.env` support for MongoDB settings, with a credential-free example and isolated tests. The default demo remains local.
+- Recorded the owner’s free-services-only requirement for the whole project.
+
+## 2026-12-13 · Stage 3, Part 5
+
+- Added a public gym directory with area, name and maximum plan price filters. Visitors can return from plan details with their search intact.
+- Added optional saved-area searches and a shortcut to edit the preferred distance. Discovery uses approved revisions only.
+- Corrected the demo guide to match Riverline Studio’s ₹1,300 roster price.
+
 ## 2026-12-13 · Stage 3, Part 4
 
 - Imported four fictional gyms and their plans. Added gym registration, owner grants, draft editing and independent workspace selection.

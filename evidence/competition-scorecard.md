@@ -5,7 +5,7 @@
 | Lifecycle coverage and depth | 30 | Discovery, planning, build, tests and [GitHub source delivery](07-ship/README.md) | Remaining slices, independent review, release and automation |
 | Codex capability use and fit | 25 | Workspace inspection, incremental discovery, planning, implementation, debugging and checks | Independent review examples |
 | Model and reasoning-effort discipline | 20 | Recommendations and rationale | Verified model and effort selections where available |
-| Working result and engineering craft | 15 | Local profiles and gym review demo, setup, 32 checks and screenshots | Complete journeys, security review, final release verification |
+| Working result and engineering craft | 15 | Local profiles, gym review and discovery demo, setup, 38 checks and screenshots | Complete journeys, security review, final release verification |
 | Problem worth solving and originality | 10 | Connected product journeys and owner hypotheses | Real user feedback and an end-to-end demonstration |
 
-Parts 1–4 include gym registration and review, identity checks, editable profiles, a setup guide and captured screens. The complete journeys, release and automation remain pending. See [evidence index](evidence-index.md).
+Parts 1–5 include approved gym search, registration and review, identity checks, editable profiles, a setup guide and captured screens. The complete journeys, release and automation remain pending. See [evidence index](evidence-index.md).

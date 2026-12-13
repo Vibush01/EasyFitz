@@ -21,6 +21,8 @@ test('desktop navigation, keyboard control and saved theme', async ({ page }) =>
   await page.screenshot({ path: 'test-results/light.png', fullPage: true })
   await page.getByRole('button', { name: 'Switch to dark mode' }).focus()
   await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Find gyms' })).toBeFocused()
+  await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: /^Member/ })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('heading', { name: 'Member sign in' })).toBeVisible()

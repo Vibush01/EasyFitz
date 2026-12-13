@@ -1,0 +1,67 @@
+.workspace-heading, .result-line, .offer, .preference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.workspace-heading { margin: 36px 0 20px; }
+.workspace-heading h2, .result-line h2 { margin: 0; }
+.workspace-heading a, .directory button:not(.primary), .preference a, .offer span:last-child {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: .92rem;
+  min-height: 44px;
+}
+.workspace-heading a:hover, .directory button:not(.primary):hover, .preference a:hover { text-decoration: underline; }
+.preference { margin-top: 18px; justify-content: flex-start; font-size: .92rem; overflow-wrap: anywhere; }
+.preference strong { margin-left: 6px; }
+.preference p { width: 100%; font-size: .86rem; }
+.directory .filters {
+  margin-top: 26px;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  gap: 16px;
+  padding: 22px;
+  align-items: end;
+}
+.filters label { min-width: 0; }
+.filters .primary { padding-inline: 24px; }
+.result-line { margin: 24px 0 14px; }
+.gym-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.gym-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(20px, 2vw, 28px);
+  overflow-wrap: anywhere;
+}
+.gym-result:hover, .gym-result:focus-visible { border-color: var(--accent); }
+.gym-result .verified, .gym-result p { display: flex; align-items: center; gap: 6px; font-size: .92rem; }
+.gym-result .verified {
+  background: var(--icon-bg);
+  color: var(--accent);
+  padding: 5px 10px;
+  font-size: .78rem;
+  font-weight: 800;
+  border-radius: 8px;
+}
+.gym-result h3 { font-size: 1.55rem; margin: 14px 0 4px; }
+.gym-result p { margin-bottom: 22px; }
+.gym-result svg { flex-shrink: 0; }
+.offer { width: 100%; border-top: 1px solid var(--line); margin-top: auto; padding-top: 16px; }
+.offer span:first-child { color: var(--subtle); font-size: .82rem; font-weight: 600; }
+.offer strong { display: block; color: var(--text); font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 760px) {
+  .directory .filters { grid-template-columns: 1fr 1fr; padding: 18px; gap: 14px 10px; }
+  .filters label:nth-child(3), .filters button { grid-column: 1 / -1; }
+  .gym-results { grid-template-columns: minmax(0, 1fr); }
+  .workspace-heading { margin: 18px 0 10px; gap: 4px; }
+  .workspace-heading h2 { font-size: 1.15rem; }
+  .workspace-heading a { font-size: .85rem; }
+}

@@ -36,7 +36,13 @@ The [shared schema](../packages/profiles/index.ts) defines the accepted options.
 
 ## Gyms and verification · J2, J3, J4
 
-Part 4 implements these routes with an unfiltered public collection. Discovery filters follow in Part 5. The UI sends a unique Idempotency-Key per new gym form, scoped to the signed-in account. Retrying a creation with the same key and details returns the existing gym. Owner lists and review queues accept cursor and limit. The queue status filter accepts pending, approved or rejected.
+Part 5 extends the public collection. `GET /api/v1/gyms?area=park&maxPricePaise=120000` returns approved listings with at least one plan costing ₹1,200 or less. Filters combine before cursor pagination.
+
+- Optional `name` and `area` each accept 1–80 trimmed characters. Case-insensitive partial matches treat punctuation literally and allow flexible whitespace between words.
+- Optional `maxPricePaise` accepts 1–9 decimal digits from 0 to 100,000,000 inclusive. Zero matches a free plan. `startingPricePaise` is the minimum across the published plans. The detail view returns every approved plan.
+- Invalid or repeated search fields and unsupported keys return 422. Only the approved snapshot participates, even while a new revision is pending. Searches require no account. The browser applies a saved area only on request. Search terms appear in the URL, so use fictional areas. Distance stays private and does not affect matching.
+
+The UI sends a unique Idempotency-Key per new gym form, scoped to the signed-in account. Retrying a creation with the same key and details returns the existing gym. Owner lists and review queues accept cursor and limit. The queue status filter accepts pending, approved or rejected.
 
 All owner writes on existing gyms include the displayed integer `revision`. New plans accept `durationUnit` of days (3–365) or months (1–12), a whole `durationValue`, a title and an integer `pricePaise` from 0 to 100,000,000. The zero price represents a free plan. Plans are embedded in each draft and frozen with its review snapshot. A gym needs one plan to submit. See the [input definitions](../packages/profiles/gyms.ts).
 

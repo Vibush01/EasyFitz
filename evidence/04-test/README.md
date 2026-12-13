@@ -65,3 +65,20 @@ Reviewing a passing screenshot showed a stale missing-goal warning after a selec
 | `npm audit` | Zero reported vulnerabilities. |
 
 The initial browser test timed out locating the unit selector by exact label. Switched to the accessible combobox role. A subsequent run found an ambiguous area match during navigation. The final check waits for the public URL, verified label and public heading before reading the area. The older local process returned 404 on both new gym API paths. Restart the local server for Part 4. The isolated compiled app passed the suite.
+
+# EFT-021 · Gym discovery · 13 December 2026
+
+| Check | Observed result |
+| --- | --- |
+| `npm run typecheck` | Passed across the web, API and shared workspace. |
+| `npm test` | 25 passed. [Gym API coverage](../../apps/api/tests/gyms.test.ts) includes literal matching, combined filters, invalid input, cursor boundaries, free and paid plans, private edits and a cheaper plan becoming searchable after approval. |
+| `npm run test:e2e` | Build and 12 Chrome tests passed. [Directory tests](../../tests/e2e/gyms.spec.ts) covered an exact price boundary, returning from a listing, refresh, recovery after an interrupted fetch and the Riverline approval sequence. [Profile tests](../../tests/e2e/profiles.spec.ts) covered opt-in area use and editing the distance from 8 to 12 km on mobile. |
+
+The first 24 API tests passed. Diff review showed the owner list had also inherited public query validation. Restored the owner list’s pagination-only schema and added a 422 assertion. The final run includes a separate multi-plan regression. The connection failure in the browser test was deliberately simulated. Coordinates, real-world distance and membership transactions were outside these checks.
+
+# EFT-022 · Development server and MongoDB settings · 13 December 2026
+
+- The original dev server returned 200 for the entry module and gym directory but 404 for filtered gym search. A fresh `npm run dev` returned 200 for the modules, readiness and search. A live Chrome check opened and reloaded the directory with two approved gyms and no Vite overlay or page exception. The original missing import was no longer reproducible.
+- `npm run typecheck` initially flagged an overly narrow dictionary type for Node’s environment parser. Using its return type fixed the error. All workspaces passed.
+- `npm test` passed 26 tests. The [configuration test](../../apps/api/tests/foundation.test.ts) covers a missing file, a quoted local example, explicit overrides, test isolation and sanitized errors. `npm run test:e2e` passed the build and all 12 Chrome tests.
+- Git ignored the private root file. Vite returned 403 for a direct filesystem request to it. A search of the compiled frontend found no MongoDB URI scheme or variable name. No external database was tested.

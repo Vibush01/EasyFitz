@@ -1,6 +1,6 @@
 # Competition build plan
 
-**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–4 individually. Review the verification milestone before Part 5.
+**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–5 individually. Review discovery and the membership rules before Part 6.
 
 ## Part 1 · Foundation
 
@@ -45,7 +45,11 @@ Completed for the local demo on 13 December 2026. The onboarding forms collect g
 
 ## Part 4 · Gym verification
 
-Implemented the local J2 and J3 demo journeys on 13 December 2026. The [walkthrough](foundation-walkthrough.md) covers independent owner workspaces, membership plans, private review snapshots, rejection, resubmission and the public listing. The current directory API lists approved snapshots. Search and filtering are Part 5.
+Implemented the local J2 and J3 demo journeys on 13 December 2026. The [walkthrough](foundation-walkthrough.md) covers independent owner workspaces, membership plans, private review snapshots, rejection, resubmission and the public listing.
+
+## Part 5 · Gym discovery
+
+Implemented the search and plan inspection portion of J4 on 13 December 2026. [Find gyms](foundation-walkthrough.md#check-part-5-in-a-browser) combines an area, name and inclusive price ceiling on the last approved revision. The directory offers the saved area and a shortcut to edit the preferred distance. Coordinate-based matching remains open. Part 6 covers membership requests, payment and expiry.
 
 ## Parts 2–10 · Incremental delivery
 

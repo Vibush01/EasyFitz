@@ -31,8 +31,8 @@ function toggle<T>(items: T[], value: T) {
   return items.includes(value) ? items.filter(item => item !== value) : [...items, value]
 }
 
-export function FitnessForm({ initial, save, cancel }: FormProps<Fitness>) {
-  const [step, setStep] = useState(1)
+export function FitnessForm({ initial, save, cancel, preferences }: FormProps<Fitness> & { preferences: boolean }) {
+  const [step, setStep] = useState(initial && preferences ? 2 : 1)
   const [warning, setWarning] = useState('')
   const { register, watch, setValue, handleSubmit, formState: { isSubmitting } } = useForm<Fitness>({
     defaultValues: initial ?? { goals: [], equipment: [] },

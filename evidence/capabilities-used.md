@@ -16,3 +16,5 @@
 | EFT-018 | Workspace edits, npm, Vitest, Supertest, Playwright and screenshot review | Shared validation across both apps, tested profile isolation and fixed a stale form warning spotted in a capture. |
 | EFT-019 | TypeScript, MongoDB transactions, Supertest and Chrome | Verified private drafts, repeated creation, concurrent decisions and the public view in a separate browser session. |
 | EFT-020 | Git, credential exclusion checks, npm and Playwright | Validated the staged project, repeated 32 checks and verified publication of the implementation commit on GitHub. |
+| EFT-021 | React Router, Zod, MongoDB, Supertest and Chrome | Tested public query validation, private revision isolation and publication across three browser sessions. Reviewed responsive screenshots. |
+| EFT-022 | Vite, Node, Chrome, Vitest and Git ignore checks | Distinguished a transient import error from a stale API. Verified the live directory, file access restrictions and isolated configuration. |

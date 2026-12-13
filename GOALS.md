@@ -14,4 +14,6 @@ These are planned checks, not measured results.
 
 ## Constraints
 
+Use only free services for the entire project. Prefer local tools and exclude services with automatic charges or billable overages.
+
 One developer, about 3–4 hours per day over a planned 30 days. Target submission on 9–10 January 2027 or earlier if ready. Protect [eight days for testing, revision and release](PLANS.md). No fabricated research, metrics or competition evidence. Keep the [full roadmap](BACKLOG.md) separate from the [approved release](docs/product/mvp-scope.md).

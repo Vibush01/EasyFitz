@@ -12,7 +12,9 @@ The product owner is the sole developer. Work as an engineering partner and ment
 ## Approval boundaries
 
 - The competition priorities, frontend choices, [backend architecture](docs/backend-architecture.md) and Part 1 foundation were approved. Review the [API contract](docs/api-contract.md) and [implementation plan](docs/implementation-plan.md). Check PLANS.md for the current review point and the owner's January 2027 submission target.
-- Ask before significant dependency additions, destructive operations, committing, pushing, deploying or incurring costs. Do not silently expand the MVP, change the stack or publish material.
+- Use only free services throughout the project, including development, testing, hosting, storage, databases and integrations. Prefer local tools. Verify free limits before using a hosted service. Avoid paid plans, automatic upgrades and billable overages.
+- Keep MongoDB credentials in the private root `.env` or server environment. Never log connection strings, expose them to Vite, or commit secrets. Keep `.env.example` credential-free.
+- Ask before significant dependency additions, destructive operations, committing, pushing or deploying. Do not silently expand the MVP, change the stack or publish material.
 - For a change request, record purpose, users, value, dependencies, privacy, complexity, deadline impact and suggested release in BACKLOG.md. After approval, update affected requirements, scope, plans, decisions and CHANGELOG.md. Keep IDs stable.
 - Keep unrelated edits separate. Never overwrite personal work, include employer or customer data, or put credentials, unsanitized transcripts, identity documents or health records into public artifacts.
 

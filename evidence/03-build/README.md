@@ -59,3 +59,15 @@ Save the owner request and response with the actual model setting if visible as 
 - [ ] Save the owner request, outcome and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-019-verification.png`.
 - [ ] Capture passing totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-019-results.png`. Crop personal paths and private evidence.
 - [ ] Keep a sanitized session export in the private 03-Build folder if available. Exclude credentials, private files, network details and raw verification notes.
+
+# EFT-021 · Gym discovery · 13 December 2026
+
+- The [directory](../../apps/web/src/features/gyms/Directory.tsx) opens from Home and the member and trainer workspaces. The visitor can combine three filters and return from a listing without losing the query. An explicit action applies the saved area. The preferred distance is editable and stays out of public searches.
+- The [public API](../../apps/api/src/modules/gyms/routes.ts) filters approved snapshots before pagination. The starting price reflects the cheapest approved plan, including a free plan when available.
+- Inspected the [desktop directory](EFT-021-discovery.png) and [mobile saved-area search](EFT-021-mobile.png) in Chrome captures with fictional data. See the [test record](../04-test/README.md) and [walkthrough](../../docs/foundation-walkthrough.md#check-part-5-in-a-browser).
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the task request, result and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-021-discovery.png`.
+- [ ] Capture the passing type check, build and test totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-021-results.png`. Crop personal paths, private tabs and credentials.
+- [ ] If supported, keep a sanitized session export in the private `EasyFitTrack/Codex-Evidence/03-Build/` folder. Exclude login sheets, secrets, private paths and session details.

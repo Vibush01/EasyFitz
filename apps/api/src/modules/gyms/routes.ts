@@ -11,6 +11,16 @@ const page = z.strictObject({
   cursor: objectId.optional(),
   limit: z.coerce.number().int().min(1).max(50).default(20),
 })
+const searchText = z.string().trim().min(1).max(80).refine(value => !value.includes('\0'))
+  .transform(value => {
+    const words = value.split(/\s+/).map(word => word.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&'))
+    return new RegExp(words.join('\\s+'), 'i')
+  })
+const discovery = page.extend({
+  name: searchText.optional(),
+  area: searchText.optional(),
+  maxPricePaise: z.string().regex(/^\d{1,9}$/).transform(Number).pipe(planInput.shape.pricePaise).optional(),
+})
 const queue = page.extend({ status: z.enum(['pending', 'approved', 'rejected']).optional() })
 const invalid = (res: Response) => fail(res, 422, 'INVALID_INPUT', 'Check the submitted fields and try again.')
 const missing = (res: Response) => fail(res, 404, 'NOT_FOUND', 'Record unavailable.')
@@ -40,10 +50,16 @@ export function gymRoutes(models: Models, signedIn: RequestHandler) {
     Object.keys(req.query).length ? invalid(res) : next()
 
   routes.get('/gyms', async (req, res) => {
-    const input = page.safeParse(req.query)
+    const input = discovery.safeParse(req.query)
     if (!input.success) return invalid(res)
-    const { cursor, limit } = input.data
-    const rows = await Gym.find({ published: { $exists: true }, ...(cursor && { _id: { $gt: cursor } }) })
+    const { cursor, limit, name, area, maxPricePaise } = input.data
+    const rows = await Gym.find({
+      published: { $exists: true },
+      ...(name && { 'published.name': name }),
+      ...(area && { 'published.area': area }),
+      ...(maxPricePaise !== undefined && { 'published.plans.pricePaise': { $lte: maxPricePaise } }),
+      ...(cursor && { _id: { $gt: cursor } }),
+    })
       .select('published').sort({ _id: 1 }).limit(limit + 1).lean()
     res.json(paginate(rows.map(row => {
       const { name, area, plans } = row.published!

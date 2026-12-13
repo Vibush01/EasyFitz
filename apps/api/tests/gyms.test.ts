@@ -54,6 +54,7 @@ it('seeds four workspaces with independent owner grants and only two published l
   const second = await login('owner2')
   const list = await second.get('/owner/gyms').expect(200)
   expect(list.body.items.map((row: { name: string }) => row.name)).toEqual(['Summit Loop', 'Cedar Steps'])
+  await second.get('/owner/gyms?area=park').expect(422)
   const other = owner + first.gyms[0]
   await second.get(other).expect(404)
   await second.patch(other, { name: 'Other', revision: 1 }).expect(404)
@@ -73,6 +74,32 @@ it('seeds four workspaces with independent owner grants and only two published l
   await second.get(path).expect(403)
   const detail = await admin.get(path).expect(200)
   expect(detail.body.evidence).toBe('DEMO-GYM-C')
+})
+
+it('combines literal public filters before paging and includes the exact price ceiling', async () => {
+  const search = (filters: object) => request(app).get(root + '/gyms').query(filters).expect(200)
+  const first = await search({ area: 'PARK', limit: 1 })
+  const id = first.body.items[0].id
+  expect(first.body).toEqual({
+    items: [{ id, name: 'Lime Yard', area: 'North Park', startingPricePaise: 120000 }], nextCursor: id,
+  })
+  const next = await search({ area: 'park', cursor: id, limit: 1 })
+  expect(next.body.items[0].name).toBe('Summit Loop')
+  expect(next.body.nextCursor).toBeNull()
+  const match = await search({ name: '  mit   loo ', area: 'south', maxPricePaise: 150000, limit: 1 })
+  expect(match.body).toEqual(next.body)
+  for (const filters of [{ area: 'South', maxPricePaise: 149999 }, { maxPricePaise: 0 },
+    { name: 'summit', area: 'north' }, { name: '.*' }, { area: '[Park]' }, { name: 'Cedar' }, { area: 'West' }]) {
+    expect((await search(filters)).body).toEqual({ items: [], nextCursor: null })
+  }
+})
+
+it('rejects ambiguous, malformed and unsupported discovery filters', async () => {
+  for (const query of ['name=', 'area=%20', 'name=%00', 'name=a&name=b', 'area=' + 'a'.repeat(81),
+    'maxPricePaise=', 'maxPricePaise=1.5', 'maxPricePaise=-1', 'maxPricePaise=100000001',
+    'maxPricePaise=0x10', 'maxPricePaise=0&maxPricePaise=5', 'status=draft', 'radiusKm=5']) {
+    await request(app).get(root + '/gyms?' + query).expect(422)
+  }
 })
 
 it('creates a private gym, validates plans and freezes the exact submission until a decision', async () => {
@@ -114,6 +141,9 @@ it('creates a private gym, validates plans and freezes the exact submission unti
   expect(Object.keys(published.body).sort()).toEqual(['area', 'description', 'id', 'name', 'plans', 'revision'])
   await member.patch(path, { revision, area: 'New private area' }).expect(200)
   await member.get('/gyms/' + id).expect(200, published.body)
+  const visible = await member.get('/gyms?area=east&maxPricePaise=0').expect(200)
+  expect(visible.body.items).toEqual([{ id, name: draft.name, area: 'East', startingPricePaise: 0 }])
+  await member.get('/gyms?area=private').expect(200, { items: [], nextCursor: null })
   const original = await admin.get(reviews + '/' + sent.body.id).expect(200)
   expect(original.body.snapshot.area).toBe(draft.area)
   await db.models.Grant.updateOne({ gymId: id }, { active: false })
@@ -151,4 +181,23 @@ it('keeps one private gym and one grant when creation is retried concurrently', 
   expect(responses[0].body.id).toEqual(responses[1].body.id)
   expect(await db.models.Grant.countDocuments({ userId: member.id })).toBe(1)
   await member.post('/gyms', { ...draft, name: 'Another gym' }).set('Idempotency-Key', key).expect(409)
+})
+
+it('matches the cheapest approved plan and ignores a cheaper private addition', async () => {
+  const manager = await login('owner1')
+  const id = manager.gyms[0]
+  const path = owner + id
+  const query = '/gyms?name=lime&maxPricePaise=49999'
+  const hidden = { items: [], nextCursor: null }
+  await manager.post(path + '/plans', { ...plan, pricePaise: 49999, revision: 1 }).expect(201)
+  await manager.get(query).expect(200, hidden)
+  const sent = await manager.post(path + '/reviews', { revision: 2, ...proof }).expect(201)
+  await manager.get(query).expect(200, hidden)
+  const admin = await login('admin2')
+  await admin.post(reviews + '/' + sent.body.id + '/decision', { revision: 2, decision: 'approve' }).expect(200)
+  await manager.get(query).expect(200, {
+    items: [{ id, name: 'Lime Yard', area: 'North Park', startingPricePaise: 49999 }], nextCursor: null,
+  })
+  const details = await manager.get('/gyms/' + id).expect(200)
+  expect(details.body.plans.map((p: { pricePaise: number }) => p.pricePaise)).toEqual([120000, 49999])
 })

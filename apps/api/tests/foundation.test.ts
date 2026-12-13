@@ -1,15 +1,34 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import request from 'supertest'
 import { describe, expect, it } from 'vitest'
 import { createApp } from '../src/app.js'
-import { loadConfig } from '../src/config/env.js'
+import { loadConfig, loadServerConfig } from '../src/config/env.js'
 import { connectDatabase } from '../src/db/connection.js'
 
 describe('configuration', () => {
   it('defaults to a disposable local database', () => {
     expect(loadConfig({})).toMatchObject({ mode: 'demo', port: 3001 })
+  })
+
+  it('loads an optional private MongoDB config, respects overrides and isolates tests', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'eft-config-'))
+    const file = pathToFileURL(join(dir, '.env'))
+    try {
+      expect(loadServerConfig({}, file).mode).toBe('demo')
+      const uri = 'mongodb://127.0.0.1:27017/isolated?replicaSet=rs0'
+      await writeFile(file, 'DATABASE_MODE=external\nMONGODB_URI="' + uri + '"\n')
+      expect(loadServerConfig({}, file)).toEqual({ mode: 'external', uri, port: 3001 })
+      expect(loadServerConfig({ NODE_ENV: 'test' }, file).mode).toBe('demo')
+      expect(loadServerConfig({ DATABASE_MODE: 'demo', MONGODB_URI: '', PORT: '3012' }, file))
+        .toMatchObject({ mode: 'demo', port: 3012, uri: undefined })
+      await writeFile(file, 'DATABASE_MODE=external\nMONGODB_URI=private-value')
+      expect(() => loadServerConfig({}, file)).toThrow('Invalid configuration for MONGODB_URI')
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
   })
 
   it('requires an explicit choice for external connections', () => {

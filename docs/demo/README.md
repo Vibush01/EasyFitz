@@ -1,6 +1,6 @@
 # Synthetic competition demo
 
-**Owner decision · 13 December 2026** — Use fictional people and businesses throughout the competition release. The local server imports the 15 [roster](roster.json) identities on startup. Open a workspace card, select the email and use the matching password in the Git-ignored `private/demo-logins.csv`. Profiles, gym setup and reviews work locally. Membership processing and hiring are future scenarios.
+**Owner decision · 13 December 2026** — Use fictional people and businesses throughout the competition release. The local server imports the 15 [roster](roster.json) identities on startup. Open a workspace card, select the email and use the matching password in the Git-ignored `private/demo-logins.csv`. Profiles, gym setup, reviews and discovery work locally. Membership processing and hiring are future scenarios.
 
 ## Who to sign in as
 
@@ -25,7 +25,9 @@ Start with member1 to edit saved home preferences or member2 for first-time setu
 
 ## Available verification demo
 
-The four gyms start with 30-day plans. Lime Yard (₹1,200) and Summit Loop (₹1,500) are verified. Cedar Steps (₹1,100) awaits review. Riverline Studio (₹900) is a private draft. Use owner2 to compare Summit Loop and Cedar Steps. Submit Riverline Studio as owner3 with a fictional DEMO- reference or private site-check notes. Open the review as admin1 in a separate browser session. Reject with feedback and resubmit, or approve and open the public listing from the refreshed owner screen. Subsequent draft edits keep the approved version online.
+The four gyms start with 30-day plans. Lime Yard (₹1,200) and Summit Loop (₹1,500) are verified. Cedar Steps (₹1,100) awaits review. Riverline Studio (₹1,300) is a private draft. Use owner2 to compare Summit Loop and Cedar Steps. Submit Riverline Studio as owner3 with a fictional DEMO- reference or private site-check notes. Open the review as admin1 in a separate browser session. Reject with feedback and resubmit, or approve and open the public listing from the refreshed owner screen. Subsequent draft edits keep the approved version online.
+
+In a signed-out window, open [the directory](http://127.0.0.1:5173/gyms?name=riverline) before submitting Riverline. Search again while the review is pending and after approval. Only the last search should show the gym and its ₹1,300 plan. Choose **Clear filters** to see all published gyms.
 
 ## Planned demo walkthrough
 

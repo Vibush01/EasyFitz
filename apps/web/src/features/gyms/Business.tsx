@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { Link, useNavigate, useSearchParams, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useSearchParams, useParams } from 'react-router'
 import type { Gym, Listing, Review, ReviewSummary } from '@easyfittrack/profiles/gyms'
 import { api, messageFor, type Session } from '../auth/client'
 import { Icon } from '../../app/Icon'
+import { Loading, price, useResource } from './resources'
 import './business.css'
 
 type GymSummary = Pick<Gym, 'id' | 'name' | 'area' | 'status'>
@@ -59,41 +60,6 @@ function ActionForm({ user, path, label, method = 'POST', fields, done, cancel, 
   </form>
 }
 
-function useResource<T>(path: string, user: Session | undefined, version: number, list = false): { value?: T, error?: string } {
-  const [result, setResult] = useState<{ key: string, value?: T, error?: string }>()
-  const key = path + ':' + version
-  useEffect(() => {
-    const controller = new AbortController()
-    const signal = controller.signal
-    async function load() {
-      let url = path
-      const rows = []
-      do {
-        const response = await api(url, { signal, headers: user ? { 'X-CSRF-Token': user.csrfToken } : {} })
-        const data = await response.json()
-        if (signal.aborted) return
-        if (!list) {
-          setResult({ key, value: data })
-          return
-        }
-        rows.push(...data.items)
-        url = data.nextCursor ? path + (path.includes('?') ? '&' : '?') + 'cursor=' + data.nextCursor : ''
-      } while (url)
-      setResult({ key, value: rows as T })
-    }
-    void load().catch(err => {
-      if (!signal.aborted) setResult({ key, error: messageFor(err) })
-    })
-    return () => controller.abort()
-  }, [key, path, user?.csrfToken, list])
-  return result?.key === key ? result : {}
-}
-
-function Loading({ error, retry }: { error?: string, retry: () => void }) {
-  return error ? <p role="alert">{error} <button className="retry" onClick={retry}>Refresh</button></p> :
-    <p role="status">Loading…</p>
-}
-
 function DetailsFields({ gym }: { gym?: Gym }) {
   return <>
     <label>Gym name<input required name="name" minLength={2} maxLength={80} defaultValue={gym?.name}/></label>
@@ -117,15 +83,13 @@ export function RegisterGym({ user }: { user: Session }) {
   </div>
 }
 
-const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })
-
 function Plans({ listing }: { listing: Listing }) {
   return <section className="gym-plans">
     <h3>Membership plans</h3>
     {listing.plans.length === 0 && <p>Add a plan before submitting this gym for review.</p>}
     {listing.plans.map(plan => <div className="plan-row" key={plan.id}>
       <div><strong>{plan.title}</strong><small>{plan.durationValue} {plan.durationValue === 1 ? 'month' : plan.durationUnit}</small></div>
-      <strong>{plan.pricePaise ? inr.format(plan.pricePaise / 100).replace(/\.00$/, '') : 'Free'}</strong>
+      <strong>{price(plan.pricePaise)}</strong>
     </div>)}
   </section>
 }
@@ -227,11 +191,15 @@ export function OwnerPanel({ user }: { user: Session }) {
 }
 
 export function PublicGym() {
+  const { state } = useLocation()
+  const search = typeof state?.search === 'string' ? state.search : undefined
   const { id } = useParams()
   const [version, setVersion] = useState(0)
   const { value: listing, error } = useResource<Listing>('gyms/' + encodeURIComponent(id ?? ''), undefined, version)
   return <section className="account-page business listing">
-    <Link className="back" to="/"><Icon name="back" size={18}/> All workspaces</Link>
+    <Link className="back" to={{ pathname: '/gyms', search }}>
+      <Icon name="back" size={18}/> {search === undefined ? 'Browse gyms' : 'Back to results'}
+    </Link>
     {!listing && <Loading error={error} retry={() => setVersion(version + 1)}/>}
     {listing && <div className="profile-card">
       <span className="eyebrow">Verified gym</span>

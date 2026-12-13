@@ -26,8 +26,8 @@ Use one modular Express API on the same origin as the React app. Organize `apps/
 | API and logs | Consider REST with OpenAPI and structured logs with explicit redaction. | Keep contracts close to validation and keep tokens, private bodies and documents out of logs. |
 | Testing and CI | Evaluate Vitest, API integration tests with Supertest, isolated MongoDB fixtures and Playwright for six journeys. Add a type-check, test and build workflow once real commands exist. | Balance realistic database tests and browser coverage against fixture maintenance and CI time. |
 | Files and messaging | Evaluate private object storage if verification requires uploads. Consider Socket.IO only if chat enters scope. | Access controls, file validation, retention, moderation, per-event permission checks and operating costs. |
-| Notifications | Begin with in-app and opted-in email reminders if scheduled work enters scope. | Prevent duplicate sends, choose provider and approve costs before enabling external delivery. |
-| Deployment | Start with a local same-origin release. Evaluate a host and managed MongoDB if needed. | Review TLS, access, backups, monitoring, region, cost, rollback and release approval. |
+| Notifications | Begin with in-app and opted-in email reminders if scheduled work enters scope. | Prevent duplicate sends and verify that delivery stays free without billable overages. |
+| Deployment | Start with a local same-origin release. Evaluate only free hosting and free managed MongoDB if needed. | Review TLS, access, backups, monitoring, region, cost, rollback and release approval. |
 
 ## Example data flow to review
 

@@ -2,7 +2,7 @@
 
 EasyFitTrack connects personal fitness tracking, gym discovery, membership management and trainer hiring. People can track workouts at home, join a gym or become a trainer without losing their history. One owner can operate multiple independent gyms and branches.
 
-**Stage 3 · Part 4 complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions.
+**Stage 3 · Part 5 complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can browse approved listings and compare plan prices.
 
 ![EasyFitTrack desktop preview](evidence/03-build/EFT-016-desktop.png)
 
@@ -30,7 +30,7 @@ The default demo starts a disposable single-member MongoDB 8.2.11 replica set on
 
 - Start with **Member → member1 → Edit fitness profile**. Select two goals and choose one as primary. Choose **Home → No gym needed**. Save and refresh. Try **Find a gym** to show the area and distance fields. Switching back and saving clears those values.
 - Use **Create trainer profile** to add a professional summary, coaching experience and specializations. Switch to Member and back. Your saved details stay on one account.
-- For fresh onboarding choose **Create account → Train** or **Coach**. Sign in after registration to complete that form. The current demo stores a preferred distance of 1–100 km. Location search comes later.
+- For fresh onboarding choose **Create account → Train** or **Coach**. Sign in after registration to complete that form. The current demo stores a preferred distance of 1–100 km. Search by area in the directory.
 
 ### Try gym verification
 
@@ -39,11 +39,22 @@ The default demo starts a disposable single-member MongoDB 8.2.11 replica set on
 3. Return to the owner window and select **Refresh gyms**. After approval, open **View public listing**. Only the approved revision is visible to visitors.
 4. For a new gym, choose **Run a gym** at registration or **Register a gym** from a member account. Add a plan before requesting verification. Use owner2 to switch between two independent gyms.
 
+### Try gym discovery
+
+1. Open [Find gyms](http://127.0.0.1:5173/gyms) from the home page or a member or trainer workspace. A fresh demo lists Lime Yard and Summit Loop.
+2. Enter **Park** and a maximum plan price of **1200**. Select **Search**. Only Lime Yard qualifies. Open **View plans** and use **Back to results** to keep your filters.
+3. Save **North Park** and **8 km** in your fitness profile. Choose **Use saved area** in the directory to apply the area. **Edit preference** opens the training step of the profile. Distance stays a preference because the fictional gyms have no coordinates.
+
 For a built local preview run `npm run build` and then `npm start`. Open [the Express origin](http://127.0.0.1:3001/). Keep development dependencies installed for disposable MongoDB. Stop the dev server first if using the same API port.
 
 ### Configuration and troubleshooting
 
-- No environment secrets are needed for local demo mode. Use the exact 127.0.0.1 URL above so the request origin matches. Set `PORT` in the shell to change the API port. For an existing MongoDB deployment explicitly set both `DATABASE_MODE=external` and `MONGODB_URI` in the server environment. External mode does not import demo users. This build is for loopback testing with fictional data only. Keep connection strings private. Never prefix them with VITE_.
+Use only free services across this project. The local demo needs no provider, credentials or separate MongoDB installation.
+
+- The API reads the optional `.env` beside the root `package.json`. To create it on a fresh checkout, run `cp -n .env.example .env`. Keep `DATABASE_MODE=demo` and leave `MONGODB_URI` empty for the disposable demo. The app generates the local URI on startup.
+- For a separately running free MongoDB replica set, set `DATABASE_MODE=external` and put the connection string, including a database name, in `MONGODB_URI` in the private file. See the [credential-free example](.env.example). External mode skips the synthetic import. Use only fictional data. Never paste secrets into chat, the example, or a `VITE_` variable.
+- Shell values override the file. Set `PORT` in the shell so the API and Vite proxy use the same port. Restart the development command after editing `.env`. Tests ignore the private file. Use the exact 127.0.0.1 URL above so the request origin matches.
+- If a file import error appears during an edit, confirm the new file is saved, then reload the page. If [gym search](http://127.0.0.1:5173/api/v1/gyms?area=North) still returns 404, stop the older combined server with Ctrl+C and start it once with `npm run dev`. Restarting resets the demo database.
 - Check `/health/live` to verify Express is running. `/health/ready` returns 503 until MongoDB is reachable and 200 when ready. After a startup failure the server retries every ten seconds. The footer's Retry button checks status immediately.
 - Keep ports 5173 and 3001 available for development. The Chrome tests start an isolated server on port 3017.
 

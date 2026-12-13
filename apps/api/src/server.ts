@@ -1,10 +1,10 @@
 import { fileURLToPath } from 'node:url'
 import { createApi } from './modules/identity/routes.js'
 import { createApp } from './app.js'
-import { loadConfig } from './config/env.js'
+import { loadServerConfig } from './config/env.js'
 import { connectDatabase } from './db/connection.js'
 
-const { port, uri, mode } = loadConfig(process.env)
+const { port, uri, mode } = loadServerConfig(process.env)
 const dev = process.argv.includes('--dev')
 if (mode === 'demo' && process.env.NODE_ENV === 'production') {
   throw new Error('Demo provisioning disabled in production.')

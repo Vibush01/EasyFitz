@@ -38,6 +38,7 @@ function TrainerDetails({ data }: { data: TrainerProfile }) {
 export function ProfilePanel({ user, trainer }: { user: Session, trainer: boolean }) {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
+  const preferences = !trainer && params.get('setup') === 'preferences'
   const creating = !user.views.includes('trainer') && params.get('setup') === 'trainer'
   const [fitness, setFitness] = useState<Fitness | null>(null)
   const [coach, setCoach] = useState<TrainerProfile | null>(null)
@@ -84,6 +85,7 @@ export function ProfilePanel({ user, trainer }: { user: Session, trainer: boolea
       if (creating) return void navigate('/account/trainer', { replace: true })
       if (trainer) setCoach(result)
       else setFitness(result)
+      if (preferences) setParams({}, { replace: true })
       setSaved(true)
       setEditing(false)
     } catch (err) {
@@ -97,7 +99,7 @@ export function ProfilePanel({ user, trainer }: { user: Session, trainer: boolea
     setError('')
     setSaved(false)
     setEditing(edit)
-    if (creating) setParams({}, { replace: true })
+    if (creating || preferences) setParams({}, { replace: true })
   }
 
   if (loading) return error ? <p role="alert">{error} <button className="retry"
@@ -107,8 +109,8 @@ export function ProfilePanel({ user, trainer }: { user: Session, trainer: boolea
     <div className="profile-card">
       {creating || (trainer && editing) ?
         <TrainerForm initial={coach} cancel={() => changeMode(false)} save={save}/> :
-        !trainer && (editing || !fitness) ?
-          <FitnessForm initial={fitness} cancel={fitness ? () => changeMode(false) : undefined} save={save}/> :
+        !trainer && (editing || preferences || !fitness) ?
+          <FitnessForm initial={fitness} preferences={preferences} cancel={fitness ? () => changeMode(false) : undefined} save={save}/> :
           <>
             {trainer && coach && <TrainerDetails data={coach}/>}
             {!trainer && fitness && <FitnessDetails data={fitness}/>}

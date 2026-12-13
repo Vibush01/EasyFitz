@@ -1,6 +1,6 @@
-# Parts 1–4 walkthrough
+# Parts 1–5 walkthrough
 
-Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews.
+Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans.
 
 ## Start the app
 
@@ -64,7 +64,7 @@ In Developer Tools → Network, look for the status codes on `GET /api/v1/auth/c
 
 1. Restart the API if it was running before this update. On the [registration page](http://127.0.0.1:5173/register), choose **Train** and register a fictional account. Sign in with the same credentials. The first sign-in opens the fitness form. **Coach** starts with professional details instead.
 2. Select two goals, choose one primary goal and pick your experience. Continue to **Home → No gym needed**. No location fields should appear. Optionally choose equipment and save. Refresh and confirm the summary remains.
-3. Edit the fitness profile. Choose **Find a gym**, enter a fictional locality and a whole distance from 1 to 100 km, then save. Switch to **Already a member** or **No gym needed** and save again. Reopen the form and check that the area and distance have cleared. Actual search comes in Part 5.
+3. Edit the fitness profile. Choose **Find a gym**, enter a fictional locality and a whole distance from 1 to 100 km, then save. Switch to **Already a member** or **No gym needed** and save again. Reopen the form and check that the area and distance have cleared. The directory can apply a saved area while the preference is active.
 4. Select **Create trainer profile**. Enter a coaching summary, years of experience (zero is allowed), specializations and interest in gym work. Save, switch to Member and back to Trainer. Each view has its own edit action. The account stays the same.
 5. Try trainer1 to check that editing a verified profile preserves its verification. A new trainer starts unverified. Owners can access their personal settings from the Member view. Reviewers have no personal views.
 
@@ -86,6 +86,17 @@ Look for `GET /api/v1/me/profile` or `GET /api/v1/me/trainer` (200, initially nu
 ### Trace a verification
 
 The server creates a private gym and an owner grant in one transaction. Every owner request checks the grant for that gym. A submission freezes the current draft and plans in a private review record. The reviewer decision and gym status are updated together. A stale decision returns 409. Refresh before retrying. A public read returns only the published fields. The [API contract](api-contract.md) lists the paths and accepted fields.
+
+## Check Part 5 in a browser
+
+1. Open [Find gyms](http://127.0.0.1:5173/gyms) from Home. With fresh data, only Lime Yard and Summit Loop appear. Enter **lime**, **north** and **1199.99**. Expect no results. Change the maximum to **1200**. Lime Yard now qualifies.
+2. Open **View plans**. Check the 30-day plan and choose **Back to results**. Refresh to verify that the filters survive. **Clear filters** restores all approved gyms.
+3. Save **North Park** and **8 km** under **Find a gym** in the fitness profile. In the member or trainer workspace choose **Find gyms → Use saved area**. The area appears in the search URL. **Edit preference** opens step two of the fitness form. Save a different distance and reopen the directory. Only the area affects the results.
+4. Search for **Riverline** before, during and after the Part 4 approval steps. Repeat **Search** after each change. The first approval makes the West Park listing visible. Private changes stay hidden until approved.
+
+### Trace a gym search
+
+In the browser’s Network panel, inspect [a filtered collection](http://127.0.0.1:5173/api/v1/gyms?area=north&maxPricePaise=120000). The browser converts rupees to integer paise. Express validates the query, then MongoDB filters the published fields before pagination. The directory follows the cursor and displays the cheapest approved plan per gym. Opening a card fetches the approved details by ID. A 422 means the filters failed validation. Clear them and retry. If a running server rejects all new filters, restart the combined development process after saving any demo evidence you need.
 
 ## Follow one request through the code
 
@@ -112,7 +123,8 @@ The server creates a private gym and an owner grant in one transaction. Every ow
 | [packages/profiles/package.json](../packages/profiles/package.json) | Declares the shared TypeScript workspace and Zod dependency. |
 | [packages/profiles/index.ts](../packages/profiles/index.ts) | Fitness and trainer options, TypeScript types and validation rules used by both apps. |
 | [packages/profiles/gyms.ts](../packages/profiles/gyms.ts) | Gym, plan and review input rules and response types. |
-| [tests/e2e/gyms.spec.ts](../tests/e2e/gyms.spec.ts) | Owner registration, mobile switching, correction, independent approval and signed-out reading. |
+| [tests/e2e/gyms.spec.ts](../tests/e2e/gyms.spec.ts) | Owner registration, mobile switching, correction, independent approval, discovery, price filters and retry. |
+| [.env.example](../.env.example) | Public template for the API’s MongoDB mode and connection string. |
 | [.gitignore](../.gitignore) | Excludes installed packages, build output, local credentials and generated test results from Git. |
 | [README.md](../README.md) | Project introduction, run commands, troubleshooting and links. |
 | [AGENTS.md](../AGENTS.md) | Project instructions for Codex sessions and repository work. |
@@ -130,11 +142,15 @@ The server creates a private gym and an owner grant in one transaction. Every ow
 | [vite.config.ts](../apps/web/vite.config.ts) | Configures React, Tailwind, the development host and the proxy to Express. |
 | [index.html](../apps/web/index.html) | Browser HTML entry and root element React mounts into. |
 | [src/main.tsx](../apps/web/src/main.tsx) | React startup, routes, home page, workspace cards, session-aware navigation, page shell and saved theme preference. |
+| [src/features/auth/roles.ts](../apps/web/src/features/auth/roles.ts) | Shared workspace labels, descriptions and demo counts. Keeping these outside React component exports avoids the Fast Refresh conflict. |
 | [src/features/auth/Account.tsx](../apps/web/src/features/auth/Account.tsx) | Role email choices, registration and sign-in forms, account view and sign-out action. |
 | [src/features/auth/client.ts](../apps/web/src/features/auth/client.ts) | Fetch calls, session token handling and user-facing API errors. |
 | [src/features/profiles/Forms.tsx](../apps/web/src/features/profiles/Forms.tsx) | Two-step fitness form, professional form and selectable options using React Hook Form. |
 | [src/features/profiles/ProfilePanel.tsx](../apps/web/src/features/profiles/ProfilePanel.tsx) | Loads and saves profile data, shows summaries and opens the trainer workspace after creation. |
 | [src/features/profiles/profiles.css](../apps/web/src/features/profiles/profiles.css) | Responsive profile cards, selection states, focus indicators and workspace navigation. |
+| [src/features/gyms/Directory.tsx](../apps/web/src/features/gyms/Directory.tsx) | Search form, saved-area action, result count, empty state and links to approved plans. |
+| [src/features/gyms/directory.css](../apps/web/src/features/gyms/directory.css) | Home discovery link, responsive filters, preferences and gym cards. |
+| [src/features/gyms/resources.tsx](../apps/web/src/features/gyms/resources.tsx) | Shared fetching, cancellation, cursor handling, retry control and INR formatting. |
 | [src/features/gyms/Business.tsx](../apps/web/src/features/gyms/Business.tsx) | Owner forms, gym selection, review queue, approval and public gym page. |
 | [src/features/gyms/business.css](../apps/web/src/features/gyms/business.css) | Responsive workspace controls, plan prices and status labels. |
 | [src/styles.css](../apps/web/src/styles.css) | Tailwind import, font setup, theme colors, layout, breakpoints and focus styles. |
@@ -152,7 +168,7 @@ The server creates a private gym and an owner grant in one transaction. Every ow
 | [tsconfig.build.json](../apps/api/tsconfig.build.json) | Compiles `src/` to `dist/` for `npm start`. |
 | [src/server.ts](../apps/api/src/server.ts) | Starts Express, connects MongoDB, schedules startup retry and shuts down services. |
 | [src/app.ts](../apps/api/src/app.ts) | Builds the Express app with health routes, API 404 handling and optional delivery of the compiled frontend. API tests use the same app factory. |
-| [src/config/env.ts](../apps/api/src/config/env.ts) | Validates `PORT`, `DATABASE_MODE` and `MONGODB_URI` through Zod. |
+| [src/config/env.ts](../apps/api/src/config/env.ts) | Reads private database settings from the optional root `.env`, applies shell overrides, and validates settings with Zod. Tests skip the file. |
 | [src/db/connection.ts](../apps/api/src/db/connection.ts) | Opens a Mongoose connection, pings the database for readiness and closes the connection. |
 | [src/db/local-demo.ts](../apps/api/src/db/local-demo.ts) | Starts the disposable single-member MongoDB 8.2.11 replica set. |
 | [src/db/demo.ts](../apps/api/src/db/demo.ts) | Validates roster entries, creates or reuses local passwords and imports identities with reviewer audit events. |
@@ -163,8 +179,8 @@ The server creates a private gym and an owner grant in one transaction. Every ow
 | [src/modules/identity/routes.ts](../apps/api/src/modules/identity/routes.ts) | Express endpoints and strict request validation for authentication. |
 | [src/modules/profiles/routes.ts](../apps/api/src/modules/profiles/routes.ts) | Protected reads, partial fitness updates and trainer creation or edits. |
 | [src/modules/gyms/models.ts](../apps/api/src/modules/gyms/models.ts) | Draft and published listings, embedded plans, review snapshots and unique indexes. |
-| [src/modules/gyms/routes.ts](../apps/api/src/modules/gyms/routes.ts) | Checks ownership and reviewer permissions, applies revision checks and publishes approved listings. |
-| [tests/gyms.test.ts](../apps/api/tests/gyms.test.ts) | Database tests for isolation, retries, review races and privacy. |
+| [src/modules/gyms/routes.ts](../apps/api/src/modules/gyms/routes.ts) | Checks ownership and reviewer permissions, applies revision checks and searches approved listings. |
+| [tests/gyms.test.ts](../apps/api/tests/gyms.test.ts) | Database tests for isolation, retries, review races, publication privacy, price thresholds and pagination. |
 | [tests/identity.test.ts](../apps/api/tests/identity.test.ts) | Exercises real authentication, session expiry, invalid requests, cross-gym fixtures and profile privacy. |
 | [tests/foundation.test.ts](../apps/api/tests/foundation.test.ts) | Tests config validation, health responses, route fallback, transaction commit and rollback, and database shutdown. |
 
@@ -199,12 +215,13 @@ The server creates a private gym and an owner grant in one transaction. Every ow
 | [competition-scorecard.md](../evidence/competition-scorecard.md) | Remaining gaps against the submission criteria. |
 | [01-understand/discovery.md](../evidence/01-understand/discovery.md) | Discovery decisions and product scope history. |
 | [02-plan/approval.md](../evidence/02-plan/approval.md) | Initial scope and planning approvals. |
-| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–4 build record and captured previews. |
+| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–5 build record and captured previews. |
 | [Desktop](../evidence/03-build/EFT-016-desktop.png), [light](../evidence/03-build/EFT-016-light.png) and [mobile](../evidence/03-build/EFT-016-mobile.png) PNG files | Reference screenshots captured in Chrome. |
 | [Sign-in](../evidence/03-build/EFT-017-signin.png) and [mobile account](../evidence/03-build/EFT-017-account.png) | Part 2 Chrome screenshots. |
 | [Goals](../evidence/03-build/EFT-018-goals.png), [gym preferences](../evidence/03-build/EFT-018-distance.png) and [trainer view](../evidence/03-build/EFT-018-trainer.png) | Part 3 browser screenshots with fictional data. |
 | [Owner](../evidence/03-build/EFT-019-owner.png), [queue](../evidence/03-build/EFT-019-queue.png) and [mobile gym](../evidence/03-build/EFT-019-mobile.png) | Part 4 captures. |
-| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–4 test results, failures and resolutions. |
+| [Directory](../evidence/03-build/EFT-021-discovery.png) and [saved area](../evidence/03-build/EFT-021-mobile.png) | Part 5 desktop and mobile captures. |
+| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–5 test results, failures and resolutions. |
 | [05-review/README.md](../evidence/05-review/README.md), [06-document/README.md](../evidence/06-document/README.md), [07-ship/README.md](../evidence/07-ship/README.md), [08-automate/README.md](../evidence/08-automate/README.md) | Instructions for collecting evidence in later stages. |
 
 ### Local and generated directories
@@ -216,4 +233,5 @@ The server creates a private gym and an owner grant in one transaction. Every ow
 | `apps/web/dist/` and `apps/api/dist/` | Browser bundle and compiled API generated by `npm run build`. Ordinary edits go into `src/`. |
 | `test-results/` | Screenshots and reports generated by browser tests. Chosen reference images are copied to `evidence/03-build/`. |
 | `.cache/` | Local working cache and temporary tooling files. |
+| `.env` | Private API database settings at the project root. See [configuration](../README.md#configuration-and-troubleshooting). Keep out of Git and screenshots. |
 | `private/demo-logins.csv` | Private local logins, reused when the disposable server restarts. Browser tests have a separate sheet under `private/browser-tests/`. Keep both out of Git and screenshots. |
