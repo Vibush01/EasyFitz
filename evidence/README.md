@@ -1,6 +1,6 @@
 # Codex Evidence Pack
 
-Use the [index](evidence-index.md) to locate actual outcomes and the [scorecard](competition-scorecard.md) to see remaining gaps. Stages 03 and 04 contain the first build and test results. Stages 05–08 contain guidance for future milestones.
+Use the [index](evidence-index.md) to locate actual outcomes and the [scorecard](competition-scorecard.md) to see remaining gaps. Stages 03 and 04 contain the first build and test results. Stage 07 records the [first application checkpoint](07-ship/README.md). Stages 05, 06 and 08 contain collection guidance.
 
 ## Recording work
 

@@ -15,5 +15,6 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-017 | GPT-6.3 Astra, high | Review session expiry, synthetic provisioning and tenant boundaries. | Unknown / unknown |
 | EFT-018 | GPT-6.3 Astra, high | Check personal identity, verification and access boundaries across profile changes. | Unknown / unknown |
 | EFT-019 | GPT-6.3 Astra, high | Check isolation, rejected revisions and competing decisions. | GPT-6.3 Astra / unknown |
+| EFT-020 | GPT-6.3 Astra, medium | Verify staged content, tests and remote Git revision. | GPT-6.3 Astra / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

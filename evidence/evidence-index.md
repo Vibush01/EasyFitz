@@ -17,5 +17,6 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-017 | Build and test | [Identity and screenshots](03-build/README.md), [test record](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md) | Authentication, privacy and tenant isolation |
 | EFT-018 | Build and test | [Profile screens](03-build/README.md), [tests and fixes](04-test/README.md), [file guide](../docs/foundation-walkthrough.md) | Conditional onboarding, identity continuity and regression checks |
 | EFT-019 | Build and test | [Gym workspaces](03-build/README.md), [checks](04-test/README.md), [walkthrough](../docs/foundation-walkthrough.md) | J2–J3, scoped access and concurrent review |
+| EFT-020 | Ship | [Verified GitHub checkpoint](07-ship/README.md), [task log](development-log.md) | Owner-authorized source delivery and reproducibility |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

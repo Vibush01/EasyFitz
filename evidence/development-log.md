@@ -153,3 +153,11 @@ The owner subsequently authorized pushing the checkpoint. `git push --set-upstre
 - Reviewed the J2–J3 contract and implemented fictional references and site-check notes. Membership plans are embedded with listing revisions so approval publishes the exact reviewed terms. Discovery filters and membership actions remain in their planned parts.
 - Updated the shared contract, database setup, importer, identity checks, gym API, account screens, business forms, browser routes, tests, guide and planning records. Moved the earlier synthetic grant test to two accounts without seeded ownership.
 - Ran npm run typecheck, npm test, npm run test:e2e, npm audit, HTTP probes and git diff --check. Inspected Chrome screenshots. No Git checkpoint or deployment.
+
+## EFT-020 · GitHub checkpoint for Parts 1–4
+
+13 December 2026 · Codex IDE session · Owner request “now commit and push the changes and also in evidence”.
+
+- Reviewed Git status, origin, staged paths, ignore rules and the staged diff. An initial local-path scan matched a literal path-check example across lines. Restricted that pattern to a single path and confirmed zero credential matches across 95 indexed files.
+- Ran npm run typecheck, npm test and npm run test:e2e. The build, 22 API checks and ten Chrome tests passed. Used git add, git diff --cached --check, git commit and git push origin main. Verified the remote SHA with git ls-remote and git rev-parse.
+- [Implementation commit and replay instructions](07-ship/README.md) cover EFT-016 through EFT-019. Recorded the confirmed remote revision in this separate evidence commit.
