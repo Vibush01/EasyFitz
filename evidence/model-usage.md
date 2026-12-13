@@ -23,5 +23,7 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-026 | High reasoning | Review payment races, ownership, duplicate trials and calendar boundaries. | Unknown / unknown |
 | EFT-027 | No separate recommendation | Publish the reviewed membership checkpoint. | Unknown / unknown |
 | EFT-028 | High reasoning | Check privacy, duplicate writes and measurement validation. | Unknown / unknown |
+| EFT-029 | No separate recommendation | Publish the verified workout changes. | Unknown / unknown |
+| EFT-030 | High reasoning | Check health record isolation, day boundaries and conversions. | Unknown / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

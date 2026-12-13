@@ -1,6 +1,6 @@
 # Backlog and decision queue
 
-The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. Parts 1–7 are complete. Continue with the [development plan](PLANS.md).
+The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. Parts 1–8 are complete. Continue with the [development plan](PLANS.md).
 
 ## Decisions to resolve
 
@@ -11,7 +11,7 @@ The [108-entry register](docs/product/requirements.md) preserves product intent.
 | Q3 | Use fictional trainer verification flags for the demo eligibility checks. The local review flow accepts fictional references or site-check notes. Before real onboarding, resolve evidence retention, deletion, alternative verification and disputes. | Before real onboarding |
 | Q4 | Review the demo defaults of partial area and name search, inclusive maximum plan price and an editable distance preference. Resolve coordinate sourcing, location consent and address visibility before distance matching. | Before location services |
 | Q5 | The owner confirmed one free trial per person per gym, renewal after expiry, IST calendar months with month-end clamping, and cash, UPI, card or bank transfer. The demo records full payment and the confirming owner. Refunds and formal proof of payment remain open. | Before expanded accounting |
-| Q6 | Choose a traceable food source, serving rules and reviewed target calculations. Clarify nutrition streak tolerances, planned rest days and injury breaks. | Before nutrition and streaks |
+| Q6 | The demo uses [USDA entries and documented portions](docs/foundation-walkthrough.md#check-part-8-in-a-browser). Review additions, target calculations, nutrition streak tolerances, rest days and injury breaks. | Before expansion, estimates and streaks |
 | Q7 | Agree review eligibility for visits, trials and anonymity. Confirm trainer visibility defaults and who can initiate enquiries. | Before reviews and messaging |
 | Q8 | Resolve access to unresolved gym tickets after 15 days, read-only archive policy, trainer departure and plan revision rules. | Before communication |
 | Q9 | Define offline claim verification, opt-in channels, reminder timing and cost limits. Decide if QR follows manual attendance. | Before offline operations |

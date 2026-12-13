@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { AdminPanel, OwnerPanel, RegisterGym } from '../gyms/Business'
 import { Memberships } from '../memberships/Memberships'
+import { Nutrition } from '../nutrition/Nutrition'
+import { Progress } from '../nutrition/Progress'
 import { Workouts } from '../workouts/Workouts'
 import { ProfilePanel } from '../profiles/ProfilePanel'
 import { Icon } from '../../app/Icon'
@@ -133,6 +135,8 @@ export function Workspace() {
   const { view } = useParams()
   const [params] = useSearchParams()
   const history = params.get('tab') === 'memberships'
+  const nutrition = params.get('tab') === 'nutrition'
+  const progress = params.get('tab') === 'progress'
   const workouts = params.get('tab') === 'workouts'
   const registering = view !== 'admin' && params.get('setup') === 'gym'
   const role = roles.find(r => r.id === view)
@@ -198,8 +202,10 @@ export function Workspace() {
           {roles.find(item => item.id === id)?.name}
           {view === id ? <span>Current</span> : <Icon name="arrow" size={18}/>}
         </Link>)}
-        {personal && (history || workouts) && <Link className="account-view" to={'/account/' + view}>Back to profile <Icon name="arrow" size={18}/></Link>}
+        {personal && (history || workouts || nutrition || progress) && <Link className="account-view" to={'/account/' + view}>Back to profile <Icon name="arrow" size={18}/></Link>}
         {personal && !workouts && <Link className="account-view" to="?tab=workouts">My workouts <Icon name="member" size={18}/></Link>}
+        {personal && !nutrition && <Link className="account-view" to="?tab=nutrition">My nutrition <Icon name="arrow" size={18}/></Link>}
+        {personal && !progress && <Link className="account-view" to="?tab=progress">Weight history <Icon name="arrow" size={18}/></Link>}
         {personal && !history && <Link className="account-view" to="?tab=memberships">My memberships <Icon name="arrow" size={18}/></Link>}
         {personal && <Link className="account-view" to="/gyms">Find gyms <Icon name="arrow" size={18}/></Link>}
         {personal && !registering && !user.views.includes('owner') &&
@@ -211,7 +217,9 @@ export function Workspace() {
       {view === 'admin' && <AdminPanel key={user.id} user={user}/>}
       {personal && !registering && history && <div className="profile-panel business"><Memberships key={user.id} user={user}/></div>}
       {personal && !registering && workouts && <Workouts key={user.id} user={user}/>}
-      {personal && !registering && !workouts && !history && <ProfilePanel key={user.id} user={user} trainer={role.id === 'trainer'}/>}
+      {personal && !registering && nutrition && <Nutrition key={user.id} user={user}/>}
+      {personal && !registering && progress && <Progress key={user.id} user={user}/>}
+      {personal && !registering && !nutrition && !progress && !workouts && !history && <ProfilePanel key={user.id} user={user} trainer={role.id === 'trainer'}/>}
     </div> : !error && <p>Checking access…</p>}
   </section>
 }

@@ -1,6 +1,6 @@
-# Parts 1–7 walkthrough
+# Parts 1–8 walkthrough
 
-Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans. Part 6 covers membership requests, owner decisions, payments and access dates. Part 7 adds the personal exercise library, set editor and workout history.
+Use this guide to run EasyFitTrack, check the foundation and follow the code for a single request. Part 1 provides the demo shell, health endpoints and local database lifecycle. Part 2 adds sign-in, synthetic registration, session protection and workspace checks. Part 3 adds fitness preferences and an optional trainer profile. Part 4 connects gyms, plans and reviews. Part 5 lets visitors search verified gyms and inspect plans. Part 6 covers membership requests, owner decisions, payments and access dates. Part 7 adds the personal exercise library, set editor and workout history. Part 8 adds daily nutrition, manual targets and a weight chart.
 
 ## Start the app
 
@@ -127,6 +127,20 @@ The editor reads `GET /api/v1/exercises` once per draft and searches the returne
 
 When a connection fails, retry the same draft to reuse the save key. If the first save reached the server, the matching retry returns that entry. A 409 means different details were already saved with that key. Check history before entering another workout. Demo activity clears on server restart.
 
+## Check Part 8 in a browser
+
+1. Sign in as trainer2 without joining a gym. Use fictional data. Open **My nutrition → Set targets**. Fill in all four values. Editing these targets changes the comparison for every day.
+2. Choose a past day, select **Add food**, search for rice and save one serving at lunch. Repeat with boiled lentils. One serving of each totals 435.08 kcal. Check the source link on each entry. Choose another day to see its own totals.
+3. Try whole milk. Its unit selector includes mL and L. Rice has no volume option. The preview changes as you enter the quantity.
+4. Open **Weight history**. Log two or more different dates. Select an earlier row with the keyboard to highlight the matching chart point. Refresh, switch to Member and reopen both screens. The data follows your login. Another account cannot read it.
+5. If an entry appears missing, check the selected India date and the response to `GET /api/v1/me/nutrition?date=YYYY-MM-DD`. Inspect the saved quantity and unit. A 422 can mean an unsupported unit or a future timestamp. If a save loses its response, retry the same draft. A new draft has a new key.
+
+### Food data and calculations
+
+The [catalogue](../apps/api/src/modules/nutrition/foods.ts) is a local extract from [USDA FoodData Central, SR Legacy, April 2018](https://fdc.nal.usda.gov/download-datasets/). Each ID matches a food and preparation in `food.csv`. In `food_nutrient.csv`, nutrient IDs 1008, 1003, 1005 and 1004 give kcal, protein, carbohydrates and fat per 100 g. The serving amounts come from `food_portion.csv`. Values describe the stated preparation. A recipe with oil or other ingredients will differ.
+
+[Whole milk, FDC 171265](https://fdc.nal.usda.gov/food-details/171265/nutrients) has a 30.5 g fluid-ounce portion. [NIST Handbook 44, Appendix C](https://www.nist.gov/system/files/documents/2026/12/08/appc-27-HB44-20261202.pdf#page=16) gives 29.57353 mL per US fluid ounce. The app applies that ratio only to this milk. The browser previews the portion and the API independently computes and stores the result from the food ID, amount and unit. It adds the unrounded values before display. Unknown nutrients stay unknown. The app makes no external request for calculations.
+
 ## Follow one request through the code
 
 1. The root `package.json` maps `npm run dev` to [scripts/dev.mjs](../scripts/dev.mjs), which starts Vite and launches the Express process.
@@ -151,6 +165,7 @@ When a connection fails, retry the same draft to reuse the save key. If the firs
 | [tests/e2e/profiles.spec.ts](../tests/e2e/profiles.spec.ts) | Onboarding, switching, mobile workout entry, cancellation and lost-response retries. |
 | [packages/profiles/package.json](../packages/profiles/package.json) | Declares the shared TypeScript workspace and Zod dependency. |
 | [packages/profiles/index.ts](../packages/profiles/index.ts) | Fitness and trainer options, TypeScript types and validation rules used by both apps. |
+| [packages/profiles/nutrition.ts](../packages/profiles/nutrition.ts) | Shared input schemas, food units, portion calculations and daily totals. |
 | [packages/profiles/workouts.ts](../packages/profiles/workouts.ts) | Stable exercise catalogue, measurement rules and shared workout types. |
 | [packages/profiles/gyms.ts](../packages/profiles/gyms.ts) | Gym, plan and review input rules and response types. |
 | [tests/e2e/gyms.spec.ts](../tests/e2e/gyms.spec.ts) | Owner registration, mobile switching, correction, independent approval, discovery, price filters and retry. |
@@ -175,6 +190,10 @@ When a connection fails, retry the same draft to reuse the save key. If the firs
 | [src/features/auth/roles.ts](../apps/web/src/features/auth/roles.ts) | Shared workspace labels, descriptions and demo counts. Keeping these outside React component exports avoids the Fast Refresh conflict. |
 | [src/features/auth/Account.tsx](../apps/web/src/features/auth/Account.tsx) | Role email choices, registration and sign-in forms, account view and sign-out action. |
 | [src/features/auth/client.ts](../apps/web/src/features/auth/client.ts) | Fetch calls, session token handling and user-facing API errors. |
+| [src/features/nutrition/LogForm.tsx](../apps/web/src/features/nutrition/LogForm.tsx) | India time, protected writes and per-draft retries. |
+| [src/features/nutrition/Nutrition.tsx](../apps/web/src/features/nutrition/Nutrition.tsx) | Target editor, food selection, portion preview and day log. |
+| [src/features/nutrition/Progress.tsx](../apps/web/src/features/nutrition/Progress.tsx) | Measurement entry, chart selection and paginated table. |
+| [src/features/nutrition/nutrition.css](../apps/web/src/features/nutrition/nutrition.css) | Responsive nutrition cards, food picker and chart styles. |
 | [src/features/workouts/Workouts.tsx](../apps/web/src/features/workouts/Workouts.tsx) | Search, quick logging, set editing, safe save retries and paged history. |
 | [src/features/workouts/workouts.css](../apps/web/src/features/workouts/workouts.css) | Responsive exercise picker, set grid and history layout. |
 | [src/features/profiles/Forms.tsx](../apps/web/src/features/profiles/Forms.tsx) | Two-step fitness form, professional form and selectable options using React Hook Form. |
@@ -217,8 +236,13 @@ When a connection fails, retry the same draft to reuse the save key. If the firs
 | [src/modules/gyms/routes.ts](../apps/api/src/modules/gyms/routes.ts) | Checks ownership and reviewer permissions, applies revision checks and searches approved listings. |
 | [src/modules/memberships/model.ts](../apps/api/src/modules/memberships/model.ts) | Request snapshot, uniqueness indexes, offline payments, term calculations and the access check. |
 | [src/modules/memberships/routes.ts](../apps/api/src/modules/memberships/routes.ts) | Five scoped APIs for requests, lists, decisions and payment retries. |
+| [src/modules/personal.ts](../apps/api/src/modules/personal.ts) | Shared personal access guard and list query validation. |
+| [src/modules/nutrition/foods.ts](../apps/api/src/modules/nutrition/foods.ts) | Verified USDA food and portion data. |
+| [src/modules/nutrition/model.ts](../apps/api/src/modules/nutrition/model.ts) | Schemas and indexes for meals, current targets and weights. |
+| [src/modules/nutrition/routes.ts](../apps/api/src/modules/nutrition/routes.ts) | Six personal routes, account isolation, retries and India date boundaries. |
 | [src/modules/workouts/model.ts](../apps/api/src/modules/workouts/model.ts) | Embedded exercise snapshots, account and time index, and unique save keys per account. |
 | [src/modules/workouts/routes.ts](../apps/api/src/modules/workouts/routes.ts) | Catalogue, workout creation, access checks and newest-first history. |
+| [tests/nutrition.test.ts](../apps/api/tests/nutrition.test.ts) | Privacy, validation, units, daily cutoffs and pagination. |
 | [tests/workouts.test.ts](../apps/api/tests/workouts.test.ts) | Mixed sets, invalid values, privacy, expiry, retries and stable pagination. |
 | [tests/memberships.test.ts](../apps/api/tests/memberships.test.ts) | Controlled clock, trial, concurrency, price snapshot, expiry, authorization and repeat import checks. |
 | [tests/gyms.test.ts](../apps/api/tests/gyms.test.ts) | Database tests for isolation, retries, review races, publication privacy, price thresholds and pagination. |
@@ -256,15 +280,16 @@ When a connection fails, retry the same draft to reuse the save key. If the firs
 | [competition-scorecard.md](../evidence/competition-scorecard.md) | Remaining gaps against the submission criteria. |
 | [01-understand/discovery.md](../evidence/01-understand/discovery.md) | Discovery decisions and product scope history. |
 | [02-plan/approval.md](../evidence/02-plan/approval.md) | Initial scope and planning approvals. |
-| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–7 build record and captured previews. |
+| [03-build/README.md](../evidence/03-build/README.md) | Parts 1–8 build record and captured previews. |
 | [Desktop](../evidence/03-build/EFT-016-desktop.png), [light](../evidence/03-build/EFT-016-light.png) and [mobile](../evidence/03-build/EFT-016-mobile.png) PNG files | Reference screenshots captured in Chrome. |
 | [Sign-in](../evidence/03-build/EFT-017-signin.png) and [mobile account](../evidence/03-build/EFT-017-account.png) | Part 2 Chrome screenshots. |
 | [Goals](../evidence/03-build/EFT-018-goals.png), [gym preferences](../evidence/03-build/EFT-018-distance.png) and [trainer view](../evidence/03-build/EFT-018-trainer.png) | Part 3 browser screenshots with fictional data. |
 | [Owner](../evidence/03-build/EFT-019-owner.png), [queue](../evidence/03-build/EFT-019-queue.png) and [mobile gym](../evidence/03-build/EFT-019-mobile.png) | Part 4 captures. |
 | [Directory](../evidence/03-build/EFT-021-discovery.png) and [saved area](../evidence/03-build/EFT-021-mobile.png) | Part 5 desktop and mobile captures. |
 | [Owner payment](../evidence/03-build/EFT-026-payment.png) and [mobile access](../evidence/03-build/EFT-026-mobile.png) | Part 6 Chrome screenshots. |
+| [Daily nutrition](../evidence/03-build/EFT-030-nutrition.png) and [weight history](../evidence/03-build/EFT-030-progress.png) | Part 8 desktop and mobile screenshots with fictional values. |
 | [Quick log](../evidence/03-build/EFT-028-workout.png) and [mobile history](../evidence/03-build/EFT-028-mobile.png) | Part 7 screenshots with fictional activity. |
-| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–7 test results, failures and resolutions. |
+| [04-test/README.md](../evidence/04-test/README.md) | Parts 1–8 test results, failures and resolutions. |
 | [05-review/README.md](../evidence/05-review/README.md), [06-document/README.md](../evidence/06-document/README.md), [07-ship/README.md](../evidence/07-ship/README.md), [08-automate/README.md](../evidence/08-automate/README.md) | Instructions for collecting evidence in later stages. |
 
 ### Local and generated directories

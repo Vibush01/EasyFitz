@@ -35,3 +35,11 @@ The checkpoint includes the API review, membership flows, tests, setup, screensh
 
 - [ ] Capture the GitHub commit page as `EasyFitTrack/Codex-Evidence/07-Ship/EFT-027-checkpoint.png`.
 - [ ] Save the pre-push totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-027-checks.png`. Crop private paths and tabs. Keep any supported sanitized export in the private 07-Ship folder.
+
+# EFT-029 · Part 7 source checkpoint · 13 December 2026
+
+Published all 31 pending workout, documentation and evidence files to [GitHub main](https://github.com/Vibush01/EasyFitz/commit/f4e335650e7e0a083cb32391511bd82b7531b9cb). Type checking, the build, 39 API tests and 17 Chrome tests passed. The staged whitespace check and scan of 118 indexed files found no flagged credentials or private paths. The private sheet and environment file stayed ignored. After the push, local HEAD and the remote main reference matched and the working tree was clean. Part 8 began after this checkpoint.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Capture the GitHub commit page and changed file count in `EasyFitTrack/Codex-Evidence/07-Ship/EFT-029-checkpoint.png`. Exclude private tabs and paths.

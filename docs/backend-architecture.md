@@ -53,8 +53,8 @@ These collection names and indexes are proposals. Use a gym as the tenant, with 
 | `gyms`, `gymVerifications` | Public listing fields and private drafts. Private review evidence and decision history belong to the gym. | Search verified listings by normalized area. Review queue by status and submission time. |
 | `membershipPlans`, `memberships` | Plans scoped to a gym. One membership record follows the request from review through payment and activation, with a price and duration snapshot. | Gym and status for owner queues. User and creation time for history. Partial unique constraint on open or current records per gym and member, subject to the overlap policy below. |
 | `vacancies`, `applications` | Vacancies scoped to a verified gym. Applications scoped to the applicant and the vacancy's gym. | Unique vacancy and applicant pair. Owner queue by gym and vacancy. |
-| `exercises`, `workouts`, `weightEntries` | Part 7 uses a small read-only exercise catalogue in the shared package. MongoDB stores personal dated workouts with bounded sets and exercise snapshots. Weight entries follow in Part 8. | User and date for logs and progress. |
-| `foods`, `mealEntries` | Traceable foods and per-user dated meal entries. Keep the consumed quantity, unit and nutrient snapshot in the log. | User and date for summaries. Food search by normalized name. |
+| `exercises`, `workouts`, `weights` | Part 7 uses a small read-only exercise catalogue in the shared package. MongoDB stores personal dated workouts with bounded sets and exercise snapshots. Part 8 records personal weight measurements by instant. | User and date for logs and progress. |
+| `foods`, `meals`, `nutritiontargets` | The API serves a read-only catalogue. Meals store the consumed quantity, unit, food, source and nutrient snapshot. One current manual target document per person. | User and date for summaries. Unique user for targets. Unique per-user retry keys for meals and weights when provided. |
 
 ### Relationships and ownership
 
@@ -73,9 +73,10 @@ erDiagram
     trainerProfiles ||--o{ applications : submits
     users ||--o{ workouts : logs
     exercises }o--o{ workouts : included_in
-    users ||--o{ weightEntries : records
-    users ||--o{ mealEntries : logs
-    foods ||--o{ mealEntries : supplies
+    users ||--o{ weights : records
+    users ||--o| nutritiontargets : sets
+    users ||--o{ meals : logs
+    foods ||--o{ meals : supplies
 ```
 
 | Record | Reference and validation rule |

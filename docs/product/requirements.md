@@ -2,7 +2,7 @@
 
 The numbers preserve the discovery conversation. Each row states a product expectation and the earliest relevant release priority. **Must** covers only the included part specified in the [approved MVP](mvp-scope.md). **Should** and **Could** are conditional. **Later** keeps work on the roadmap. **Open** means a choice is pending. Where a rule constrains a deferred feature, apply it whenever that feature ships.
 
-The owner's answers are the source for product direction. Examples, badge names, exact form fields, provider choices and workflow states still need design review. The original register included one QR candidate and some overlapping requirements. See [open decisions](../../BACKLOG.md) for qualifications. Priority is independent of delivery status. The shell implements REQ-001 and REQ-002. Part 2 adds personal identity, restricted reviewer sign-in and test fixtures for tenant isolation. Part 3 adds conditional fitness onboarding, trainer profiles and switching (REQ-003–005, 009, 016, 028–029 and 063). Part 4 adds gym drafts, ownership, plan creation, fictional review evidence and publication of approved revisions (REQ-006–007, 014–015, 020–022, 053 and 056). Part 5 adds area and name search, a maximum plan price and an approved list with plan details (REQ-050, the list in REQ-051 and REQ-053). Part 6 adds membership requests, scoped decisions, full offline payment, activation, renewal after expiry and retained history (REQ-056–059 and 085). Part 7 adds the basic exercise library, quick logging and personal workout history for members and trainers (REQ-013, 030, 032 and the workout portions of 031, 034 and 036). Weight, nutrition, charts and recruitment remain planned. See the [test record](../../evidence/04-test/README.md).
+The owner's answers are the source for product direction. Examples, badge names, exact form fields, provider choices and workflow states still need design review. The original register included one QR candidate and some overlapping requirements. See [open decisions](../../BACKLOG.md) for qualifications. Priority is independent of delivery status. The shell implements REQ-001 and REQ-002. Part 2 adds personal identity, restricted reviewer sign-in and test fixtures for tenant isolation. Part 3 adds conditional fitness onboarding, trainer profiles and switching (REQ-003–005, 009, 016, 028–029 and 063). Part 4 adds gym drafts, ownership, plan creation, fictional review evidence and publication of approved revisions (REQ-006–007, 014–015, 020–022, 053 and 056). Part 5 adds area and name search, a maximum plan price and an approved list with plan details (REQ-050, the list in REQ-051 and REQ-053). Part 6 adds membership requests, scoped decisions, full offline payment, activation, renewal after expiry and retained history (REQ-056–059 and 085). Part 7 adds the basic exercise library, quick logging and personal workout history for members and trainers (REQ-013, 030, 032 and the workout portions of 031, 034 and 036). Part 8 adds manual targets, basic food logging, day summaries, weight history and an interactive chart (REQ-036, 039–043 and 048). Recruitment remains planned. See the [test record](../../evidence/04-test/README.md).
 
 The owner approved priorities by module. The row-level mapping is a planning interpretation. Review it before estimating individual features, especially alternative verification, vacancy eligibility and concurrent memberships. The approved module scope takes precedence.
 
@@ -60,7 +60,7 @@ The owner approved priorities by module. The row-level mapping is a planning int
 | REQ-033 | Could | Keep custom exercises private unless the user submits them and moderation approves publication. |
 | REQ-034 | Should | Support quick workouts, personal templates, delivered trainer plans and platform templates. Start with quick logging, then basic templates. |
 | REQ-035 | Later | Schedule, reschedule, replace and duplicate workouts without changing completed history. |
-| REQ-036 | Must | Provide basic weight and workout history with a progress visualization. Extend to measurements, private photos, strength, cardio, hydration, sleep, activity and body composition later. |
+| REQ-036 | Must | Provide basic weight and workout history with a progress visualization. Parts 7–8 include workout history and a weight chart with a table. Extend to measurements, private photos, strength, cardio, hydration, sleep, activity and body composition later. |
 | REQ-037 | Later | Let each user select visible progress metrics. |
 | REQ-038 | Should | Reward consistency with streaks. Keep achievements, challenges and other gamification on the future roadmap. |
 
@@ -70,14 +70,14 @@ The owner approved priorities by module. The row-level mapping is a planning int
 | --- | --- | --- |
 | REQ-039 | Should | Make estimated targets the eventual default with reviewed methods and safeguards. Start the MVP with manual targets. |
 | REQ-040 | Must | Offer manual targets and eventually import an accepted trainer plan. Only manual entry is committed for the MVP. |
-| REQ-041 | Must | Support India-first food data, international foods and branded products. Start with basic traceable food logging. |
+| REQ-041 | Must | Support India-first food data, international foods and branded products. Part 8 starts with 11 traceable USDA foods including staple ingredients used in Indian meals. |
 | REQ-042 | Must | Store quantities and units explicitly. Support mass, volume and servings. Require food-specific data for mass–volume and serving conversions. |
 | REQ-043 | Must | Preserve the source and category of food data. Add public verification and community tags alongside moderation. |
 | REQ-044 | Later | Support barcode and label scanning. Review extracted data before use. Scanning alone never verifies a food. |
 | REQ-045 | Later | Allow private custom foods and opt-in, duplicate-checked, moderated publication. |
 | REQ-046 | Could | Build recipes from library foods. Add missing ingredients first. Calculate servings from known quantities and yield. |
 | REQ-047 | Could | Support recipe copies, favourites, sharing, plan inclusion, reusable meals and copying prior meals in phases. |
-| REQ-048 | Must | Record meals and daily summaries. Defer full reporting, customizable meals and optional reminders. |
+| REQ-048 | Must | Record meals and daily summaries. Part 8 groups these by India date. Defer full reporting, customizable meals and optional reminders. |
 | REQ-049 | Should | Keep nutrition milestone streaks separate from workout streaks. Agree target ranges and rest-day rules before implementation. |
 
 ## Round 6 · Discovery, payments and reputation

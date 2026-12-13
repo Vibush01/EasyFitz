@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-13 · Stage 3, Part 8
+
+- Added manual daily targets, a searchable 11-food catalogue with citations, serving previews and nutrition totals by India date.
+- Added private weight history with an interactive chart and keyboard-accessible table. Members and trainers can use both screens without a gym.
+
 ## 2026-12-13 · Stage 3, Part 7
 
 - Added a searchable exercise library, quick logging of reps, optional load and timed sets, and dated personal workout history.

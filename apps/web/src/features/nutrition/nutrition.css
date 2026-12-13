@@ -1,0 +1,54 @@
+.tracking { font-variant-numeric: tabular-nums; }
+.tracking .primary { padding: 10px 16px; min-height: 44px; font-size: .92rem; }
+.tracking small { display: block; color: var(--subtle); line-height: 1.6; }
+.tracking a { text-decoration: underline; text-underline-offset: 3px; }
+.tracking a:hover, .tracking tbody button[aria-pressed=true] { color: var(--accent); }
+.tracking h3 { margin: 0; font-size: 1.25rem; }
+.tracking fieldset { margin: 0; }
+.tracking fieldset > label { display: block; margin-top: 18px; }
+.tracking label { min-width: 0; }
+.tracking input { max-width: 100%; }
+.tracking .retry { font-weight: 700; font-size: .9rem; }
+.log-line { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+.log-fields, .food-picker, .nutrient-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+.nutrient-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.nutrient-grid > div, .food-picker button, .portion, .weight-chart {
+  padding: 15px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.nutrient-grid strong, .portion strong, .weight-chart strong { font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 800; }
+.meter { margin-top: 12px; height: 6px; background: var(--line); border-radius: 6px; }
+.meter span { display: block; border-radius: inherit; height: 100%; background: var(--accent); }
+.log-heading { margin: 26px 0 8px; }
+.meal { border-top: 1px solid var(--line); padding: 16px 0; }
+.meal h4 { margin: 4px 0; }
+.meal b { color: var(--accent); }
+.meal small:last-child { margin-top: 6px; }
+.food-picker { max-height: 370px; overflow: auto; padding: 6px; margin-inline: -6px; }
+.food-picker button { text-align: left; font-weight: 700; }
+.food-picker small { margin-top: 6px; font-weight: 500; }
+.food-picker button:hover { border-color: var(--accent); }
+.weight-chart, .portion { margin-top: 18px; }
+.weight-chart svg { width: 100%; margin: 10px 0; }
+.weight-chart circle { cursor: pointer; }
+.tracking table { width: 100%; border-collapse: collapse; font-size: .92rem; text-align: left; }
+.tracking caption { padding: 20px 0 12px; text-align: left; color: var(--subtle); font-size: .86rem; }
+.tracking th, .tracking td { border-bottom: 1px solid var(--line); padding-block: 6px; }
+.tracking tr > :last-child { text-align: right; }
+.tracking tbody button { min-height: 38px; text-align: left; }
+@media (max-width: 960px) {
+  .nutrient-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .log-fields, .food-picker { grid-template-columns: minmax(0, 1fr); }
+  .tracking .log-line h2 { font-size: 1.42rem; }
+  .tracking .primary { padding-inline: 12px; font-size: .86rem; }
+  .tracking table { font-size: .82rem; }
+}

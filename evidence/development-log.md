@@ -214,3 +214,11 @@ The owner subsequently authorized pushing the checkpoint. `git push --set-upstre
 13 December 2026 · Codex IDE · Continued the same request using the next item in the [build plan](../docs/implementation-plan.md). Implemented shared exercise rules, embedded workout snapshots, three protected API routes, a responsive personal editor and dated history. Chose an in-code catalogue for the fixed demo library. Used IST for entry and display, UTC for storage and one save key per draft. Kept templates, streaks, nutrition and weight charts outside this part.
 
 Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --check`. Reviewed the [Chrome captures](03-build/README.md), corrected the exercise picker timing and repeated the [browser suite](04-test/README.md). Started an isolated compiled preview on port 3019. No external data import, deployment or commit of Part 7.
+
+## EFT-029 · Publish Part 7
+
+13 December 2026 · Codex workspace · Ship. Owner request excerpt from the private project session — “commit all uncommited files and push it”. Checked the pending files and tests, excluded ignored secrets, committed all previous changes, pushed and compared remote main to local HEAD. [Verified checkpoint and commands](07-ship/README.md).
+
+## EFT-030 · Personal nutrition and progress
+
+13 December 2026 · Codex workspace · Build and test. Owner request excerpt from the same private session — “start with next part”. Followed Stage 3 Part 8. Selected a small local USDA catalogue with documented servings so the demo runs without an external service. Kept manual targets and private, account-scoped histories. Added shared calculations, six routes and two personal screens. [Files, data sources and demo steps](../docs/foundation-walkthrough.md#check-part-8-in-a-browser) · [Test failures and fixes](04-test/README.md) · [Screenshots and pending captures](03-build/README.md). Local work after the Part 7 push. No deployment.

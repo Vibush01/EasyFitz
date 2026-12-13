@@ -1,16 +1,11 @@
-import { Router, type RequestHandler, type Response } from 'express'
+import { history, invalid, library, personal } from '../personal.js'
+import { Router, type RequestHandler } from 'express'
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
 import { exercises, workoutInput } from '@easyfittrack/profiles/workouts'
 import { fail } from '../../middleware/security.js'
 import type { Models } from '../identity/models.js'
 
-const limit = z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().min(1).max(50)).default(20)
-const history = z.strictObject({ limit, cursor: z.string().regex(/^[a-f0-9]{24}$/i).optional() })
-const library = z.strictObject({
-  limit, cursor: z.string().max(64).optional(), q: z.string().trim().min(1).max(64).optional(),
-})
-const invalid = (res: Response) => fail(res, 422, 'INVALID_QUERY', 'Check the search and page options.')
 const fields = 'performedAt exercises'
 function output(row: { _id: unknown, performedAt: Date, exercises: unknown[] }) {
   return { id: String(row._id), performedAt: row.performedAt, exercises: row.exercises }
@@ -18,13 +13,6 @@ function output(row: { _id: unknown, performedAt: Date, exercises: unknown[] }) 
 
 export function workoutRoutes({ Workout }: Models, signedIn: RequestHandler, clock: () => Date) {
   const routes = Router()
-  const personal: RequestHandler = (req, res, next) => {
-    if (res.locals.actor.reviewer) return fail(res, 403, 'PERSONAL_ONLY', 'Use a personal account.')
-    if (req.get('X-CSRF-Token') && req.get('X-CSRF-Token') !== req.session.csrf) {
-      return fail(res, 403, 'SESSION_CHANGED', 'Session changed. Reload the page.')
-    }
-    next()
-  }
   routes.get('/exercises', signedIn, personal, (req, res) => {
     const query = library.safeParse(req.query)
     if (!query.success) return invalid(res)

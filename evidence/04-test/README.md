@@ -114,3 +114,15 @@ The first browser run passed 13 of 14 checks. A partial “Member” match also 
 The first Chrome run passed 16 of 17 tests. Keyboard selection of a second exercise timed out. The editor now loads the catalogue once per draft and shows search after it loads. The test checks the matching option before pressing Enter. The final run passed both workout journeys.
 
 A live Chrome check on the local compiled demo at port 3019 opened the timed exercise editor as trainer2, cancelled the draft and signed out.
+
+# EFT-030 · Nutrition and progress · 13 December 2026
+
+| Check | Observed result |
+| --- | --- |
+| Source verification | Matched 11 food IDs and preparations against the [USDA SR Legacy CSV](https://fdc.nal.usda.gov/download-datasets/). A local Python comparison matched 44 nutrient amounts, 11 serving weights and the whole milk fluid-ounce weight. |
+| `npm run typecheck` | All workspaces passed. |
+| `npm test` | 44 passed. [Nutrition tests](../../apps/api/tests/nutrition.test.ts) include account isolation, stale sessions, manual targets, units, missing values, India midnight, retry keys and tied measurement dates. |
+| `npm run test:e2e` | Build and 19 Chrome tests passed. [Personal journeys](../../tests/e2e/profiles.spec.ts) include a lost food response, dashboard switching, date filtering, milk preview, chart selection, refresh and 375 px layout checks. |
+| Local compiled demo on port 3020 | Readiness returned ready, the account page returned 200 and a signed-out food request returned 401. |
+
+Two API tests initially returned 201 on retries. Express had set the success code before awaiting the insert. Setting 201 only after a successful insert restored 200 for replays and 409 for conflicting keys. The first Chrome run timed out on the exact label lookup for the meal menu. The accessibility tree identified a combobox named Meal. The test now uses that role and name and verifies the saved totals. Independent accessibility review and the complete six-journey rehearsal are still pending.

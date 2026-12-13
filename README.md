@@ -2,7 +2,7 @@
 
 EasyFitTrack connects personal fitness tracking, gym discovery, membership management and trainer hiring. People can track workouts at home, join a gym or become a trainer without losing their history. One owner can operate multiple independent gyms and branches.
 
-**Stage 3 · Part 7 complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts at home or at the gym.
+**Stage 3 · Part 8 complete locally · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts, food and weight at home or at the gym.
 
 ![EasyFitTrack desktop preview](evidence/03-build/EFT-016-desktop.png)
 
@@ -55,6 +55,12 @@ The default demo starts a disposable single-member MongoDB 8.2.11 replica set on
 2. In a separate private window use **Gym owner → owner1 → Memberships**. Select **Requested**, find Vani Jain, and confirm approval. Select **Awaiting payment**, then **Record payment** for Vani.
 3. Try ₹1,199.99 to see the shortfall error. Enter ₹1,200, select UPI and confirm. Only record fictional offline payments. Refresh memberships in the member window to see the active dates.
 4. Try member4 for simultaneous memberships, trainer1 for personal access, or member5 for expired history. See [Part 6 checks](docs/foundation-walkthrough.md#check-part-6-in-a-browser) for free trials and renewals.
+
+### Try nutrition and weight tracking
+
+Sign in with a fictional member or trainer. Open **My nutrition**, set manual targets, then add a food. The daily summary uses India time. Open **Weight history** to log fictional measurements. Select a row to highlight it on the chart. These records stay private to your account and reset when the disposable server restarts.
+
+See the [Part 8 walkthrough and sources](docs/foundation-walkthrough.md#check-part-8-in-a-browser).
 
 ### Try workouts
 

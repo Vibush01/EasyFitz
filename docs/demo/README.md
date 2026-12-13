@@ -29,6 +29,10 @@ The four gyms start with 30-day plans. Lime Yard (₹1,200) and Summit Loop (₹
 
 In a signed-out window, open [the directory](http://127.0.0.1:5173/gyms?name=riverline) before submitting Riverline. Search again while the review is pending and after approval. Only the last search should show the gym and its ₹1,300 plan. Choose **Clear filters** to see all published gyms.
 
+## Nutrition and weight check
+
+Use fictional entries only. Open **My nutrition** as trainer2, enter targets and log a serving each of cooked rice and boiled lentils on the same day. Expect 435.08 kcal. Record two different dates under **Weight history**. Switch to Member and reopen each screen. Check a different account in a separate browser for empty history. [Details and sources](../foundation-walkthrough.md#check-part-8-in-a-browser)
+
 ## Workout check
 
 Use trainer2 to log a timed exercise and a repetition exercise without a membership. Switch to Member and reopen **My workouts**. The same sets appear. Use a separate browser session for member1 to verify isolation. The demo does not seed personal activity and resets logged workouts on restart.
@@ -46,7 +50,7 @@ Run the full [six acceptance journeys](../product/user-journeys.md) with fresh s
 
 Run `npm run dev:demo` from the repository root to override an external URI for this process without changing the private file. The demo provisions a fresh, process-owned replica with accounts, gyms and memberships. Starting with an external URI bypasses all imports. Production mode refuses the disposable demo. A missing login sheet is generated once with owner-only file permissions. A malformed existing sheet stops provisioning without overwriting it. Browser tests use an independent sheet in `private/browser-tests/` and API tests use a temporary directory. Neither belongs in Git.
 
-At this stage, stop the demo and restart it to reset registrations, profile edits, gym changes, reviews, membership edits, payments, workouts and sessions. The private sheet survives. The remaining steps below apply as each feature lands.
+At this stage, stop the demo and restart it to reset registrations, profile edits, gym changes, reviews, membership edits, payments, workouts, meals, targets, weights and sessions. The private sheet survives. The remaining steps below apply as each feature lands.
 
 ## Provisioning contract
 

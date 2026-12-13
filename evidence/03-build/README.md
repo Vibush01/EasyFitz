@@ -93,3 +93,12 @@ Chrome captures show a [trainer logging a mixed workout](EFT-028-workout.png) an
 
 - [ ] Save the task request, outcome and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-028-workouts.png`.
 - [ ] Capture passing check totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-028-results.png`. Exclude credentials, personal records, private paths and headers. Save any supported sanitized export privately in 03-Build.
+
+# EFT-030 · Nutrition and progress · 13 December 2026
+
+Members and trainers can log meals and weight without gym access. [Daily targets and food log](EFT-030-nutrition.png) show a desktop member view after trainer entry. [Mobile weight chart](EFT-030-progress.png) shows an earlier date highlighted from the table. Both are Chrome captures with fictional values. See the [source and file guide](../../docs/foundation-walkthrough.md#check-part-8-in-a-browser) for the local catalogue and calculations. Manual targets are shared across dates. Automated recommendations, custom recipes and streaks remain outside this part.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Capture the task request, result and visible model settings in `EasyFitTrack/Codex-Evidence/03-Build/EFT-030-nutrition.png`.
+- [ ] Capture test totals in `EasyFitTrack/Codex-Evidence/04-Test/EFT-030-results.png`. Exclude private paths, credentials, headers and real records. Keep any supported sanitized session export privately in 03-Build.

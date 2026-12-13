@@ -2,14 +2,14 @@
 
 **Stage 2.6 review · 13 December 2026.** The [architecture](backend-architecture.md) defines the trust boundaries. All paths use `/api/v1` except the two root health probes. The [demo journeys](product/user-journeys.md) span both working endpoints and planned work.
 
-| Journey | Implemented through Stage 3 Part 6 | Proposed for later parts |
+| Journey | Implemented through Stage 3 Part 8 | Proposed for later parts |
 | --- | --- | --- |
-| J1 | Identity, goals, preferences, trainer profile and workouts | Weight, manual targets and meals |
+| J1 | Identity, goals, preferences, trainer profile, workouts, weight, manual targets and meals | No additional routes for core personal tracking |
 | J2–J3 | Gym drafts, plans, submission, review, rejection, correction and publication | No additional routes for the core verification flow |
 | J4–J5 | Discovery, plan requests, decisions, full payment, activation and expiry | No further routes for the core membership flow |
 | J6 | Trainer profile and account switching | Vacancies, applications and hiring decisions |
 
-The implemented sections cover 31 method and path pairs including the probes. The sections marked **Proposed** describe design choices for review. No weight, nutrition or hiring action should be presented as available until its route is implemented.
+The implemented sections cover 37 method and path pairs including the probes. The sections marked **Proposed** describe design choices for review. The six hiring routes are pending.
 
 ## Request and response rules
 
@@ -40,7 +40,7 @@ See the [error middleware](../apps/api/src/middleware/security.ts), [foundation 
 
 ## Foundation and profiles · Implemented · J1, J2, J6
 
-Part 2 implements both health checks and the six auth routes below. Part 3 adds the four profile routes below. Manual nutrition targets are deferred to Part 8. Registration accepts only `name` (2–60 characters), `email` (normalized, ending in .test) and `password` (12–128 characters). Login and registration share limits of eight attempts per normalized email and 60 per IP in one minute, local to one server. The local session expires after 30 minutes idle or 12 hours total. Only successful `GET /auth/me` and `GET /auth/workspaces/{view}` return the current token in the `X-CSRF-Token` response header. A login returns the rotated token in its JSON body. Use that token for subsequent writes, including logout. A profile read with a supplied stale token returns 403.
+Part 2 implements both health checks and the six auth routes below. Part 3 adds the four profile routes below. Part 8 provides manual targets separately. Registration accepts only `name` (2–60 characters), `email` (normalized, ending in .test) and `password` (12–128 characters). Login and registration share limits of eight attempts per normalized email and 60 per IP in one minute, local to one server. The local session expires after 30 minutes idle or 12 hours total. Only successful `GET /auth/me` and `GET /auth/workspaces/{view}` return the current token in the `X-CSRF-Token` response header. A login returns the rotated token in its JSON body. Use that token for subsequent writes, including logout. A profile read with a supplied stale token returns 403.
 
 For a fresh browser, call `GET /auth/csrf`, keep the session cookie and send the returned token in the header for registration or login. Registration leaves the browser signed out. A successful login replaces the anonymous session. Logout clears the cookie. Failed authentication requires a new sign-in when the session expires or the account loses access.
 
@@ -173,7 +173,7 @@ Example body for `POST /api/v1/me/workouts`
 }
 ```
 
-## Weight and nutrition · Proposed · J1
+## Weight and nutrition · Implemented · J1
 
 | Method and path | Access and input | Success result |
 | --- | --- | --- |
@@ -184,7 +184,11 @@ Example body for `POST /api/v1/me/workouts`
 | PUT /me/nutrition/targets | Personal account, manual daily calories and protein, carbohydrate and fat amounts in grams | Replace that user’s daily targets. Require finite nonnegative quantities and reject user IDs or calculated recommendations. |
 | GET /me/nutrition | Personal account, date | Day's entries, calories, protein, carbohydrates and fat totals, and current manual targets |
 
-Use grams and millilitres as separate base units. Convert kg to g and litres to mL within the same dimension. Servings require a food-specific quantity. Use a recorded density for cross-dimension conversion. Sum unrounded nutrient values, then round for display. Use an explicit missing value when source data is incomplete.
+All six routes require a personal session and reject reviewers. Ownership comes from the session. Both POSTs accept a UUID `Idempotency-Key` scoped to the account and entry type. An identical retry returns 200 with the saved entry, a conflicting retry returns 409 and creation returns 201. Supply an ISO timestamp with offset no later than server time. Food and weight lists use `limit` (1–50, default 20) and `cursor`. Weights sort by measurement time then ID descending.
+
+Use `date=YYYY-MM-DD` for the India calendar day. The interval includes midnight and excludes the next midnight. The response contains `entries`, `totals` and the current `targets` or null. Nutrient keys are `calories` (kcal), `protein`, `carbs` and `fat` (g). A missing nutrient yields a null total for that nutrient. An empty day has zero totals. Meal categories are Breakfast, Lunch, Dinner, Snack, Pre-workout and Post-workout. See [shared validation](../packages/profiles/nutrition.ts).
+
+Use `g`, `kg`, `serving` or, where supported, `mL` and `L`. Use grams and millilitres as separate base units. Convert kg to g and litres to mL within the same dimension. Servings require a food-specific quantity. Use a recorded density for cross-dimension conversion. Sum unrounded nutrient values, then round for display. Use an explicit missing value when source data is incomplete.
 
 ## Hiring · Proposed · J6
 

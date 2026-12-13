@@ -1,3 +1,4 @@
+import { mealSchema, targetSchema, weightSchema } from '../nutrition/model.js'
 import { workoutSchema } from '../workouts/model.js'
 import { membershipSchema } from '../memberships/model.js'
 import { gymModels } from '../gyms/models.js'
@@ -47,6 +48,9 @@ export type Actor = InferSchemaType<typeof userSchema> & { _id: Types.ObjectId }
 export async function prepareIdentity(connection: Connection) {
   const models = {
     ...gymModels(connection),
+    Weight: connection.model('Weight', weightSchema),
+    Meal: connection.model('Meal', mealSchema),
+    Target: connection.model('NutritionTarget', targetSchema),
     Workout: connection.model('Workout', workoutSchema),
     Membership: connection.model('Membership', membershipSchema),
     User: connection.model('User', userSchema),

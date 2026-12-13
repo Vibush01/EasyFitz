@@ -23,3 +23,5 @@
 | EFT-026 | TypeScript, MongoDB, Supertest, Playwright and screenshot review | Exercised concurrent writes, a controlled expiry clock, separate browser sessions and trainer access. Verified a live local preview. |
 | EFT-027 | Git, npm and Chrome | Repeated checks, excluded private files and verified publication of Part 6. |
 | EFT-028 | Shared Zod schemas, MongoDB, React, Supertest and Chrome | Checked workout privacy, stable history, retries after response loss, navigation and responsive layout. |
+| EFT-029 | Git, npm and Chrome | Checked pending files, ran regression checks and verified GitHub main. |
+| EFT-030 | USDA CSV comparison, Zod, MongoDB, Supertest, React and Chrome | Checked food records, calculated totals, fixed retry status codes and verified both views. |

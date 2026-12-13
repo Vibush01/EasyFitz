@@ -1,6 +1,6 @@
 # Competition build plan
 
-**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–7 individually. Review the workout demo and food data plan before Part 8.
+**13 December 2026** · The [architecture](backend-architecture.md) is approved. This plan translates the [release scope](product/mvp-scope.md) and [API contract](api-contract.md) into ten independently checkable parts. The owner requested Parts 1–8 incrementally. Recruitment is next.
 
 ## Part 1 · Foundation
 
@@ -58,6 +58,10 @@ Implemented J4 and J5 in the disposable demo on 13 December 2026. [Membership ch
 ## Part 7 · Personal workouts
 
 [Quick logging and history](foundation-walkthrough.md#check-part-7-in-a-browser) now cover the workout portion of J1. Both personal views use one account-scoped history. The 18-entry library is a shared constant so the same exercise identifiers work on a fresh demo and no separate exercise import is required. Each MongoDB session retains the exercise labels and measurements used at save time. Templates, custom exercises and streaks remain outside this part.
+
+## Part 8 · Nutrition and progress
+
+The [personal tracking demo](foundation-walkthrough.md#check-part-8-in-a-browser) completes the individual features for J1. Food snapshots preserve the basis of each entry. Daily totals use India time, and both views share private manual targets and weight history. The chart and table show the same page of up to 20 measurements. Rehearse J1 end to end in Part 10.
 
 ## Parts 2–10 · Incremental delivery
 
