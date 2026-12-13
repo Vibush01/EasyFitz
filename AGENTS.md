@@ -11,12 +11,14 @@ The product owner is the sole developer. Work as an engineering partner and ment
 
 ## Approval boundaries
 
-- The competition priorities, MERN with TypeScript, Vite and Tailwind CSS are approved. The current authorization covers documentation, evidence and technical planning. Obtain explicit architecture and implementation-plan approval before scaffolding, installing dependencies or writing application code. Check PLANS.md for later approvals and the owner's January 2027 submission target.
+- The competition priorities, frontend choices and [backend architecture](docs/backend-architecture.md) are approved. Review the [API contract](docs/api-contract.md) and [implementation plan](docs/implementation-plan.md). Obtain explicit implementation-plan approval before scaffolding, installing dependencies or writing application code. Check PLANS.md for later approvals and the owner's January 2027 submission target.
 - Ask before significant dependency additions, destructive operations, committing, pushing, deploying or incurring costs. Do not silently expand the MVP, change the stack or publish material.
 - For a change request, record purpose, users, value, dependencies, privacy, complexity, deadline impact and suggested release in BACKLOG.md. After approval, update affected requirements, scope, plans, decisions and CHANGELOG.md. Keep IDs stable.
 - Keep unrelated edits separate. Never overwrite personal work, include employer or customer data, or put credentials, unsanitized transcripts, identity documents or health records into public artifacts.
 
 ## Product rules to preserve
+
+- Use only synthetic users, gyms and activity in the competition demo. Read the [demo guide](docs/demo/README.md) before working on identity or sample data. Never print or commit the private login sheet.
 
 - One personal identity can switch between member and trainer. Both track personal workouts and nutrition without a gym. Ownership grants access to distinct business workspaces. Each branch has its own operations. Platform admin access is provisioned separately.
 - Ask about home training, gym intent and preferred search distance conditionally. Allow later profile edits. Use dark and light themes with neon green accents, visible focus, readable contrast and clear controls.

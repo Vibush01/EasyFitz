@@ -10,5 +10,8 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-010 | Planning checks | [Log](development-log.md), [capabilities](capabilities-used.md), [model record](model-usage.md) | Actual activities and model evidence gaps |
 | EFT-011 | Plan | [Frontend decision](../docs/decisions/0002-frontend.md), [working calendar](../PLANS.md), [validation](development-log.md) | Owner-led decisions, schedule feasibility and capability use |
 | EFT-012 | Plan and document | [Frontend decision](../docs/decisions/0002-frontend.md), [local Git checkpoint](development-log.md) | Owner-led decisions and repository workflow |
+| EFT-013 | Plan | [Backend proposal](../docs/backend-architecture.md), [planning log](development-log.md) | Architecture trade-offs, data ownership and release constraints |
+| EFT-014 | Plan | [Demo walkthrough](../docs/demo/README.md), [roster](../docs/demo/roster.json) | Multi-role demo planning and data checks |
+| EFT-015 | Plan | [Approved architecture](../docs/backend-architecture.md), [API](../docs/api-contract.md), [implementation plan](../docs/implementation-plan.md) | Decisions, engineering scope and acceptance checks |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

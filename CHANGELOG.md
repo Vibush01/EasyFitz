@@ -1,5 +1,18 @@
 # Change log
 
+## 2026-12-13 · Backend approval and build plan
+
+- Recorded approval for the modular same-origin Express API, npm workspaces, Mongoose, Argon2id and MongoDB sessions.
+- Documented collection relationships, API behavior for all six journeys and a ten-part implementation plan. Corrected the exercise library and progress references in the MVP scope.
+
+## 2026-12-13 · Synthetic competition demo
+
+- Recorded the owner's selection of synthetic accounts and gyms. Prepared a [demo roster](docs/demo/README.md) with 15 fictional identities, four gyms and linked membership and hiring examples. Account provisioning belongs to the future identity implementation.
+
+## 2026-12-13 · Backend design proposal
+
+- Drafted the Express layout, identity and tenant access model, MongoDB collections and initial folder structure. The [proposal](docs/backend-architecture.md) includes concurrent payment and request checks and is ready for owner review.
+
 ## 2026-12-12 · Frontend routing, forms and state
 
 - Approved React Router, React Hook Form and Zod. Start with React state, Context and Fetch. Revisit TanStack Query when server data needs shared caching.

@@ -9,7 +9,7 @@
 | Identity | Register, log in and out, enforce protected access and isolate users and gyms on the server. | [Roles](user-roles.md) |
 | Profiles | Conditional member, trainer and owner forms. Edit preferences and switch member/trainer dashboards without changing identity. | REQ-003–009, 013–016 |
 | Experience | Responsive neon green design with dark and light modes and essential dashboards per role. | REQ-001–002 |
-| Personal fitness | Basic exercise library, workout and set logging, workout history, body weight and a progress visualization. | REQ-028–031, 035 |
+| Personal fitness | Basic exercise library, workout and set logging, workout history, body weight and a progress visualization. | REQ-028–030, 032, 036 |
 | Nutrition | Manual targets, basic food logging and daily summaries with traceable data. No unreviewed calculated targets. | REQ-039–043, 048 |
 | Gym and administration | Owner gym registration, private setup, basic profile and plans. Protected administrator queue, review and verification. | REQ-007, 014–015, 020–023, 053 |
 | Discovery | Gym search, location preferences, basic filters, verified listing and plan details. | REQ-050–051, 053 |

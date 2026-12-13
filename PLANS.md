@@ -4,22 +4,26 @@
 
 **Stage 2, technical planning.** The owner approved the [competition priorities](docs/product/mvp-scope.md), documentation and evidence initialization, AGENTS.md and [TypeScript on MERN](docs/decisions/0001-mern-typescript.md) on 12 December 2026. The first discovery record reflects the owner's input. External validation is still open.
 
-**Frontend decision** — The owner approved the [frontend stack](docs/decisions/0002-frontend.md), including React Router, React Hook Form, Zod and the initial React state, Context and Fetch approach. Next review the [Express layout, MongoDB access, authentication and deployment proposals](docs/technology-options.md).
+**Frontend decision** — The owner approved the [frontend stack](docs/decisions/0002-frontend.md), including React Router, React Hook Form, Zod and the initial React state, Context and Fetch approach.
 
-**Gate** — Architecture and the implementation plan have not been approved. Do not initialize frameworks, install dependencies or start application code yet. The owner authorized a local documentation and evidence commit. Publishing requires separate approval under the project instructions.
+**Release mode** — On 13 December the owner chose a synthetic competition demo with multiple accounts for each role and multiple gyms. The [demo roster and walkthrough](docs/demo/README.md) are ready for implementation. Include provisioning and sign-in checks in the identity milestone, then add linked gym, membership and hiring records as those modules land.
+
+**Backend approved on 13 December 2026** — Use a [same-origin modular Express API](docs/backend-architecture.md), npm workspaces, Mongoose and MongoDB-backed sessions with email and Argon2id password authentication.
+
+**Next decision** — Owner approval of the [implementation plan and Part 1 dependencies](docs/implementation-plan.md), including a disposable local MongoDB replica set, is pending. Read the [API contract](docs/api-contract.md) before building. Begin with the foundation only after approval. Request approval for future commits and pushes under the project instructions.
 
 ## Planning sessions
 
 | Session | Deliverable | Status |
 | --- | --- | --- |
-| 2.1 | Language decision and supporting technology evaluation | Frontend choices approved. Backend and infrastructure choices open. |
-| 2.2 | System boundaries, data flow, directory structure and deployment topology | Pending |
-| 2.3 | MongoDB ownership, relationships, embedding vs references, indexes and location search | Pending |
-| 2.4 | Authentication, tenant authorization, consent, retention, verification and threat review | Pending |
-| 2.5 | User journeys, role navigation, responsive wireframes, themes and accessibility | Journeys drafted |
-| 2.6 | API contracts, validation, error handling and state transitions | Pending |
-| 2.7 | Test plan, security review, release, backups and CI strategy | Pending |
-| 2.8 | Confirm acceptance criteria, estimates, dependencies and implementation approval | Pending |
+| 2.1 | Language and supporting technology | Frontend and backend stack approved. Test and runtime tools proposed. |
+| 2.2 | System boundaries, data flow, directory structure and deployment topology | Approved. Provider selection deferred for local demo. |
+| 2.3 | MongoDB ownership, relationships, embedding, indexes and discovery | Relationship diagram and implementation rules drafted |
+| 2.4 | Authentication, authorization and privacy | Architecture approved. Demo checks specified. Review real-user controls before a future public rollout. |
+| 2.5 | Role navigation, themes and accessibility | Screen behavior proposed for incremental design review |
+| 2.6 | API contracts, validation, error handling and transitions | Six-journey contract drafted |
+| 2.7 | Tests, release, recovery and CI | Local demo and checks proposed |
+| 2.8 | Acceptance criteria, estimates and dependencies | Implementation approval pending |
 
 ## Working calendar · 12 December 2026 to 10 January 2027
 

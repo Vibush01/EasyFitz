@@ -7,8 +7,8 @@ The [108-entry register](docs/product/requirements.md) preserves product intent.
 | ID | Decision and impact | Resolve by |
 | --- | --- | --- |
 | Q1 | The owner targets 9–10 January 2027 or earlier. Verify the official cutoff separately, confirm holiday availability and agree how to handle overruns. Protect the eight-day reserve. | Before locking the schedule |
-| Q2 | Frontend choices are approved. Review Express layout, MongoDB access, deployment topology and server-side identity. Establish how the first administrator is provisioned. | Architecture review |
-| Q3 | Choose verification evidence, retention and deletion rules, alternative checks for unregistered gyms and who may review disputed cases. Resolve how a verified-trainer-only vacancy works if credential review is deferred. | Before gym verification and recruitment |
+| Q2 | The owner approved the [backend architecture](docs/backend-architecture.md). Review the [build plan](docs/implementation-plan.md) and local database setup. | Before Part 1 |
+| Q3 | Use fictional trainer verification flags for the demo eligibility checks. Choose fictional gym evidence for the review flow. Before real onboarding, resolve evidence retention, deletion, alternative verification and disputes. | Before gym verification and recruitment |
 | Q4 | Decide MVP area search and distance semantics, coordinate sourcing, location consent and public address visibility. | Before discovery |
 | Q5 | Agree time zones, month boundaries, free trials, renewal overlap, refunds and audit fields. Decide which records qualify as payment evidence. | Before membership work |
 | Q6 | Choose a traceable food source, serving rules and reviewed target calculations. Clarify nutrition streak tolerances, planned rest days and injury breaks. | Before nutrition and streaks |

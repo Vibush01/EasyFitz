@@ -1,0 +1,49 @@
+{
+  "emailDomain": "easyfit.test",
+  "accounts": [
+    { "id": "admin1", "name": "Ira Sen", "role": "admin" },
+    { "id": "admin2", "name": "Dev Kale", "role": "admin" },
+    { "id": "owner1", "name": "Mira Rao", "role": "owner" },
+    { "id": "owner2", "name": "Kabir Das", "role": "owner" },
+    { "id": "owner3", "name": "Nila Shah", "role": "owner" },
+    { "id": "trainer1", "name": "Ravi Pal", "role": "trainer", "verified": true },
+    { "id": "trainer2", "name": "Zoya Nair", "role": "trainer", "verified": false },
+    { "id": "trainer3", "name": "Tej Kumar", "role": "trainer", "verified": true },
+    { "id": "trainer4", "name": "Anya Roy", "role": "trainer", "verified": false },
+    { "id": "member1", "name": "Vani Jain", "role": "member" },
+    { "id": "member2", "name": "Adil Ali", "role": "member" },
+    { "id": "member3", "name": "Dia Kapoor", "role": "member" },
+    { "id": "member4", "name": "Rohan Mehta", "role": "member" },
+    { "id": "member5", "name": "Kiran Bose", "role": "member" },
+    { "id": "member6", "name": "Neha Iyer", "role": "member" }
+  ],
+  "gyms": [
+    { "id": "A", "name": "Lime Yard", "area": "North Park", "owner": "owner1", "status": "verified", "reviewer": "admin1" },
+    { "id": "B", "name": "Summit Loop", "area": "South Park", "owner": "owner2", "status": "verified", "reviewer": "admin2" },
+    { "id": "C", "name": "Cedar Steps", "area": "East Park", "owner": "owner2", "status": "pending" },
+    { "id": "D", "name": "Riverline Studio", "area": "West Park", "owner": "owner3", "status": "draft" }
+  ],
+  "plans": [
+    { "id": "A30", "gym": "A", "days": 30, "pricePaise": 120000 },
+    { "id": "B30", "gym": "B", "days": 30, "pricePaise": 150000 },
+    { "id": "C30", "gym": "C", "days": 30, "pricePaise": 110000 },
+    { "id": "D30", "gym": "D", "days": 30, "pricePaise": 130000 }
+  ],
+  "memberships": [
+    { "user": "member2", "plan": "A30", "status": "requested" },
+    { "user": "member3", "plan": "A30", "status": "awaitingPayment" },
+    { "user": "member4", "plan": "A30", "status": "active", "startDay": -8, "paidPaise": 120000 },
+    { "user": "member4", "plan": "B30", "status": "active", "startDay": -2, "paidPaise": 150000 },
+    { "user": "member5", "plan": "A30", "status": "expired", "startDay": -35, "paidPaise": 120000 },
+    { "user": "member6", "plan": "B30", "status": "expired", "startDay": -50, "paidPaise": 150000 },
+    { "user": "trainer1", "plan": "B30", "status": "active", "startDay": -10, "paidPaise": 150000 }
+  ],
+  "vacancies": [
+    { "id": "coachA", "gym": "A", "title": "Strength Coach", "verifiedOnly": true },
+    { "id": "coachB", "gym": "B", "title": "Floor Trainer", "verifiedOnly": false }
+  ],
+  "applications": [
+    { "vacancy": "coachA", "applicant": "trainer3", "status": "submitted" },
+    { "vacancy": "coachB", "applicant": "trainer4", "status": "shortlisted" }
+  ]
+}

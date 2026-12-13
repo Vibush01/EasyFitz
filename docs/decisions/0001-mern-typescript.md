@@ -18,4 +18,4 @@ We propose strict checking and separate public and private response types. Agree
 
 ## Remaining choices
 
-[ADR 0002](0002-frontend.md) records the subsequent frontend build and styling decisions. The project layout, backend tooling, database library, session mechanism, API contracts, infrastructure and implementation remain [open for review](../technology-options.md).
+[ADR 0002](0002-frontend.md) records the frontend build and styling decisions. The [approved backend architecture](../backend-architecture.md) covers workspaces, Mongoose and sessions. The [implementation plan](../implementation-plan.md) covers supporting tools and build order.

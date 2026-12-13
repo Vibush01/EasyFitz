@@ -8,5 +8,8 @@
 | EFT-010 | Structured requirement mapping | Preserved historical IDs and separated MVP depth from long-term requirements. |
 | EFT-010 | Documentation validation | Checked file structure and consistency. See the [actual results](development-log.md). |
 | EFT-011 | AGENTS.md, workspace inspection, planning and Node.js checks | Read the project instructions, updated approved frontend choices and mapped 54 hours to calendar dates. |
+| EFT-013 | Workspace inspection, documentation lookup and planning | Read the tracked project scope, consulted Express, MongoDB, Mongoose, npm and OWASP guidance, and drafted the backend architecture with proposed boundary tests. |
+| EFT-014 | Data preparation, Node checks and Git ignore inspection | Prepared a synthetic demo roster and checked its links, isolation scenarios and private credential handling. |
+| EFT-015 | Repository review, documentation lookup, contract design and terminal checks | Recorded the architecture approval, mapped workflows to proposed routes and checked the plan against the demo and calendar. |
 
 No application testing, external interviews, pull requests, automation runs or deployment are claimed.

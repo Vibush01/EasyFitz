@@ -13,26 +13,21 @@
 
 No packages, accounts, services or deployment have been set up. Verify versions, compatibility, provider terms and costs before adoption.
 
-## Architecture proposals
+## Backend approved on 13 December 2026
 
-| Choice | Recommendation for discussion | Alternative and trade-off |
-| --- | --- | --- |
-| API organization | One modular Express application with feature areas for identity, fitness, gym operations and recruitment. A single repository could contain the web and API projects. | Separate services would add operational work and distributed authorization to a short solo project. Server layout is still open. |
-| Repository layout | Review `apps/web` and `apps/api` in one repository. Add a shared workspace if a concrete validation contract has both a browser and server caller. | Keeping the apps together lets a single change update both sides of a feature. A shared workspace needs an explicit public boundary so private records stay on the server. |
-| Language settings | Strict TypeScript with an explicit type-check step. Share only deliberately public contracts. | Looser settings simplify rapid drafts but leave more undefined cases for runtime tests. |
+Use one modular Express API on the same origin as the React app. Organize `apps/web` and `apps/api` as npm workspaces. Use Mongoose, email and password authentication with Argon2id, and server-side sessions stored in MongoDB. Apply resource-scoped access checks inside Express. See the [architecture](backend-architecture.md) and [proposed implementation details](implementation-plan.md).
 
 ## Supporting choices to investigate next
 
 | Concern | Starting proposal | Decision or cost to check |
 | --- | --- | --- |
-| Authentication | Compare server-side sessions using protected cookies with a managed identity service. Prefer a same-origin browser setup if feasible. | Hosting arrangement, session revocation, password recovery, CSRF protections, account cost and admin provisioning. |
-| Authorization | Central server policy checks plus resource-scoped queries per action. | Simple role checks alone do not express branch access, employment, membership expiry and consent. |
-| Data and location | Evaluate Mongoose against the MongoDB driver. Start with area filters. Consider GeoJSON and geospatial indexes for distance search. | ODM convenience versus explicit queries, index design, geocoding cost and location consent. |
+| Identity | Check session library compatibility and the isolated reviewer provisioning flow. | Test revocation, timeout, CSRF and workspace isolation. |
+| Location | Start with area filters. Consider GeoJSON and geospatial indexes for distance search. | Coordinate provenance, geocoding cost and consent. |
 | API and logs | Consider REST with OpenAPI and structured logs with explicit redaction. | Keep contracts close to validation and keep tokens, private bodies and documents out of logs. |
 | Testing and CI | Evaluate Vitest, API integration tests with Supertest, isolated MongoDB fixtures and Playwright for six journeys. Add a type-check, test and build workflow once real commands exist. | Balance realistic database tests and browser coverage against fixture maintenance and CI time. |
 | Files and messaging | Evaluate private object storage if verification requires uploads. Consider Socket.IO only if chat enters scope. | Access controls, file validation, retention, moderation, per-event permission checks and operating costs. |
 | Notifications | Begin with in-app and opted-in email reminders if scheduled work enters scope. | Prevent duplicate sends, choose provider and approve costs before enabling external delivery. |
-| Deployment | Compare a single origin serving the React build with Express against separate frontend and API hosting. Evaluate managed MongoDB separately. | Review maintenance, TLS, access controls, backups, monitoring, regions, cost, rollback and release approval. |
+| Deployment | Start with a local same-origin release. Evaluate a host and managed MongoDB if needed. | Review TLS, access, backups, monitoring, region, cost, rollback and release approval. |
 
 ## Example data flow to review
 

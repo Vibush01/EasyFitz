@@ -84,3 +84,40 @@ Git reported no local repository. The initial `git init -b main` hit a filesyste
 The Node documentation check passed for 28 Markdown files, 115 local links and 108 ordered requirements. A targeted `rg` scan returned no matches for common credential patterns or absolute home paths.
 
 Manual capture pending. Save the owner approval and local commit summary as `EFT-012-docs-checkpoint.png` in EasyFitTrack/Codex-Evidence/02-Plan/. Show the actual model setting if visible.
+
+The owner subsequently authorized pushing the checkpoint. `git push --set-upstream origin main` succeeded. `git rev-parse HEAD origin/main` and `git ls-remote --exit-code origin refs/heads/main` confirmed both ends at `a98eb696e49efebe5d0017b55f5608df66f91780`. The working tree was clean after the push.
+
+## EFT-013 · Backend design proposal
+
+13 December 2026, about 07:27 IST · Codex IDE session. Actual model GPT-6.2 Sol. Reasoning effort unverified. See [model usage](model-usage.md).
+
+> Now we can move to the **backend architecture, authentication, database management and project folder structure**.
+
+- **Objective and approach** — Extend the approved frontend and product scope into a reviewable backend proposal. Read the project plan, role matrix, requirements and acceptance journeys. Checked official documentation for sessions, database constraints and workspaces, plus OWASP guidance for authentication and CSRF.
+- **Proposed choices** — Same-origin modular Express deployment, Mongoose over the native driver, MongoDB-backed browser sessions and npm workspaces. A managed identity option and separate hosting remain available. The deployment provider, actual versions, release mode and workflow details still need review.
+- **Files** — Added docs/backend-architecture.md and linked it from README.md, PLANS.md, BACKLOG.md and docs/technology-options.md. Updated CHANGELOG.md and the evidence index, model, capability and development logs.
+- **Checks** — Ran `git status --short --branch` before edits, inspected files with `rg` and `cat`, and edited with `apply_patch`. The Node check passed for 29 Markdown files, 127 local links, 108 requirement IDs and six journeys. It confirmed the four design sections and the absence of scaffold files. `git diff --check` passed. Application acceptance checks are proposed. No new commit.
+- **Manual capture pending** — EasyFitTrack/Codex-Evidence/02-Plan/EFT-013-backend-design.png. Show the proposal, the eventual owner decision and the available model selection.
+
+## EFT-014 · Synthetic competition data
+
+13 December 2026, about 07:32 IST · Codex IDE session · GPT-6.3 Astra, effort unverified.
+
+> currently we do not have need real users or gyms we will be adding dummy account so that we have credentials for all role and we will be multiple users and gym for in role so do as needed
+
+- **Decision** — Use synthetic data for the competition. Chose 15 identities and four gyms as a working sample. Prepare the input and private operator sheet now. Import and exercise normal login during identity implementation after approval.
+- **Files** — Added the roster and walkthrough in docs/demo/. Updated AGENTS.md, README.md, PLANS.md, BACKLOG.md, CHANGELOG.md, docs/backend-architecture.md and the evidence logs and index. The operator sheet stays local.
+- **Checks** — Inspected the plan and scope with `cat`, `rg` and `git status`. Used `git check-ignore` before local generation. Inline Node checks verified 15 distinct private entries, owner-only filesystem permissions, Git exclusion and absence of the generated passwords in repository files. Checked four gyms, seven memberships, payment amounts, expiry offsets, two applications and role references. The documentation check passed for 30 Markdown files and 136 local links. `git diff --check` passed.
+- **Limits** — Database import and sign-in checks are pending application setup. No new commit. For manual evidence save the decision and the role table as EFT-014-demo-roster.png under EasyFitTrack/Codex-Evidence/02-Plan/. Keep the credential sheet closed during capture.
+
+## EFT-015 · Architecture approval and implementation review
+
+13 December 2026, about 07:37 IST · Codex IDE session. GPT-6.3 Astra, actual effort unverified. The owner answered the backend architecture approval question with the following message.
+
+> okay so do as you proposed
+
+- **Decision** — Accept the proposed modular same-origin Express API, Mongoose and MongoDB sessions, Argon2id passwords, npm workspaces and synthetic demo. Prepare database relationships, API contracts and a build sequence for separate implementation approval.
+- **Work** — Updated AGENTS.md, README.md, PLANS.md, BACKLOG.md, CHANGELOG.md, backend architecture, technology options, both decision records, MVP requirement references and evidence records. Added docs/api-contract.md and docs/implementation-plan.md.
+- **Environment** — Used `git status --short --branch`, `cat`, `rg`, `node --version`, `npm --version` and `command -v`. Found Node 24.16.0 and npm 11.13.0. MongoDB and Docker executables were absent from the shell path. Reviewed MongoDB Memory Server setup and USDA FoodData Central documentation. Proposed a disposable local database with a first-use download.
+- **Results** — Inline Node checks passed for 32 Markdown files, 160 local links, 108 requirement IDs, 41 unique planned method/path pairs, six journey references, all ten part estimates, seven demo memberships and two applications. Checked Markdown table structure and ran `git diff --check` successfully. These are documentation and fixture checks. Application behavior awaits implementation.
+- **Manual capture pending** — EasyFitTrack/Codex-Evidence/02-Plan/EFT-015-implementation-review.png. Include architecture approval, the proposed Part 1 checks and the actual model selection if visible. Keep the operator login sheet private.

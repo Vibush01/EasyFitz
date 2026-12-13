@@ -20,4 +20,4 @@ The main maintenance risk is repeating long class lists across screens. For desi
 - On a narrow screen, choose home training and skip distance. Change the answer to gym discovery and check that the distance question is available.
 - Switch member and trainer views and verify that personal history remains available. The server still decides access to each resource.
 
-Theme values, package versions and project structure remain [open for review](../technology-options.md). This decision authorizes planning only.
+The [backend architecture](../backend-architecture.md) records the approved project structure. Theme values and package versions remain [open for review](../technology-options.md).

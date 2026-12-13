@@ -8,5 +8,8 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-010 and architecture planning | GPT-6.3 Astra, high, if available | Review tenant boundaries and complex permissions. | Unknown / unknown |
 | EFT-011 | GPT-6.2 Sol, medium, if available | Reconcile frontend decisions, dates and hour estimates across planning documents. | Unknown / unknown |
 | EFT-012 | GPT-6.2 Sol, medium effort suited to the task | Check documentation consistency and prepare a local Git checkpoint. | GPT-6.2 Sol / unknown |
+| EFT-013 | GPT-6.3 Astra, high, if available, for architecture review | Evaluate tenant authorization, payment transitions and session behavior together. | GPT-6.2 Sol / unknown |
+| EFT-014 | GPT-6.2 Sol, medium | Design synthetic records and verify references across roles and gyms. | GPT-6.3 Astra / unknown |
+| EFT-015 | GPT-6.3 Astra, high | Review API permissions, concurrent state changes, database relationships and estimates. | GPT-6.3 Astra / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.
