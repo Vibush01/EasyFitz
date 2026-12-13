@@ -112,3 +112,11 @@ it('becomes ready, commits and rolls back transactions, then shuts down', async 
   }
   await request(app).get('/health/ready').expect(503)
 }, 180_000)
+
+it('advertises demo availability without exposing database settings', async () => {
+  for (const enabled of [true, false]) {
+    const app = createApp(async () => true, undefined, undefined, enabled)
+    await request(app).get('/health/ready').expect('X-Demo-Accounts', String(enabled))
+      .expect(200, { status: 'ready' })
+  }
+})

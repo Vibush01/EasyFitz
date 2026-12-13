@@ -172,7 +172,7 @@ function History({ user, saved, start }: { user: Session, saved: boolean, start:
 export function Workouts({ user }: { user: Session }) {
   const [editing, setEditing] = useState(false)
   const [saved, setSaved] = useState(false)
-  return <section className="profile-panel profile-card workouts">
+  return <section className="profile-card workouts">
     <span className="eyebrow">Personal training log</span>
     {editing ? <WorkoutForm user={user} close={result => { setSaved(result); setEditing(false) }}/> :
       <History user={user} saved={saved} start={() => setEditing(true)}/>}

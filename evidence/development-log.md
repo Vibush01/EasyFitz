@@ -234,3 +234,23 @@ Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --check`. 
 ## EFT-033 · Stage 3 source delivery
 
 13 December 2026 · Codex workspace · Ship. Owner requested all pending Stage 3 changes be committed and pushed. Kept nutrition, hiring and the integrated rehearsal in separate commits for debugging. [Checkpoint record and verification](07-ship/README.md). This is source delivery only. Hosting and competition submission remain separate.
+
+## EFT-034 · Stage 4 local release testing
+
+13 December 2026 · Codex workspace · Test. Private session excerpt — “Start with next stage”. Used a separate local clone of the pushed Stage 3 revision, fresh npm cache and a disposable database. Tested the baseline, added targeted regressions and reproduced stale headers, a stale branch view and out-of-order account checks. Updated the shared authentication middleware and client identity handling. Repeated the focused browser tests and ran the complete suite with the local changes. [Results, limitations and retest commands](04-test/README.md#eft-034--stage-4-release-tests) · [Source guide](../docs/foundation-walkthrough.md#stage-4-access-checks). No commit, push or deployment for this task.
+
+## EFT-035 · Development port conflict
+
+13 December 2026 · Codex workspace · Test and fix. Owner error excerpt from the private session — “Port 5173 is already in use”. Observed an older EasyFitTrack server on both default ports. Changed the [launcher](../scripts/dev.mjs) and [origin check](../apps/api/src/middleware/security.ts) to keep each frontend and API paired. Preserved running processes and tested with disposable data. [Results](04-test/README.md#eft-035--development-port-conflict).
+
+## EFT-036 · Stage 5 local review
+
+13 December 2026 · Codex workspace · Review. Owner request from the private session — “Complete the stage 5”. Reviewed the Stage 4 access changes separately, tested two live owner sessions and inspected the four roles in Chrome. Reproduced and fixed four findings. Used same-origin invalidation with server revalidation to avoid passing personal data between windows. Focus checks remain available when the browser lacks BroadcastChannel. Extended the contrast checks after a registration-only pass missed an override in the tracker styles. [Review report, commands, limitations and screenshots](05-review/README.md) · [Reproduction guide](../docs/foundation-walkthrough.md#stage-5-review-checks). Local working tree only. No commit, push, deployment or new dependency.
+
+## EFT-037 · Demo login
+
+13 December 2026 · Codex workspace · Private request “Getting issues in login”. The screenshot showed login failures on the default launcher with external configuration. Verified member2 on the separate demo in Chrome. The [readiness response](../apps/api/src/app.ts) now sends only a boolean X-Demo-Accounts flag alongside the existing status. [Sign-in](../apps/web/src/features/auth/Account.tsx) offers sample accounts only after confirmation. No external seed or credential change. Tested both flag values with Supertest and simulated external mode in Chrome. Verified the updated demo badge, member2 workspace and logout locally. Typecheck, npm test (54) and npm run test:e2e (28) passed.
+
+## EFT-038 · Local source checkpoint
+
+13 December 2026 · Codex workspace · Ship. Owner request excerpt — “commit all the changes we have done after updated evidences”. Reviewed pending source changes and three synthetic screenshots, reconciled test totals and recorded the [local checkpoint](07-ship/README.md#eft-038--local-review-checkpoint). The owner plans to expand the application next. Feature selection remains open.

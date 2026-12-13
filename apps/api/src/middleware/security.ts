@@ -29,7 +29,9 @@ export const handleError: ErrorRequestHandler = (error, _req, res, next) => {
 }
 
 export function protect(connection: Connection, models: Models, port: number, dev: boolean) {
-  const origin = 'http://127.0.0.1:' + (dev ? 5173 : port)
+  // Only the combined dev launcher may select a different browser port.
+  const webPort = dev ? Number(process.env.EFT_DEV_WEB_PORT ?? 5173) : port
+  const origin = 'http://127.0.0.1:' + webPort
   const name = 'eft.sid.' + port
   const cookie = { httpOnly: true, sameSite: 'lax' as const, secure: false, path: '/' }
   const sessions = session({
@@ -62,6 +64,12 @@ export function protect(connection: Connection, models: Models, port: number, de
         _id: identity.id, disabled: false, authVersion: identity.version, reviewer: identity.reviewer,
       }).lean()
       if (actor) {
+        // A background tab may still hold the previous session's token after
+        // another tab signs in. Never return the new account's data to it.
+        const supplied = req.get('X-CSRF-Token')
+        if (supplied !== undefined && supplied !== req.session.csrf) {
+          return fail(res, 403, 'SESSION_CHANGED', 'Session changed. Reload the page.')
+        }
         res.locals.actor = actor
         return next()
       }

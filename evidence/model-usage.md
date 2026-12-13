@@ -28,5 +28,10 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-031 | GPT-6, high reasoning | Review hiring permissions, applicant privacy and concurrent submissions. | Unknown / unknown |
 | EFT-032 | GPT-6, high reasoning | Check session boundaries and linked transitions across six journeys. | Unknown / unknown |
 | EFT-033 | No separate recommendation | Publish the requested Stage 3 work. | Unknown / unknown |
+| EFT-034 | GPT-6, high reasoning | Check access across session changes, delayed responses and partial grant revocation. | Unknown / unknown |
+| EFT-035 | No separate recommendation | Diagnose the repeated development startup issue. | Unknown / unknown |
+| EFT-036 | GPT-6.3 Astra, high reasoning | Trace session changes and revoked grants across simultaneous windows and compare separate UI and database observations. | Unknown / unknown |
+| EFT-037 | No separate recommendation | Diagnose local login mode. | Unknown / unknown |
+| EFT-038 | No separate recommendation | Record the reviewed local baseline. | Unknown / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

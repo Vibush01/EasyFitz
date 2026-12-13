@@ -1,3 +1,4 @@
+import { personal } from '../personal.js'
 import { Router } from 'express'
 import { fitnessSchema, profilePatch, trainerSchema } from '@easyfittrack/profiles'
 import { fail } from '../../middleware/security.js'
@@ -7,11 +8,8 @@ const trainerFields = 'summary yearsExperience specializations seekingGymWork ve
 
 export function profileRoutes({ User, Trainer }: Models) {
   const router = Router()
+  router.use(personal)
   router.use((req, res, next) => {
-    if (res.locals.actor.reviewer) return fail(res, 403, 'PERSONAL_ONLY', 'Use a personal account.')
-    if (req.get('X-CSRF-Token') && req.get('X-CSRF-Token') !== req.session.csrf) {
-      return fail(res, 403, 'SESSION_CHANGED', 'Your session changed. Reload the page.')
-    }
     if (Object.keys(req.query).length) return fail(res, 422, 'INVALID_QUERY', 'Unexpected query fields.')
     next()
   })

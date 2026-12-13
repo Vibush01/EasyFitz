@@ -17,6 +17,11 @@ export function ActionForm({ user, path, label, method = 'POST', fields, done, c
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const pending = useRef<AbortController | null>(null)
+  const form = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    // Focus a field, or Cancel for a confirmation with no editable fields.
+    form.current?.querySelector<HTMLElement>('input, select, textarea, button')?.focus()
+  }, [])
   useEffect(() => () => pending.current?.abort(), [])
 
   async function send(event: FormEvent<HTMLFormElement>) {
@@ -44,7 +49,7 @@ export function ActionForm({ user, path, label, method = 'POST', fields, done, c
     }
   }
 
-  return <form className="profile-form gym-form" onSubmit={send} onChange={() => setError('')}>
+  return <form ref={form} className="profile-form gym-form" onSubmit={send} onChange={() => setError('')}>
     {children}
     {error && <p role="alert">{error}</p>}
     <div className="form-actions">

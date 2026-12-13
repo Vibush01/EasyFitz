@@ -12,6 +12,7 @@
   --page: #0a0b0c;
   --card: #151618;
   --line: #2b2c2f;
+  --control: #777d82;
   --text: #f7f8f9;
   --subtle: #a6a8af;
   --lime: #b0ff39;
@@ -27,6 +28,7 @@
   --page: #f6f7f4;
   --card: #fff;
   --line: #d9ded6;
+  --control: #787f75;
   --text: #111510;
   --subtle: #51584e;
   --accent: #397000;
@@ -51,6 +53,17 @@ header { min-height: 92px; }
 }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip {
+  position: absolute;
+  z-index: 1;
+  padding: 10px 16px;
+  background: var(--card);
+  color: var(--accent);
+  border-radius: 10px;
+  font-weight: 800;
+}
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; }
+.account-page :is(input, textarea)::placeholder { color: var(--subtle); opacity: 1; }
 .theme, .symbol { display: grid; place-items: center; }
 .theme {
   background: var(--card);
@@ -135,7 +148,7 @@ footer {
   .hero p { font-size: .86rem; margin-top: 12px; max-width: 28ch; }
   h2 { margin: 26px 0 15px; }
   .workspace { position: relative; padding: 17px 43px 17px 80px; border-radius: 16px; }
-  .symbol { position: absolute; left: 17px; top: calc(50% - 23px); width: 46px; height: 46px; }
+  .workspace .symbol { position: absolute; left: 17px; top: calc(50% - 23px); width: 46px; height: 46px; }
   .arrow { position: absolute; right: 15px; top: calc(50% - 12px); }
   h3 { margin: 0 0 2px; font-size: 1.12rem; }
   .workspace p { font-size: .84rem; line-height: 1.45; }
@@ -196,7 +209,7 @@ footer {
   margin-top: 8px;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   background: var(--page);
   font-size: 1rem;
   font-weight: 500;

@@ -2,7 +2,7 @@
 
 EasyFitTrack connects personal fitness tracking, gym discovery, membership management and trainer hiring. People can track workouts at home, join a gym or become a trainer without losing their history. One owner can operate multiple independent gyms and branches.
 
-**Stage 3 · All 10 build parts complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts, food and weight at home or at the gym. Verified gyms can publish roles and review trainer applications.
+**Stage 5 · Local review complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts, food and weight at home or at the gym. Verified gyms can publish roles and review trainer applications.
 
 ![EasyFitTrack desktop preview](evidence/03-build/EFT-016-desktop.png)
 
@@ -21,7 +21,9 @@ npm run dev:demo
 
 The `dev:demo` command explicitly uses the disposable database even when your private `.env` points to Atlas. Use `npm run dev` to respect your configured database instead.
 
-Open [EasyFitTrack](http://127.0.0.1:5173/). Vite proxies the API to 127.0.0.1 on port 3001. Stop both with Ctrl+C. Restart the development command after API source changes. The web app reloads automatically.
+**Demo login fails?** Check the header. **Demo** means the private login sheet works on this server. **External** means demo accounts are skipped. Start `npm run dev:demo` and use its printed Local URL. **Local** means availability is still unknown. An older API needs restarting to report this flag. A signed-out `GET /auth/me` can return 401 normally. Check the response to `POST /auth/login` for an actual sign-in failure.
+
+Open the **Local** URL printed in the terminal. The defaults are [EasyFitTrack](http://127.0.0.1:5173/) and API port 3001. If either port is occupied, the combined launcher chooses an available port and points the frontend to its own API. For example, you may see 5174 and 3002. Use the printed frontend URL for all links below. Press Ctrl+C in that terminal to stop the pair. Restart after API source changes. The web app reloads automatically.
 
 The default demo starts a disposable single-member MongoDB 8.2.11 replica set on loopback. The first run needs internet access to download the MongoDB binary. The initial download was about 77 MB on macOS arm64. Each restart clears local edits, reviews, registrations and sessions, then restores two vacancies, two applications, seven membership examples, four gyms and the 15 roster accounts from the same private sheet. Wait for **System online**.
 
@@ -84,10 +86,10 @@ Use only free services across this project. The local demo needs no provider, cr
 
 - The API reads the optional `.env` beside the root `package.json`. To create it on a fresh checkout, run `cp -n .env.example .env`. Keep `DATABASE_MODE=demo` and leave `MONGODB_URI` empty for the disposable demo. The app generates the local URI on startup.
 - For a separately running free MongoDB replica set, set `DATABASE_MODE=external` and put the connection string, including a database name, in `MONGODB_URI` in the private file. See the [credential-free example](.env.example). External mode skips the synthetic import. Use only fictional data. Never paste secrets into chat, the example, or a `VITE_` variable.
-- Shell values override the file. Set `PORT` in the shell so the API and Vite proxy use the same port. Restart the development command after editing `.env`. Tests ignore the private file. Use the exact 127.0.0.1 URL above so the request origin matches.
+- Shell values override the file. Set `PORT` in the shell so the API and Vite proxy use the same port. Restart the development command after editing `.env`. Tests ignore the private file. Use the exact 127.0.0.1 URL from the terminal so the request origin matches.
 - If a file import error appears during an edit, confirm the new file is saved, then reload the page. If [gym search](http://127.0.0.1:5173/api/v1/gyms?area=North) still returns 404, stop the older combined server with Ctrl+C and start it once with `npm run dev:demo` for synthetic accounts. Restarting resets the demo database.
 - Check `/health/live` to verify Express is running. `/health/ready` returns 503 until MongoDB is reachable and 200 when ready. After a startup failure the server retries every ten seconds. The footer's Retry button checks status immediately.
-- Keep ports 5173 and 3001 available for development. The Chrome tests start an isolated server on port 3017.
+- Both root dev commands can run alongside an existing server. Each demo instance has separate disposable data. Standalone workspace commands still need the configured ports available. Chrome tests use port 3017.
 
 ### Checks
 
@@ -96,6 +98,8 @@ Use only free services across this project. The local demo needs no provider, cr
 | `npm run typecheck` | Strict TypeScript checks for the web app, API, shared schemas and Playwright tests |
 | `npm test` | API tests including real transactions against disposable MongoDB |
 | `npm run test:e2e` | Build, start and exercise the UI using locally installed Google Chrome. Screenshots go to test-results/. |
+| `npm run test:e2e -- tests/e2e/access.spec.ts` | Recheck shared tabs, delayed identity responses and branch changes. See the [Stage 4 results](evidence/04-test/README.md#eft-034--stage-4-release-tests). |
+| `npm run test:e2e -- tests/e2e/review.spec.ts` | Check keyboard navigation, contrast, mobile layout and session changes. See the [Stage 5 findings, screenshots and limits](evidence/05-review/README.md). |
 | `npm audit` | Check the lockfile for reported dependency vulnerabilities |
 
 ## Start here

@@ -22,7 +22,7 @@ function DetailsFields({ gym }: { gym?: Gym }) {
 export function RegisterGym({ user }: { user: Session }) {
   const navigate = useNavigate()
   const back = user.views.includes('owner') ? '/account/owner' : '/account/member'
-  return <div className="profile-panel profile-card business">
+  return <div className="profile-card business">
     <span className="eyebrow">New workspace</span>
     <h2>Register a gym</h2>
     <p>Use fictional details. Your draft stays private until a reviewer approves it.</p>
@@ -146,10 +146,10 @@ export function OwnerPanel({ user }: { user: Session }) {
   const selected = gyms.find(gym => gym.id === id)
   const managing = params.get('tab') === 'memberships'
   const hiring = params.get('tab') === 'hiring'
-  return <div className="profile-panel business">
+  return <div className="business">
     <div className="business-tools">
       <label>Active gym<select value={id ?? ''} onChange={event => setParams({ gym: event.target.value, ...(managing && { tab: 'memberships' }), ...(hiring && { tab: 'hiring' }) })}>
-        {!gyms.some(g => g.id === id) && <option value={id ?? ''}>Choose a gym</option>}
+        {!gyms.some(g => g.id === id) && <option disabled value={id ?? ''}>Choose a gym</option>}
         {gyms.map(gym => <option key={gym.id} value={gym.id}>{gym.name} · {gym.area}</option>)}
       </select></label>
       <Link to="/account/owner?setup=gym">+ Register gym</Link>
@@ -165,7 +165,7 @@ export function OwnerPanel({ user }: { user: Session }) {
         <div className="profile-card"><h2>Hiring</h2><p>Verify this gym before posting vacancies or reviewing applicants.</p></div>) :
         managing ? <Memberships key={selected.id} user={user} gym={selected}/> :
         <OwnerDetail key={selected.id} user={user} id={selected.id} refresh={refresh}/>}
-    </> : <p>Choose an available gym or register a new one.</p>}
+    </> : <p>This gym is unavailable. Choose another gym or register a new one.</p>}
   </div>
 }
 
@@ -205,7 +205,7 @@ function ReviewDetail({ user, id, close, decided }: {
   const [choice, setChoice] = useState<'approve' | 'reject' | null>(null)
   if (!review) return <Loading error={error} retry={close}/>
   return <div className="profile-card">
-    <button className="back" onClick={close}><Icon name="back" size={17}/> Review queue</button>
+    <button autoFocus className="back" onClick={close}><Icon name="back" size={17}/> Review queue</button>
     <h2>{review.name}</h2>
     <p>{review.snapshot.area} · Revision {review.revision} · {review.status}</p>
     <p className="description">{review.snapshot.description}</p>
@@ -241,7 +241,7 @@ export function AdminPanel({ user }: { user: Session }) {
     setMessage('')
     setVersion(v => v + 1)
   }
-  return <div className="profile-panel business">
+  return <div className="business">
     <div className="business-tools">
       <label>Review status<select value={filter} onChange={event => { setFilter(event.target.value); refresh() }}>
         <option value="pending">Pending</option>

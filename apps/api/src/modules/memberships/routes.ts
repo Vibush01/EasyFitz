@@ -1,3 +1,4 @@
+import { personal } from '../personal.js'
 import { Router, type ErrorRequestHandler, type RequestHandler, type Response } from 'express'
 import { z } from 'zod'
 import { membershipDecision, membershipRequest, membershipStates, paymentInput } from '@easyfittrack/profiles/gyms'
@@ -32,18 +33,15 @@ function view(row: Membership, now: Date, owner: boolean) {
 export function membershipRoutes(models: Models, signedIn: RequestHandler, clock: () => Date) {
   const routes = Router()
   const { Gym, Membership } = models
-  const personal: RequestHandler = (req, res, next) => {
-    if (res.locals.actor.reviewer) return fail(res, 403, 'PERSONAL_ONLY', 'Use a personal account.')
-    if (req.get('X-CSRF-Token') && req.get('X-CSRF-Token') !== req.session.csrf) {
-      return fail(res, 403, 'SESSION_CHANGED', 'Session changed. Reload the page.')
-    }
+  const validateQuery: RequestHandler = (req, res, next) => {
     if (req.method === 'POST' && Object.keys(req.query).length) return invalid(res)
     next()
   }
-  const owner = [signedIn, personal, requireOwner(models)]
+  const account = [signedIn, personal, validateQuery]
+  const owner = [...account, requireOwner(models)]
   const path = '/owner/gyms/:gym/memberships'
 
-  routes.post('/gyms/:gym/memberships', signedIn, personal, async (req, res) => {
+  routes.post('/gyms/:gym/memberships', ...account, async (req, res) => {
     const parsed = membershipRequest.safeParse(req.body)
     if (!parsed.success || !id.safeParse(req.params.gym).success) return invalid(res)
     const gym = await Gym.findById(req.params.gym).select('published').lean()
@@ -94,7 +92,7 @@ export function membershipRoutes(models: Models, signedIn: RequestHandler, clock
     }
   }
 
-  routes.get('/me/memberships', signedIn, personal, list(false))
+  routes.get('/me/memberships', ...account, list(false))
   routes.get(path, ...owner, list(true))
 
   routes.post(path + '/:id/decision', ...owner, async (req, res) => {

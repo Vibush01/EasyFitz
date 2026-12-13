@@ -105,7 +105,7 @@ export function ProfilePanel({ user, trainer }: { user: Session, trainer: boolea
   if (loading) return error ? <p role="alert">{error} <button className="retry"
     onClick={() => setAttempt(attempt + 1)}>Retry</button></p> : <p>Loading profile…</p>
 
-  return <div className="profile-panel">
+  return <div>
     <div className="profile-card">
       {creating || (trainer && editing) ?
         <TrainerForm initial={coach} cancel={() => changeMode(false)} save={save}/> :

@@ -10,7 +10,7 @@ The 13 December 2026 build includes the Must have features below for the synthet
 - Gym results use text and price filters. A preferred radius can be saved. Distance matching needs coordinates.
 - Nutrition uses manual targets and 11 sourced foods. Personal records are private and the local demo resets on restart.
 - Hiring updates are fetched on refresh. Employment onboarding and real credential processing are outside this demo.
-- The tests cover local Chrome and a disposable replica. Clean release installation, broader accessibility and privacy review, recovery, CI and submission remain open.
+- The tests cover local Chrome and a disposable replica. A [clean Stage 3 installation and local access checks](../../evidence/04-test/README.md#eft-034--stage-4-release-tests) passed. A [separate local review](../../evidence/05-review/README.md) covered permissions, keyboard use, contrast and mobile layouts. Final release verification, recovery, CI and submission remain open.
 
 ## Must have
 

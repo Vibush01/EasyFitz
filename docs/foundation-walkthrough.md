@@ -10,7 +10,7 @@ Open a terminal at the repository root, the `EasyFitz` folder containing the roo
 npm run dev:demo
 ```
 
-Leave that terminal open. The demo command overrides external MongoDB settings for this process only. The command starts Vite on port 5173 and Express on port 3001. Express then starts a disposable local MongoDB replica set. The first run downloads the database binary if it is missing. When you see `MongoDB connected (demo)`, start with the [frontend](http://127.0.0.1:5173/). Press Ctrl+C in the server terminal to stop both services. The web app reloads when frontend files change. With the combined command, restart it after editing API source.
+Leave that terminal open. The demo command overrides external MongoDB settings for this process only. The combined launcher starts Vite and Express on available local ports, starting at 5173 and 3001 respectively. It keeps the proxy and the permitted browser origin aligned. Use the **Local** URL it prints and substitute the actual ports in the links below. Express then starts a disposable local MongoDB replica set. The first run downloads the database binary if it is missing. When you see `MongoDB connected (demo)`, open the frontend at the printed URL. Press Ctrl+C in the server terminal to stop both services. The web app reloads when frontend files change. With the combined command, restart it after editing API source.
 
 ### Run the servers separately
 
@@ -171,6 +171,21 @@ To replay only the linked browser journey with a visible window, run `npm run te
 
 The [reset test](../apps/api/tests/demo.test.ts) uses its own temporary credentials and disposable replicas. It checks that reimport retains edits and restarting restores the initial records, with new dates and no old sessions. It never drops an external database. [Known limits and remaining review](product/mvp-scope.md#stage-3-freeze)
 
+## Stage 4 access checks
+
+Run `npm run test:e2e -- tests/e2e/access.spec.ts` to check a shared browser. In two tabs of one browser profile, signing in under another demo account replaces the session. When you return to the first workspace, it rechecks identity. Its earlier responses must not restore the previous account. Use separate browser profiles when demonstrating simultaneous roles.
+
+The API checks current gym access before each owner operation. A changed gym list on refocus clears the old owner panel. If the selected gym is unavailable, choose another authorized gym. The [browser test](../tests/e2e/access.spec.ts) simulates the server’s changed list. The [database test](../apps/api/tests/gyms.test.ts) disables one of two grants on a disposable replica. No real credentials or manual database edits are needed. See the [regression results](../evidence/04-test/README.md#eft-034--stage-4-release-tests).
+
+## Stage 5 review checks
+
+1. Open the same demo origin in two windows of one browser profile. Sign in as member1, open **Weight history** and select **Log weight**. Sign out in the other window. Chrome should clear the first form without needing a click. Each window obtains its next identity from the API. A fresh sign-in can discard unsaved drafts in other windows. Use separate browser profiles for different people.
+2. Sign in again. Press Tab from the top of the dashboard and use **Skip to Profile**. Open **My nutrition** with Enter and press Tab. Focus should reach the log date. The browser title identifies the active section. Test registration in both themes with a blank form.
+3. At a width of 320 pixels, check that the trainer icon sits inside **Create trainer profile**. The mobile positioning rule in [styles.css](../apps/web/src/styles.css) belongs to the home cards. The border color for editable controls comes from the shared theme variable `--control`.
+
+For an unexpected session change, check the status of the workspace request in the Network panel. The [client](../apps/web/src/features/auth/client.ts) discards an older response when a newer check starts. A missing session returns 401. An unavailable workspace returns 403. Keep request headers private. [Review evidence and limits](../evidence/05-review/README.md)
+
+
 ## Follow one request through the code
 
 1. The root `package.json` maps `npm run dev` to [scripts/dev.mjs](../scripts/dev.mjs), which starts Vite and launches the Express process.
@@ -191,10 +206,12 @@ The [reset test](../apps/api/tests/demo.test.ts) uses its own temporary credenti
 | [tests/tsconfig.json](../tests/tsconfig.json) | Adds browser checks and the Playwright configuration to strict type checking. |
 | [tests/e2e/steps.ts](../tests/e2e/steps.ts) | Shared fictional registration, validated test account loading, sign-in and trainer setup. |
 | [tests/e2e/journeys.spec.ts](../tests/e2e/journeys.spec.ts) | Links J1–J6 through one fresh account, one new gym and independent browser sessions. |
-| [scripts/dev.mjs](../scripts/dev.mjs) | Launches Vite and Express together and coordinates stopping them. |
+| [scripts/dev.mjs](../scripts/dev.mjs) | Chooses available ports for Vite and Express, passes the frontend port to Express and coordinates shutdown. |
 | [playwright.config.ts](../playwright.config.ts) | Directs Playwright to Chrome and starts an isolated compiled app on port 3017. |
 | [tests/e2e/foundation.spec.ts](../tests/e2e/foundation.spec.ts) | Browser checks for theme persistence, keyboard use, mobile sign-in screens, roster IDs and service failure recovery. |
 | [tests/e2e/identity.spec.ts](../tests/e2e/identity.spec.ts) | All 15 browser sign-ins, registration, session persistence, admin denial and logout. |
+| [tests/e2e/access.spec.ts](../tests/e2e/access.spec.ts) | Shared browser sessions, delayed responses and clearing an unavailable gym’s applicants. |
+| [tests/e2e/review.spec.ts](../tests/e2e/review.spec.ts) | Keyboard and field checks in both themes, mobile icon positioning, shared logout and loss of the reviewer session. |
 | [tests/e2e/profiles.spec.ts](../tests/e2e/profiles.spec.ts) | Onboarding, switching, mobile workout entry, cancellation and lost-response retries. |
 | [packages/profiles/package.json](../packages/profiles/package.json) | Declares the shared TypeScript workspace and Zod dependency. |
 | [packages/profiles/index.ts](../packages/profiles/index.ts) | Fitness and trainer options, TypeScript types and validation rules used by both apps. |
@@ -223,7 +240,7 @@ The [reset test](../apps/api/tests/demo.test.ts) uses its own temporary credenti
 | [src/main.tsx](../apps/web/src/main.tsx) | React startup, routes, home page, workspace cards, session-aware navigation, page shell and saved theme preference. |
 | [src/features/auth/roles.ts](../apps/web/src/features/auth/roles.ts) | Shared workspace labels, descriptions and demo counts. Keeping these outside React component exports avoids the Fast Refresh conflict. |
 | [src/features/auth/Account.tsx](../apps/web/src/features/auth/Account.tsx) | Role email choices, registration and sign-in forms, account view and sign-out action. |
-| [src/features/auth/client.ts](../apps/web/src/features/auth/client.ts) | Fetch calls, session token handling and user-facing API errors. |
+| [src/features/auth/client.ts](../apps/web/src/features/auth/client.ts) | Fetch calls, session tokens, focus checks that cancel older requests and user-facing errors. |
 | [src/features/nutrition/LogForm.tsx](../apps/web/src/features/nutrition/LogForm.tsx) | India time, protected writes and per-draft retries. |
 | [src/features/nutrition/Nutrition.tsx](../apps/web/src/features/nutrition/Nutrition.tsx) | Target editor, food selection, portion preview and day log. |
 | [src/features/nutrition/Progress.tsx](../apps/web/src/features/nutrition/Progress.tsx) | Measurement entry, chart selection and paginated table. |
@@ -284,7 +301,7 @@ The [reset test](../apps/api/tests/demo.test.ts) uses its own temporary credenti
 | [tests/nutrition.test.ts](../apps/api/tests/nutrition.test.ts) | Privacy, validation, units, daily cutoffs and pagination. |
 | [tests/workouts.test.ts](../apps/api/tests/workouts.test.ts) | Mixed sets, invalid values, privacy, expiry, retries and stable pagination. |
 | [tests/memberships.test.ts](../apps/api/tests/memberships.test.ts) | Controlled clock, trial, concurrency, price snapshot, expiry, authorization and repeat import checks. |
-| [tests/gyms.test.ts](../apps/api/tests/gyms.test.ts) | Database tests for isolation, retries, review races, publication privacy, price thresholds and pagination. |
+| [tests/gyms.test.ts](../apps/api/tests/gyms.test.ts) | Database tests for revoked grants, signed-in reads, isolation, retries, review races, publication privacy, price thresholds and pagination. |
 | [tests/identity.test.ts](../apps/api/tests/identity.test.ts) | Exercises real authentication, session expiry, invalid requests, cross-gym fixtures and profile privacy. |
 | [tests/demo.test.ts](../apps/api/tests/demo.test.ts) | Checks repeat import and clean local restart with a private temporary sheet and separate databases. |
 | [tests/foundation.test.ts](../apps/api/tests/foundation.test.ts) | Tests config validation, health responses, route fallback, transaction commit and rollback, and database shutdown. |
@@ -332,7 +349,9 @@ The [reset test](../apps/api/tests/demo.test.ts) uses its own temporary credenti
 | [Quick log](../evidence/03-build/EFT-028-workout.png) and [mobile history](../evidence/03-build/EFT-028-mobile.png) | Part 7 screenshots with fictional activity. |
 | [04-test/README.md](../evidence/04-test/README.md) | Parts 1–10 test results, failures and resolutions. |
 | [Linked rehearsal](../evidence/04-test/EFT-032-journeys.png) | Accepted trainer application from the connected Chrome run. |
-| [05-review/README.md](../evidence/05-review/README.md), [06-document/README.md](../evidence/06-document/README.md), [07-ship/README.md](../evidence/07-ship/README.md), [08-automate/README.md](../evidence/08-automate/README.md) | Instructions for collecting evidence in later stages. |
+| [Unavailable gym](../evidence/04-test/EFT-034-revoked.png) | Synthetic owner view after a simulated grant change on focus. |
+| [Keyboard focus](../evidence/05-review/EFT-036-keyboard.png), [trainer button](../evidence/05-review/EFT-036-mobile.png) | Light registration form and mobile button after Stage 5 fixes. |
+| [05-review/README.md](../evidence/05-review/README.md), [06-document/README.md](../evidence/06-document/README.md), [07-ship/README.md](../evidence/07-ship/README.md), [08-automate/README.md](../evidence/08-automate/README.md) | Stage 5 findings, Stage 7 checkpoints and guidance for documentation and automation. |
 
 ### Local and generated directories
 

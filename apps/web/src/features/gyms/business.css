@@ -13,7 +13,7 @@
   margin-top: 6px;
   background: var(--card);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   padding: 10px;
   border-radius: 10px;
   min-height: 46px;

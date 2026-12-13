@@ -45,7 +45,7 @@ export function TrainerJobs({ user }: { user: Session }) {
   const matches = available.filter(job => [job.gymName, job.area, job.title].some(field =>
     field.toLowerCase().includes(search.trim().toLowerCase())))
   const ready = jobs.value && own.value && profile.value
-  return <section className="profile-panel profile-card business hiring">
+  return <section className="profile-card business hiring">
     <span className="eyebrow">Recruitment</span>
     <div className="hiring-line"><h2>Trainer jobs</h2><Refresh click={refresh}/></div>
     <div className="hiring-filters">

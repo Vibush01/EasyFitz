@@ -31,5 +31,10 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-031 | Build and test | [Hiring](03-build/README.md), [checks](04-test/README.md), [file guide](../docs/foundation-walkthrough.md#check-part-9-in-a-browser) | J6 credential checks, vacancy creation, branch isolation, applications and decisions |
 | EFT-032 | Build and test | [Connected rehearsal](04-test/README.md#eft-032--integration-and-reset--13-december-2026), [screenshot](04-test/EFT-032-journeys.png), [scope freeze](../docs/product/mvp-scope.md#stage-3-freeze) | J1–J6, session invalidation, reimport, restart and personal history at expiry |
 | EFT-033 | Ship | [Stage 3 source checkpoints](07-ship/README.md) | Parts 8–10 source, documentation and evidence |
+| EFT-034 | Test | [Stage 4 regression and defect log](04-test/README.md#eft-034--stage-4-release-tests), [owner screen](04-test/EFT-034-revoked.png) | Clean install, J1–J6, session checks, account switching and branch revocation |
+| EFT-035 | Test and fix | [Development ports](04-test/README.md#eft-035--development-port-conflict) | Parallel local startup, API proxy and trainer sign-in |
+| EFT-036 | Review | [Stage 5 report](05-review/README.md), [keyboard focus](05-review/EFT-036-keyboard.png), [trainer button](05-review/EFT-036-mobile.png) | Session privacy, owner grants, accessibility, mobile layout and retests |
+| EFT-037 | Test and fix | [Login mode diagnosis](development-log.md#eft-037--demo-login) | Distinguish external and disposable accounts |
+| EFT-038 | Ship | [Local Stage 4–5 checkpoint](07-ship/README.md#eft-038--local-review-checkpoint) | Reviewed baseline before further feature work |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

@@ -41,6 +41,7 @@ async function login(id: string) {
   return {
     id: body.id, gyms: body.gymIds as string[],
     get: (path: string) => agent.get(root + path),
+    read: (path: string) => agent.get(root + path).set('X-CSRF-Token', body.csrfToken),
     post: (path: string, data: object) => agent.post(root + path).set(headers).send(data),
     patch: (path: string, data: object) => agent.patch(root + path).set(headers).send(data),
   }
@@ -200,4 +201,84 @@ it('matches the cheapest approved plan and ignores a cheaper private addition', 
   })
   const details = await manager.get('/gyms/' + id).expect(200)
   expect(details.body.plans.map((p: { pricePaise: number }) => p.pricePaise)).toEqual([120000, 49999])
+})
+
+it('refuses stale session headers across owner, trainer and reviewer reads', async () => {
+  const manager = await login('owner2')
+  const reviewer = await login('admin2')
+  const trainer = await login('trainer2')
+  const gym = await db.models.Gym.findOne({ demoId: 'B' }).orFail()
+  const review = await db.models.Review.findOne({ gymId: gym._id }).orFail()
+  const path = owner + gym.id
+  const checks = [
+    { client: manager, paths: ['/auth/me', '/auth/workspaces/owner', '/owner/gyms', path, path + '/memberships', path + '/applications'] },
+    { client: reviewer, paths: [reviews, reviews + '/' + review.id] },
+    { client: trainer, paths: ['/foods', '/exercises', '/me/profile', '/me/trainer', '/me/workouts', '/me/weights',
+      '/me/nutrition?date=2026-12-13', '/me/memberships', '/me/applications', '/vacancies'] },
+  ]
+  for (const { client, paths } of checks) {
+    for (const route of paths) {
+      await request(app).get(root + route).expect(401).expect('Cache-Control', 'no-store')
+      await client.get(route).expect(200).expect('Cache-Control', 'no-store')
+      await client.read(route).expect(200).expect('Cache-Control', 'no-store')
+      const response = await client.get(route).set('X-CSRF-Token', 'previous-session')
+      expect.soft([response.status, response.body.error?.code], route).toEqual([403, 'SESSION_CHANGED'])
+    }
+  }
+})
+
+it('withdraws one branch across owner operations without removing the other branch or the public listing', async () => {
+  const manager = await login('owner2')
+  const b = await db.models.Gym.findOne({ demoId: 'B' }).orFail()
+  const c = await db.models.Gym.findOne({ demoId: 'C' }).orFail()
+  const membership = await db.models.Membership.findOne({ gymId: b._id }).orFail()
+  const candidate = await db.models.Application.findOne({ gymId: b._id }).orFail()
+  const grant = { userId: manager.id, gymId: b._id }
+  const path = owner + b.id
+  for (const suffix of ['', '/memberships', '/applications']) await manager.get(path + suffix).expect(200)
+  await db.models.Grant.updateOne(grant, { active: false })
+  try {
+    const identity = await manager.get('/auth/workspaces/owner').expect(200)
+    expect(identity.body.gymIds).toEqual([c.id])
+    const available = await manager.get('/owner/gyms').expect(200)
+    expect(available.body.items.map((item: { id: string }) => item.id)).toEqual([c.id])
+    await manager.get(owner + c.id).expect(200)
+    await manager.get('/gyms/' + b.id).expect(200)
+    for (const suffix of ['', '/memberships', '/applications']) await manager.get(path + suffix).expect(404)
+    await manager.patch(path, { revision: b.draft.revision, area: 'Another area' }).expect(404)
+    await manager.post(path + '/plans', { ...plan, revision: b.draft.revision }).expect(404)
+    await manager.post(path + '/reviews', { ...proof, revision: b.draft.revision }).expect(404)
+    await manager.post(path + '/memberships/' + membership.id + '/decision', { decision: 'approve' }).expect(404)
+    await manager.post(path + '/memberships/' + membership.id + '/payment', {
+      amountPaise: 150000, method: 'cash', paymentId: randomUUID(),
+    }).expect(404)
+    await manager.post(path + '/vacancies', { title: 'Coach', description: 'Lead group classes.', verifiedOnly: false }).expect(404)
+    await manager.post(path + '/applications/' + candidate.id + '/decision', { decision: 'accepted' }).expect(404)
+    expect((await db.models.Application.findById(candidate.id).orFail()).status).toBe(candidate.status)
+  } finally {
+    await db.models.Grant.updateOne(grant, { active: true })
+  }
+})
+
+it('removes the last owner grant from both live sessions while retaining personal access', async () => {
+  const first = await login('owner3')
+  const second = await login('owner3')
+  const gym = await db.models.Gym.findOne({ demoId: 'D' }).orFail()
+  const grant = { userId: first.id, gymId: gym._id }
+  const path = owner + gym.id
+  for (const session of [first, second]) await session.read(path).expect(200)
+  await db.models.Grant.updateOne(grant, { active: false })
+  try {
+    for (const session of [first, second]) {
+      await session.read('/auth/workspaces/owner').expect(403)
+      await session.read('/owner/gyms').expect(200, { items: [], nextCursor: null })
+      await session.read(path).expect(404)
+      await session.patch(path, { revision: gym.draft.revision, area: 'Other area' }).expect(404)
+      const personal = await session.read('/auth/workspaces/member').expect(200)
+      expect(personal.body).toMatchObject({ id: first.id, gymIds: [], views: ['member'] })
+    }
+    expect((await db.models.Gym.findById(gym.id).orFail()).draft.area).toBe(gym.draft.area)
+  } finally {
+    await db.models.Grant.updateOne(grant, { active: true })
+  }
 })

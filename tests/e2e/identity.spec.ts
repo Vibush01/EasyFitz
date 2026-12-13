@@ -68,3 +68,15 @@ test('register a fictional member on mobile and reject direct admin access', asy
   await page.goto('/account/member')
   await expect(page).toHaveURL('/login')
 })
+
+test('external mode directs demo users to the demo launcher without prefilling a login', async ({ page }) => {
+  await page.route('**/health/ready', route => route.fulfill({
+    json: { status: 'ready' }, headers: { 'X-Demo-Accounts': 'false' },
+  }))
+  await page.goto('/workspaces/member')
+  await expect(page.getByText('External', { exact: true })).toBeVisible()
+  await expect(page.getByText(/Demo accounts are unavailable/)).toContainText('npm run dev:demo')
+  await expect(page.locator('.roster')).toHaveCount(0)
+  await expect(page.getByLabel('Email')).toHaveValue('')
+  await expect(page.getByLabel('Password', { exact: true })).toBeEditable()
+})

@@ -157,3 +157,41 @@ No blocking failure remained in this run. Testing was local in Chrome with synth
 ## MANUAL EVIDENCE REQUIRED
 
 - [ ] Save the test totals and linked journey result as `EasyFitTrack/Codex-Evidence/04-Test/EFT-032-results.png`. Crop private paths, credentials and headers. Keep any supported sanitized session export in the same private folder.
+
+# EFT-034 · Stage 4 release tests
+
+13 December 2026 · macOS arm64 · Node 24.16.0 · npm 11.13.0 · MongoDB 8.2.11 · Local Chrome
+
+### Installation and regression
+
+The baseline was a fresh local Git clone of [Stage 3 revision f9ac52b](https://github.com/Vibush01/EasyFitz/commit/f9ac52b1e9069db94d5f53bff82b1ee4cbf83269). The checkout began without an environment file, private login sheet or installed dependencies. All application checks used synthetic identities and process-owned test databases.
+
+| Check | Observed outcome |
+| --- | --- |
+| `npm ci --no-fund --no-audit` with a fresh npm cache | Installed 252 packages from the lockfile. |
+| Clean baseline · `npm run typecheck`, `npm run test:e2e`, `npm test` | Type checks and both builds passed. 21 Chrome and 49 API tests passed, including the [six connected journeys](../../tests/e2e/journeys.spec.ts). Git reported a clean checkout. |
+| First-use database check · `npm run test -w @easyfittrack/api -- tests/foundation.test.ts` | The baseline found a cached binary. Repeated with an empty temporary home and separate download directory. MongoDB 8.2.11 downloaded and all eight foundation tests passed. |
+| Focused retest · `npm run test -w @easyfittrack/api -- tests/gyms.test.ts` | All nine gym tests passed after the session fix. |
+| `npm run test:e2e -- tests/e2e/access.spec.ts --repeat-each=2 --workers=1` | All three browser regressions passed twice. |
+| Final · `npm run typecheck`, `npm test`, `npm run test:e2e` | Applied the local source and test changes to the isolated installation. Type checks, both builds, 52 API tests and 24 Chrome tests passed. J1–J6 passed together again. |
+
+### Reproduced defects and retests
+
+| ID | Reproduction and impact | Resolution and proof |
+| --- | --- | --- |
+| S4-01 | A signed-in request with an older tab’s token returned 200 on the owner gym list, owner detail, reviewer queue, review detail and vacancy list. The current cookie still determined authorization. | [Shared session check](../../apps/api/src/middleware/security.ts) returns 403 with SESSION_CHANGED when a supplied token differs. [Tests](../../apps/api/tests/gyms.test.ts) check signed-out, omitted, current and stale token cases across 18 signed-in reads. |
+| S4-02 | With one of two gym grants removed, refocusing the owner’s Hiring tab kept old applicants visible. New API requests to the revoked gym were already denied. | [Workspace](../../apps/web/src/features/auth/Account.tsx) rebuilds the owner panel on grant changes. The browser test simulates the updated identity and gym list. The [captured result](EFT-034-revoked.png) shows the previous queue cleared before a new selection. The database test revokes a real test grant and confirms the second branch and public listing remain available. |
+| S4-03 | Delay the first identity read, switch members in a second tab, refocus the original workspace and release the old response. The earlier name replaced the new account’s name. | The [identity watcher](../../apps/web/src/features/auth/client.ts) cancels superseded requests. [Browser regressions](../../tests/e2e/access.spec.ts) cover the delayed response, membership history switching and logout. |
+
+The [identity tests](../../apps/api/tests/identity.test.ts) also cover five public reads, missing write tokens on all 20 writes and signed-out requests with an anonymous token on the 18 writes that require login. Together with the 18 signed-in reads, these checks span the [43 documented routes](../../docs/api-contract.md).
+
+The browser refreshes identity on focus. There is no real-time revocation notification to an idle open tab. This run covered local Chrome and disposable data. Independent access and accessibility review, other devices and final release verification are still pending.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save sanitized terminal totals and the linked journey result to `EasyFitTrack/Codex-Evidence/04-Test/EFT-034-results.png`.
+- [ ] Save the task and visible model settings to `EasyFitTrack/Codex-Evidence/04-Test/EFT-034-session.png`. Keep any supported sanitized export in the same private folder. Exclude credentials, headers and private paths.
+
+# EFT-035 · Development port conflict
+
+13 December 2026. An older EasyFitTrack process on 5173 and 3001 reported ready but returned 404 for the newer vacancies route. A second launch previously failed before starting Express. With both defaults still occupied, `npm run dev:demo` selected 5174 and 3002. Direct and proxied readiness passed. A local Chrome test signed in as a synthetic trainer, opened Trainer jobs, found Floor Trainer and signed out. A write using the other frontend origin returned 403. `node --check scripts/dev.mjs` and `npm run typecheck` passed. The test used demo mode and left the private database configuration untouched.

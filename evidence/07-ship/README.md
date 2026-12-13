@@ -53,3 +53,11 @@ Confirm publication by comparing `git rev-parse HEAD` with `git ls-remote origin
 ## MANUAL EVIDENCE REQUIRED
 
 - [ ] Save the three GitHub commits and matching main revision as `EasyFitTrack/Codex-Evidence/07-Ship/EFT-033-stage-3.png`. Exclude private tabs and paths.
+
+# EFT-038 · Local review checkpoint
+
+13 December 2026 · The local commit containing this record builds on Stage 3 revision `f9ac52b`. It includes the [Stage 4 access and startup fixes](../04-test/README.md#eft-034--stage-4-release-tests), [Stage 5 review and screenshots](../05-review/README.md) and [login mode update](../development-log.md#eft-037--demo-login). The latest local run passed TypeScript, both builds, 54 API tests and 28 Chrome tests. Earlier records retain the counts for their own runs. The private configuration and credential sheets remain excluded. GitHub publication and deployment are separate actions.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save a cropped view of the local commit summary and clean working tree as `EasyFitTrack/Codex-Evidence/07-Ship/EFT-038-local.png`. Exclude private paths and editor tabs.

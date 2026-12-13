@@ -19,7 +19,7 @@ function TargetsForm({ targets, ...props }: EditorProps & { targets: Targets | n
     <p>Choose your own targets. These apply to every day, including past days.</p>
     <div className="log-fields">{nutrients.map(key => <label key={key}>
       {names[key]} ({key === 'calories' ? 'kcal' : 'g'})
-      <input type="number" name={key} min="0" step="any" required defaultValue={targets?.[key]}/>
+      <input autoFocus={key === nutrients[0]} type="number" name={key} min="0" step="any" required defaultValue={targets?.[key]}/>
     </label>)}</div>
   </LogForm>
 }
@@ -43,7 +43,7 @@ function MealForm({ date, ...props }: EditorProps & { date: string }) {
   const matches = foods?.filter(f => f.name.toLowerCase().includes(search.trim().toLowerCase()))
   if (!food) return <div className="profile-form">
     <div className="log-line"><h2>Add food</h2><button className="retry" onClick={() => props.close()}>Cancel</button></div>
-    <label>Search foods<input type="search" placeholder="Try lentils or rice" value={search} onChange={e => setSearch(e.target.value)}/></label>
+    <label>Search foods<input autoFocus type="search" placeholder="Try lentils or rice" value={search} onChange={e => setSearch(e.target.value)}/></label>
     {!matches ? <Loading error={error} retry={() => setVersion(v => v + 1)}/> :
       matches.length === 0 ? <p>No matching food. Try another name.</p> :
         <div className="food-picker">{matches.map(item =>
@@ -61,7 +61,7 @@ function MealForm({ date, ...props }: EditorProps & { date: string }) {
     <small>{food.category} · <Source food={food}/></small>
     <p>One serving is {food.serving} ({food.servingGrams} g).</p>
     <div className="log-fields">
-      <label>Quantity<input type="number" min="0" step="any" required value={qty} onChange={e => setQty(e.target.value)}/></label>
+      <label>Quantity<input autoFocus type="number" min="0" step="any" required value={qty} onChange={e => setQty(e.target.value)}/></label>
       <label>Unit<select value={unit} onChange={e => setUnit(e.target.value as Unit)}>
         {food.units.map(u => <option key={u} value={u}>{u === 'serving' ? 'Servings' : u}</option>)}
       </select></label>
@@ -104,7 +104,7 @@ export function Nutrition({ user }: { user: Session }) {
     }
     setEditor(undefined)
   }
-  return <section className="profile-panel profile-card tracking">
+  return <section className="profile-card tracking">
     <span className="eyebrow">Personal nutrition</span>
     {editor === 'food' ? <MealForm user={user} close={close} date={date}/> :
       editor === 'targets' && value ? <TargetsForm user={user} close={close} targets={value.targets}/> : <>

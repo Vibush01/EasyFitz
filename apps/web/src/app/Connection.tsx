@@ -3,10 +3,10 @@ import { Icon } from './Icon'
 
 async function probe(path: string, expected: string, signal: AbortSignal) {
   const response = await fetch('/health/' + path, { signal, cache: 'no-store' })
-  return response.ok && (await response.json()).status === expected
+  return response.ok && (await response.json()).status === expected ? response : undefined
 }
 
-export function Connection() {
+export function Connection({ onDemo }: { onDemo: (available: boolean) => void }) {
   const [status, setStatus] = useState('Checking connection')
   const [attempt, setAttempt] = useState(0)
 
@@ -19,7 +19,12 @@ export function Connection() {
       try {
         if (await probe('live', 'live', signal)) {
           next = 'Database offline'
-          if (await probe('ready', 'ready', signal)) next = 'System online'
+          const ready = await probe('ready', 'ready', signal)
+          if (ready && !controller.signal.aborted) {
+            next = 'System online'
+            const available = ready.headers.get('X-Demo-Accounts')
+            if (available !== null) onDemo(available === 'true')
+          }
         }
       } catch {
         // Keep the failed probe's label visible while the server reconnects.
@@ -33,7 +38,7 @@ export function Connection() {
       controller.abort()
       clearTimeout(timer)
     }
-  }, [attempt])
+  }, [attempt, onDemo])
 
   const offline = status.endsWith('offline')
   return (

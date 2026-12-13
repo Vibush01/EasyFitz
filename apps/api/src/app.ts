@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import express, { type Router } from 'express'
 import { fail, handleError } from './middleware/security.js'
 
-export function createApp(ready: () => Promise<boolean>, webRoot?: string, routes?: () => Router | undefined) {
+export function createApp(ready: () => Promise<boolean>, webRoot?: string, routes?: () => Router | undefined, demoAccounts = false) {
   const app = express()
   app.disable('x-powered-by')
   app.use('/health', (_req, res, next) => {
@@ -14,6 +14,7 @@ export function createApp(ready: () => Promise<boolean>, webRoot?: string, route
     res.json({ status: 'live' })
   })
   app.get('/health/ready', async (_req, res) => {
+    res.set('X-Demo-Accounts', String(demoAccounts))
     const available = await ready().catch(() => false)
     res.status(available ? 200 : 503).json({ status: available ? 'ready' : 'unavailable' })
   })

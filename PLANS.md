@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**13 December 2026 · Stage 2.6 reviewed, Stage 3 complete for the synthetic competition demo.** The [API contract](docs/api-contract.md) covers all 43 routes. The [test record](evidence/04-test/README.md) covers 49 API tests and 21 Chrome tests locally, including all six connected journeys. [Build scope is frozen](docs/product/mvp-scope.md#stage-3-freeze). See the [eight-stage status](#eight-stage-status).
+**13 December 2026 · Stage 5 local review complete for the synthetic competition demo.** The [Stage 5 record](evidence/05-review/README.md) covers four fixes. After the [demo login update](evidence/development-log.md#eft-037--demo-login), 54 API tests and 28 Chrome tests passed, including all six journeys. The [API contract](docs/api-contract.md) covers 43 routes. [Build scope is frozen](docs/product/mvp-scope.md#stage-3-freeze). See the [eight-stage status](#eight-stage-status).
 
 **Free services only** — The owner confirmed this constraint for all development, testing, deployment and integrations on 13 December 2026. Prefer the free local demo. Verify any hosted option has no billable overages before use.
 
@@ -12,7 +12,7 @@
 
 **Backend approved on 13 December 2026** — Use a [same-origin modular Express API](docs/backend-architecture.md), npm workspaces, Mongoose and MongoDB-backed sessions with email and Argon2id password authentication.
 
-**Next work** — Stage 4 release testing. Repeat the [linked flow](docs/foundation-walkthrough.md#check-part-10-in-a-browser) from a clean checkout, check access boundaries and log reproducible defects. Keep optional features in the backlog. Preserve the eight-day testing reserve. Request authorization before commits and pushes.
+**Next work** — The owner wants to expand the app beyond this baseline. Agree the next features and priorities before changing the competition scope. Stage 6 documentation remains planned. Prepare the final user guide for each role, document demo limits and recovery, and verify the setup steps against a clean copy of the reviewed source. Keep optional features in the backlog and preserve the eight-day testing reserve. Request authorization before commits, pushes or deployment.
 
 ## Eight-stage status
 
@@ -42,7 +42,7 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 | 2.2 | System boundaries, data flow, directory structure and deployment topology | Architecture approved. Local demo running. Atlas connectivity checked separately. |
 | 2.3 | MongoDB ownership, relationships, embedding, indexes and discovery | Designed. Identity, profile, gym, membership, workout, nutrition, weight and recruitment storage implemented. Later collections pending. |
 | 2.4 | Authentication, authorization and privacy | Architecture approved. Demo checks specified. Review real-user controls before a future public rollout. |
-| 2.5 | Role navigation, themes and accessibility | Current screens tested on desktop and mobile. Full accessibility review pending. |
+| 2.5 | Role navigation, themes and accessibility | Keyboard, theme, contrast and layout checks completed in local Chrome. Physical devices and screen readers unverified. |
 | 2.6 | API contracts, validation, error handling and transitions | 43 implemented routes including health probes. |
 | 2.7 | Tests, release, recovery and CI | Local tests running. Release rehearsal, recovery and CI pending. |
 | 2.8 | Acceptance criteria, estimates and dependencies | Ten-part estimate and six journeys documented. Revisit timing as work lands. |
@@ -66,14 +66,14 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 
 | Stage | Part | Status |
 | --- | --- | --- |
-| 4 · Test | API and database checks | 49 passing locally |
-| 4 | Browser checks | 21 passing locally |
-| 4 | Linked six-journey regression and final access checks | Linked rehearsal passed locally. Release regression and final access review pending |
-| 5 · Review | Code, privacy and interface checks during development | Ongoing |
-| 5 | Independent review, accessibility, fixes and retesting | Pending |
-| 6 · Document | Setup, file walkthrough, API and demo guide | Current for Parts 1–10 |
-| 6 | Final user guide, known limitations and clean setup verification | Pending |
-| 7 · Ship | GitHub source checkpoints | Stage 3 [source history](https://github.com/Vibush01/EasyFitz/commits/main/) and [checkpoint record](evidence/07-ship/README.md) |
+| 4 · Test | API and database checks | 54 passing after the login fix |
+| 4 | Browser checks | 28 passing in Chrome after the login fix |
+| 4 | Linked six-journey regression and final access checks | Passed locally with disposable data. Recheck on the final release candidate |
+| 5 · Review | Code, privacy and interface checks | [Complete for the local demo](evidence/05-review/README.md) |
+| 5 | Independent session and grant checks, accessibility, fixes and retesting | Separate Codex review pass complete. Four findings fixed and retested. No external assessment. |
+| 6 · Document | Setup, file walkthrough, API and demo guide | Current through Stage 5 |
+| 6 | Final user guide, known limitations and clean setup verification | Stage 3 checkout and first-use database download passed. Final user guide and release verification pending |
+| 7 · Ship | Source checkpoints | [Local Stage 4–5 checkpoint](evidence/07-ship/README.md#eft-038--local-review-checkpoint) and Stage 3 [source history](https://github.com/Vibush01/EasyFitz/commits/main/) and [checkpoint record](evidence/07-ship/README.md) |
 | 7 | Runnable release verification, demo rehearsal and submission | Pending |
 | 8 · Automate | Repeatable local build, tests and disposable demo setup | Available |
 | 8 | CI, failure handling and recorded automation run | Pending |

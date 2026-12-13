@@ -97,6 +97,34 @@ it('protects login and signup before authentication, rejects malformed JSON and 
   await other.post('login', csrf).send({}).expect(403)
 })
 
+it('checks the five public reads and session requirements for every write in the demo contract', async () => {
+  const gym = await db.models.Gym.findOne({ demoId: 'A' }).orFail()
+  const scope = '/owner/gyms/' + gym.id
+  const record = new Types.ObjectId().toString()
+  const { agent, csrf } = await browser()
+  for (const url of ['/health/live', '/health/ready', auth + 'csrf', base + '/gyms', base + '/gyms/' + gym.id]) {
+    await agent.get(url).expect(200).expect('Cache-Control', 'no-store')
+  }
+
+  const writes = [
+    ['post', '/auth/login'], ['post', '/auth/register'], ['post', '/auth/logout'],
+    ['patch', '/me/profile'], ['put', '/me/trainer'], ['post', '/gyms'],
+    ['patch', scope], ['post', scope + '/plans'], ['post', scope + '/reviews'],
+    ['post', '/admin/reviews/' + record + '/decision'], ['post', '/gyms/' + gym.id + '/memberships'],
+    ['post', scope + '/memberships/' + record + '/decision'], ['post', scope + '/memberships/' + record + '/payment'],
+    ['post', '/me/workouts'], ['post', '/me/weights'], ['post', '/me/meals'], ['put', '/me/nutrition/targets'],
+    ['post', scope + '/vacancies'], ['post', '/vacancies/' + record + '/applications'],
+    ['post', scope + '/applications/' + record + '/decision'],
+  ] as const
+  for (const [method, path] of writes) {
+    const send = () => agent[method](base + path).set('Origin', origin)
+    await send().send({}).expect(403).expect(errorCode('CSRF'))
+    // Login and registration can validate credentials before sign-in.
+    if (path === '/auth/login' || path === '/auth/register') continue
+    await send().set('X-CSRF-Token', csrf).send({}).expect(401).expect(errorCode('SIGN_IN_REQUIRED'))
+  }
+})
+
 it('registers only synthetic personal identities and normalizes email under concurrent requests', async () => {
   const { agent, post } = await browser()
   const body = { email: ' New@Example.test ', name: 'New Demo', password: randomBytes(18).toString('hex') }

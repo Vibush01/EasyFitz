@@ -1,6 +1,6 @@
 # Backlog and decision queue
 
-The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. Stage 3 is complete. Keep the [frozen demo scope](docs/product/mvp-scope.md#stage-3-freeze) stable during Stage 4. Record reproducible defects with the affected journey, role, steps, expected and actual behaviour, and retest result. Continue with the [development plan](PLANS.md).
+The [108-entry register](docs/product/requirements.md) preserves product intent. The [approved scope](docs/product/mvp-scope.md) governs priority. [Stage 4 testing](evidence/04-test/README.md#eft-034--stage-4-release-tests) and the [Stage 5 local review](evidence/05-review/README.md) passed after fixes. Keep the [frozen demo scope](docs/product/mvp-scope.md#stage-3-freeze) stable. Carry the session refresh behavior, local-only data and testing limits into the Stage 6 guide. See the [development plan](PLANS.md).
 
 ## Decisions to resolve
 

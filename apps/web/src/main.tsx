@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router'
 import { Icon } from './app/Icon'
 import { Connection } from './app/Connection'
-import { readIdentity, type Identity, type Session } from './features/auth/client'
+import { watchIdentity, type Identity, type Session } from './features/auth/client'
 import '@fontsource/anton/latin-400.css'
 import './styles.css'
 
@@ -46,23 +46,12 @@ function Home({ user }: { user?: Identity }) {
 
 function App() {
   const { pathname } = useLocation()
+  const [demo, setDemo] = useState<boolean>()
   const [user, setUser] = useState<Session>()
   useEffect(() => {
-    const controller = new AbortController()
-    const { signal } = controller
     setUser(undefined)
     if (pathname.startsWith('/account/')) return
-    function check() {
-      readIdentity(undefined, signal).then(result => {
-        if (!signal.aborted) setUser(result)
-      }).catch(() => { if (!signal.aborted) setUser(undefined) })
-    }
-    check()
-    window.addEventListener('focus', check)
-    return () => {
-      controller.abort()
-      window.removeEventListener('focus', check)
-    }
+    return watchIdentity(undefined, setUser, () => setUser(undefined))
   }, [pathname])
   const [light, setLight] = useState(() => {
     try { return localStorage.getItem('theme') === 'light' } catch { return false }
@@ -73,6 +62,13 @@ function App() {
     try { localStorage.setItem('theme', theme) } catch { /* Session-only preference */ }
   }, [light])
   useLayoutEffect(() => {
+    if (!pathname.startsWith('/account/')) {
+      const role = roles.find(item => pathname === '/workspaces/' + item.id)
+      const page = pathname === '/' ? 'Home' : pathname === '/register' ? 'Create account' :
+        pathname === '/login' ? 'Sign in' : pathname === '/gyms' ? 'Find a gym' :
+        pathname.startsWith('/gyms/') ? 'Gym details' : role ? role.name + ' sign in' : 'Page not found'
+      document.title = page + ' · EasyFitTrack'
+    }
     document.querySelector('main')?.focus()
     window.scrollTo(0, 0)
   }, [pathname])
@@ -85,7 +81,7 @@ function App() {
           EasyFit<span>Track</span>
         </Link>
         <div className="flex items-center gap-4">
-          <span className="demo">Demo</span>
+          <span className="demo">{demo === undefined ? 'Local' : demo ? 'Demo' : 'External'}</span>
           {!pathname.startsWith('/account/') && (user ?
             <Link className="signin" to={'/account/' + user.views[0]}>Account</Link> :
             <Link className="signin" to="/login">Sign in</Link>)}
@@ -98,9 +94,9 @@ function App() {
       <main tabIndex={-1} className="grow outline-none">
         <Routes>
           <Route path="/" element={<Home user={user}/>}/>
-          <Route path="/workspaces/:roleId" element={<AccountForm key={pathname}/>}/>
-          <Route path="/login" element={<AccountForm key="login"/>}/>
-          <Route path="/register" element={<AccountForm key="register" register/>}/>
+          <Route path="/workspaces/:roleId" element={<AccountForm demo={demo} key={pathname}/>}/>
+          <Route path="/login" element={<AccountForm demo={demo} key="login"/>}/>
+          <Route path="/register" element={<AccountForm demo={demo} key="register" register/>}/>
           <Route path="/account/:view" element={<Workspace key={pathname}/>}/>
           <Route path="/gyms" element={<Directory user={user}/>}/>
           <Route path="/gyms/:id" element={<PublicGym key={pathname} user={user}/>}/>
@@ -108,7 +104,7 @@ function App() {
         </Routes>
       </main>
       <footer className="flex items-center justify-between flex-wrap gap-3">
-        <Connection/>
+        <Connection onDemo={setDemo}/>
         <span>EasyFitTrack &copy; 2026</span>
       </footer>
     </div>

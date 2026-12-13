@@ -34,7 +34,7 @@ async function connect() {
   }
 }
 
-const app = createApp(async () => database ? database.ready() : false, webRoot, () => routes?.api)
+const app = createApp(async () => database ? database.ready() : false, webRoot, () => routes?.api, mode === 'demo')
 const server = app.listen(port, '127.0.0.1', () => {
   console.log('EasyFitTrack listening on http://127.0.0.1:' + port)
   startup = connect()

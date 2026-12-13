@@ -1,5 +1,25 @@
 # Change log
 
+## 2026-12-13 · Demo login guidance
+
+- Show sample sign-ins only when the API confirms demo provisioning. Explain how to open the demo from an external server.
+
+## 2026-12-13 · Stage 5 local review
+
+- Cleared private screens on sign-in and sign-out signals from other windows. Rechecked the current session before displaying new account data.
+- Added keyboard navigation to dashboard content, page titles and focus for opened forms. Corrected a misplaced trainer icon on phones and improved field contrast in both themes.
+- Tested the last gym grant across two live sessions. Recorded [findings, retests and limits](evidence/05-review/README.md).
+
+## 2026-12-13 · Development port conflicts
+
+- The combined launcher now selects available frontend and API ports when another server is running. The proxy and session origin follow the selected ports.
+
+## 2026-12-13 · Stage 4 local testing
+
+- Verified installation from the Stage 3 checkout, including a first-use MongoDB download. Exercised all six linked journeys and added session checks across the API.
+- Rejected mismatched session headers on protected reads. Prevented delayed identity responses from restoring an older account after a tab switch.
+- Cleared the owner workspace when branch access changed. An owner whose selected gym is unavailable can choose another authorized gym.
+
 ## 2026-12-13 · Stage 3, Part 10
 
 - Connected J1–J6 in one browser rehearsal with a fresh member, owner and gym, an independent reviewer and an unrelated gym owner.

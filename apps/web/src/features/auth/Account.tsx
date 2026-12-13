@@ -1,5 +1,5 @@
 import { TrainerJobs } from '../recruitment/Recruitment'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { AdminPanel, OwnerPanel, RegisterGym } from '../gyms/Business'
 import { Memberships } from '../memberships/Memberships'
@@ -8,22 +8,25 @@ import { Progress } from '../nutrition/Progress'
 import { Workouts } from '../workouts/Workouts'
 import { ProfilePanel } from '../profiles/ProfilePanel'
 import { Icon } from '../../app/Icon'
-import { ApiError, messageFor, readIdentity, signOut, submit, type Session } from './client'
+import { ApiError, messageFor, watchIdentity, signOut, submit, type Session } from './client'
 import { roles } from './roles'
 
-export function AccountForm({ register = false }: { register?: boolean }) {
+export function AccountForm({ register = false, demo }: { register?: boolean, demo?: boolean }) {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [start, setStart] = useState(params.get('start') ?? 'member')
   const { roleId } = useParams()
   const role = roles.find(item => item.id === roleId)
-  const [email, setEmail] = useState(role ? role.id + '1@easyfit.test' : '')
+  const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
   const [created, setCreated] = useState(false)
   const [error, setError] = useState('')
   const password = useRef<HTMLInputElement>(null)
   const [visible, setVisible] = useState(false)
   const signup = register && !created
+  useLayoutEffect(() => {
+    if (created) password.current?.focus()
+  }, [created])
 
   function selectEmail(id: string) {
     setEmail(id)
@@ -75,20 +78,24 @@ export function AccountForm({ register = false }: { register?: boolean }) {
         {role ? <>
           <span className="symbol"><Icon name={role.id} size={27}/></span>
           <h1>{role.name} <span>sign in</span></h1>
-          <p>Choose a demo email to fill the form. Use its password from your private login sheet.</p>
-          <ul className="roster">
+          <p>{!demo ? 'Use an account registered on this server.' :
+            'Choose a demo email and use the matching password from your private login sheet.'}</p>
+          {demo && <ul className="roster">
             {Array.from({ length: role.count }, (_, i) => role.id + (i + 1) + '@easyfit.test').map(id =>
               <li key={id}><button type="button" aria-pressed={email === id}
                 disabled={busy} onClick={() => selectEmail(id)}>
                 <strong>{id}</strong><Icon name="arrow" size={16}/>
               </button></li>)}
-          </ul>
+          </ul>}
         </> : <>
           <span className="symbol"><Icon name="member" size={27}/></span>
           <h1>{signup ? <>Create <span>account</span></> : <>Welcome <span>back</span></>}</h1>
-          <p>{signup ? 'Start with a personal account. Use fictional details and a unique demo password. New accounts disappear when the demo server restarts.' :
-            'Sign in with your demo email. You can also choose a sample account from the workspace cards.'}</p>
+          <p>{signup ? 'Use fictional details and a unique password.' :
+            'Sign in with an account registered on this server.'}</p>
         </>}
+        {demo === false && <p>Demo accounts are unavailable here. Run <code>npm run dev:demo</code> and open its Local URL to use the private login sheet.</p>}
+        {demo === undefined && <p>Demo logins require the Local URL from <code>npm run dev:demo</code>.</p>}
+        {demo && signup && <p>New accounts disappear when the demo server restarts.</p>}
       </div>
       <form onSubmit={send} className="auth-form">
         <h2>{signup ? 'Personal details' : 'Sign in'}</h2>
@@ -132,6 +139,23 @@ export function Missing() {
   return <section className="account-page"><h1>Page not found</h1><Link to="/">All workspaces</Link></section>
 }
 
+function sectionName(view: string | undefined, params: URLSearchParams) {
+  const tab = params.get('tab')
+  const setup = params.get('setup')
+  if (view === 'admin') return 'Review queue'
+  if (setup === 'gym') return 'Register a gym'
+  if (view === 'owner') {
+    if (tab === 'memberships') return 'Memberships'
+    return tab === 'hiring' ? 'Hiring' : 'Gym details'
+  }
+  if (tab === 'jobs' && view === 'trainer') return 'Trainer jobs'
+  if (tab === 'memberships') return 'My memberships'
+  if (tab === 'nutrition') return 'My nutrition'
+  if (tab === 'progress') return 'Weight history'
+  if (tab === 'workouts') return 'My workouts'
+  return setup === 'trainer' && view === 'member' ? 'Create trainer profile' : 'Profile'
+}
+
 export function Workspace() {
   const { view } = useParams()
   const [params] = useSearchParams()
@@ -147,28 +171,27 @@ export function Workspace() {
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
   const [busy, setBusy] = useState(false)
+  const content = useRef<HTMLElement>(null)
+  const section = sectionName(view, params)
+
+  // Query-only navigation replaces the focused link without changing the page route.
+  const previous = useRef(section)
+  useLayoutEffect(() => {
+    document.title = role ? section + ' · ' + role.name + ' · EasyFitTrack' : 'Page not found · EasyFitTrack'
+    if (previous.current !== section) content.current?.focus()
+    previous.current = section
+  }, [role, section])
 
   useEffect(() => {
     if (!role) return
-    const controller = new AbortController()
-    const signal = controller.signal
-    async function load() {
-      try {
-        const current = await readIdentity(view, signal)
-        if (!signal.aborted) { setUser(current); setError('') }
-      } catch (err) {
-        if (signal.aborted) return
-        setUser(undefined)
-        if (err instanceof ApiError && err.status === 401) navigate('/login', { replace: true })
-        else setError(messageFor(err))
-      }
-    }
-    void load()
-    window.addEventListener('focus', load)
-    return () => {
-      controller.abort()
-      window.removeEventListener('focus', load)
-    }
+    return watchIdentity(view, current => {
+      setUser(current)
+      setError('')
+    }, err => {
+      setUser(undefined)
+      if (err instanceof ApiError && err.status === 401) navigate('/login', { replace: true })
+      else setError(messageFor(err))
+    })
   }, [role, view, navigate, retry])
 
   async function logout() {
@@ -188,6 +211,7 @@ export function Workspace() {
   if (!role) return <Missing/>
   const personal = role.id === 'member' || role.id === 'trainer'
   return <section className="account-page dashboard">
+    {user && <button className="skip" onClick={() => content.current?.focus()}>Skip to {section}</button>}
     <Link to="/" className="back"><Icon name="back" size={18}/> All workspaces</Link>
     {error && <p role="alert">{error} <button className="retry" onClick={() => setRetry(retry + 1)}>Retry</button></p>}
     {user ? <div className="profile-grid">
@@ -196,7 +220,7 @@ export function Workspace() {
         <h1>{role.name} <span>workspace</span></h1>
         <p>{role.detail}</p>
       </div>
-      <div className="auth-form account-nav">
+      <nav className="auth-form account-nav" aria-label="Account">
         <p>Signed in as</p>
         <h2>{user.name}</h2>
         {user.views.map(id => <Link key={id} to={'/account/' + id}
@@ -214,16 +238,18 @@ export function Workspace() {
         {personal && !registering && !user.views.includes('owner') &&
           <Link className="account-view" to={'/account/' + view + '?setup=gym'}>Register a gym <Icon name="arrow" size={18}/></Link>}
         <button className="primary" onClick={logout} disabled={busy}>{busy ? 'Signing out…' : 'Sign out'}</button>
-      </div>
-      {registering && <RegisterGym key={user.id} user={user}/>}
-      {view === 'owner' && !registering && <OwnerPanel key={user.id} user={user}/>}
-      {view === 'admin' && <AdminPanel key={user.id} user={user}/>}
-      {personal && !registering && history && <div className="profile-panel business"><Memberships key={user.id} user={user}/></div>}
-      {personal && !registering && workouts && <Workouts key={user.id} user={user}/>}
-      {personal && !registering && nutrition && <Nutrition key={user.id} user={user}/>}
-      {personal && !registering && progress && <Progress key={user.id} user={user}/>}
-      {jobs && !registering && <TrainerJobs key={user.id} user={user}/>}
-      {personal && !registering && !jobs && !nutrition && !progress && !workouts && !history && <ProfilePanel key={user.id} user={user} trainer={role.id === 'trainer'}/>}
-    </div> : !error && <p>Checking access…</p>}
+      </nav>
+      <section className="profile-panel" key={user.id} ref={content} aria-label={section} tabIndex={-1}>
+        {registering && <RegisterGym user={user}/>}
+        {view === 'owner' && !registering && <OwnerPanel key={user.gymIds.toSorted().join(':')} user={user}/>}
+        {view === 'admin' && <AdminPanel user={user}/>}
+        {personal && !registering && history && <div className="business"><Memberships user={user}/></div>}
+        {personal && !registering && workouts && <Workouts user={user}/>}
+        {personal && !registering && nutrition && <Nutrition user={user}/>}
+        {personal && !registering && progress && <Progress user={user}/>}
+        {jobs && !registering && <TrainerJobs user={user}/>}
+        {personal && !registering && !jobs && !nutrition && !progress && !workouts && !history && <ProfilePanel user={user} trainer={role.id === 'trainer'}/>}
+      </section>
+    </div> : !error && <p role="status">Checking access…</p>}
   </section>
 }

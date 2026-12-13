@@ -66,12 +66,12 @@ export function Progress({ user }: { user: Session }) {
     setSaved(done)
     setEditing(false)
   }
-  return <section className="profile-panel profile-card tracking">
+  return <section className="profile-card tracking">
     <span className="eyebrow">Personal progress</span>
     {editing ? <LogForm path="me/weights" user={user} close={close} submit="Save weight"
       payload={data => ({ kg: Number(data.get('kg')), measuredAt: data.get('when') + ':00+05:30' })}>
       <h2>Log weight</h2>
-      <label>Weight (kg)<input type="number" name="kg" step="any" min="0" required/></label>
+      <label>Weight (kg)<input autoFocus type="number" name="kg" step="any" min="0" required/></label>
       <label>Measured at (IST)<input name="when" type="datetime-local" max={indiaMinute()} defaultValue={indiaMinute()} required/></label>
     </LogForm> : <>
       <div className="log-line"><h2>Weight history</h2><button className="primary" onClick={() => setEditing(true)}>+ Log weight</button></div>

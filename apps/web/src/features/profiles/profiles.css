@@ -19,6 +19,7 @@
 }
 .profile-grid .account-nav .primary:hover { color: var(--text); }
 .profile-panel { grid-area: 1 / 2 / 3 / 3; min-width: 0; }
+.profile-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 22px; }
 .profile-card, .add-coach {
   background: var(--card);
   border: 1px solid var(--line);
@@ -85,7 +86,7 @@
   min-width: 0;
   min-height: 48px;
   border-radius: 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   color: var(--text);
   background: var(--page);
   margin-top: 8px;

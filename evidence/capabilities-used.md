@@ -28,3 +28,8 @@
 | EFT-031 | TypeScript, React, MongoDB, Supertest, Chrome and Git | Tested publication boundaries, competing writes and dashboard handoffs. Saved the Part 8 work locally. |
 | EFT-032 | Playwright browser contexts, TypeScript, Vitest and MongoDB | Rehearsed connected roles, repeated provisioning, verified reset, tested expiration and checked browser test types. |
 | EFT-033 | Git and local file checks | Reviewed Stage 3 changes, ignored files, local documentation links and source history. |
+| EFT-034 | Git, npm, TypeScript, Vitest, MongoDB, Supertest and Playwright | Verified an isolated install, reproduced three access defects and retested the fixes with synthetic data. |
+| EFT-035 | Local process inspection, Vite and Chrome | Verified parallel startup and session origin checks with the default ports occupied. |
+| EFT-036 | Code inspection, TypeScript, Supertest, MongoDB and Playwright | Examined authorization, reproduced shared-window and keyboard issues, measured contrast and reviewed responsive layouts. |
+| EFT-037 | Local process checks, Supertest and Playwright | Verified member login and separated demo account guidance from external mode. |
+| EFT-038 | Git and local file checks | Reviewed pending files, screenshots, evidence links and private file exclusions. |
