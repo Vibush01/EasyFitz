@@ -1,5 +1,5 @@
 import { Hiring } from '../recruitment/Recruitment'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams, useParams } from 'react-router'
 import type { Gym, Listing, MembershipView, Review, ReviewSummary } from '@easyfittrack/profiles/gyms'
 import type { Session } from '../auth/client'
@@ -21,7 +21,10 @@ function DetailsFields({ gym }: { gym?: Gym }) {
 
 export function RegisterGym({ user }: { user: Session }) {
   const navigate = useNavigate()
-  const back = user.views.includes('owner') ? '/account/owner' : '/account/member'
+  const [params] = useSearchParams()
+  const gym = params.get('gym')
+  const back = user.views.includes('owner') ?
+    '/account/owner' + (gym ? '?' + new URLSearchParams({ gym }) : '') : '/account/member'
   return <div className="profile-card business">
     <span className="eyebrow">New workspace</span>
     <h2>Register a gym</h2>
@@ -141,8 +144,19 @@ export function OwnerPanel({ user }: { user: Session }) {
   const [version, setVersion] = useState(0)
   const refresh = () => setVersion(v => v + 1)
   const { value: gyms, error } = useResource<GymSummary[]>('owner/gyms', user, version, true)
+  const requested = params.get('gym')
+  const first = gyms?.[0]?.id
+  useEffect(() => {
+    if (requested === null && first) {
+      setParams(current => {
+        const next = new URLSearchParams(current)
+        next.set('gym', first)
+        return next
+      }, { replace: true, preventScrollReset: true })
+    }
+  }, [first, requested, setParams])
   if (!gyms) return <Loading error={error} retry={refresh}/>
-  const id = params.get('gym') ?? gyms[0]?.id
+  const id = requested ?? first
   const selected = gyms.find(gym => gym.id === id)
   const managing = params.get('tab') === 'memberships'
   const hiring = params.get('tab') === 'hiring'
@@ -152,15 +166,9 @@ export function OwnerPanel({ user }: { user: Session }) {
         {!gyms.some(g => g.id === id) && <option disabled value={id ?? ''}>Choose a gym</option>}
         {gyms.map(gym => <option key={gym.id} value={gym.id}>{gym.name} · {gym.area}</option>)}
       </select></label>
-      <Link to="/account/owner?setup=gym">+ Register gym</Link>
       <button onClick={refresh} aria-label="Refresh gyms"><Icon name="refresh" size={19}/></button>
     </div>
     {selected ? <>
-      <nav className="gym-tabs" aria-label="Gym management">
-        <Link aria-current={!managing && !hiring ? 'page' : undefined} to={'?gym=' + id}>Gym details</Link>
-        <Link aria-current={managing ? 'page' : undefined} to={'?gym=' + id + '&tab=memberships'}>Memberships</Link>
-        <Link aria-current={hiring ? 'page' : undefined} to={'?gym=' + id + '&tab=hiring'}>Hiring</Link>
-      </nav>
       {hiring ? (selected.publishedRevision ? <Hiring key={selected.id} user={user} gymId={selected.id}/> :
         <div className="profile-card"><h2>Hiring</h2><p>Verify this gym before posting vacancies or reviewing applicants.</p></div>) :
         managing ? <Memberships key={selected.id} user={user} gym={selected}/> :

@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**14 December 2026 · IP-01.1–1.3 implemented locally** — The public landing page, shared desktop sidebar and mobile drawer are available for the synthetic demo. [IP-01](docs/landing-dashboard-plan.md) lists scope and acceptance checks. [EFT-040](evidence/development-log.md#eft-040--landing-page-and-shared-navigation) records the implementation. The next UI part is 1.4, the member dashboard overview. Product feature additions remain in IP-02.
+
 **13 December 2026 · Stage 5 local review complete for the synthetic competition demo.** The [Stage 5 record](evidence/05-review/README.md) covers four fixes. After the [demo login update](evidence/development-log.md#eft-037--demo-login), 54 API tests and 28 Chrome tests passed, including all six journeys. The [API contract](docs/api-contract.md) covers 43 routes. [Build scope is frozen](docs/product/mvp-scope.md#stage-3-freeze). See the [eight-stage status](#eight-stage-status).
 
 **Free services only** — The owner confirmed this constraint for all development, testing, deployment and integrations on 13 December 2026. Prefer the free local demo. Verify any hosted option has no billable overages before use.
@@ -12,7 +14,7 @@
 
 **Backend approved on 13 December 2026** — Use a [same-origin modular Express API](docs/backend-architecture.md), npm workspaces, Mongoose and MongoDB-backed sessions with email and Argon2id password authentication.
 
-**Next work** — The owner wants to expand the app beyond this baseline. Agree the next features and priorities before changing the competition scope. Stage 6 documentation remains planned. Prepare the final user guide for each role, document demo limits and recovery, and verify the setup steps against a clean copy of the reviewed source. Keep optional features in the backlog and preserve the eight-day testing reserve. Request authorization before commits, pushes or deployment.
+**Competition follow-up** — Stage 6 documentation remains planned. Prepare the final user guide for each role, document demo limits and recovery, and verify the setup steps against a clean copy of the reviewed source. Keep optional features in the backlog and preserve the eight-day testing reserve. Request authorization before commits, pushes or deployment.
 
 ## Eight-stage status
 

@@ -36,5 +36,8 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-036 | Review | [Stage 5 report](05-review/README.md), [keyboard focus](05-review/EFT-036-keyboard.png), [trainer button](05-review/EFT-036-mobile.png) | Session privacy, owner grants, accessibility, mobile layout and retests |
 | EFT-037 | Test and fix | [Login mode diagnosis](development-log.md#eft-037--demo-login) | Distinguish external and disposable accounts |
 | EFT-038 | Ship | [Local Stage 4–5 checkpoint](07-ship/README.md#eft-038--local-review-checkpoint) | Reviewed baseline before further feature work |
+| EFT-039 | Plan | [Landing page and dashboard plan](../docs/landing-dashboard-plan.md) · [Change record](../BACKLOG.md#cr-001--landing-page-and-dashboard-navigation) | Public role selection, accessible navigation and staged delivery |
+| EFT-040 | Build and test | [Landing page and shared navigation](development-log.md#eft-040--landing-page-and-shared-navigation) | Three public role paths, desktop sidebar and keyboard-accessible mobile drawer |
+| EFT-041 | Ship | [UI source checkpoint](07-ship/README.md#eft-041--landing-page-and-sidebar-checkpoint) | IP-01.1–1.3 source and evidence |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

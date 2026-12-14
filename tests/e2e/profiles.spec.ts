@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { button, coachProfile, register } from './steps.js'
+import { openWorkspaceLink, button, coachProfile, register } from './steps.js'
 
 test('home onboarding, multiple goals, editable discovery preferences and trainer switching', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 940 })
@@ -43,7 +43,7 @@ test('home onboarding, multiple goals, editable discovery preferences and traine
   await page.screenshot({ path: 'test-results/distance.png', fullPage: true })
   await button(page, 'Save fitness profile').click()
   await expect(page.getByText('North Park · 8 km')).toBeVisible()
-  await page.getByRole('link', { name: 'Find gyms' }).click()
+  await openWorkspaceLink(page, 'Find gyms')
   await expect(page.getByLabel('Area', { exact: true })).toHaveValue('')
   await button(page, 'Use saved area').click()
   await expect(page).toHaveURL('/gyms?area=North+Park')
@@ -64,7 +64,7 @@ test('home onboarding, multiple goals, editable discovery preferences and traine
   await page.getByLabel('Years of coaching experience').fill('2')
   await button(page, 'Save trainer profile').click()
   await expect(page.getByText('2 years')).toBeVisible()
-  await page.getByRole('link', { name: 'Member', exact: true }).click()
+  await openWorkspaceLink(page, 'Member')
   await expect(page.getByRole('heading', { name: 'Gain muscle' })).toBeVisible()
   await expect(page.getByText('North Park · 12 km')).toBeVisible()
   await button(page, 'Edit fitness profile').click()
@@ -76,7 +76,7 @@ test('home onboarding, multiple goals, editable discovery preferences and traine
   await page.reload()
   await expect(page.getByText('No gym needed')).toBeVisible()
   await expect(page.getByText(/North Park/)).toHaveCount(0)
-  await page.getByRole('link', { name: 'Trainer', exact: true }).click()
+  await openWorkspaceLink(page, 'Trainer')
   await expect(page.getByText('2 years')).toBeVisible()
 })
 
@@ -87,7 +87,7 @@ test('coach-first sign-up offers a personal profile under the same login', async
   await expect(page.getByText('Interested', { exact: true })).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: 'test-results/trainer.png', fullPage: true })
-  await page.getByRole('link', { name: 'Member', exact: true }).click()
+  await openWorkspaceLink(page, 'Member')
   await expect(page.getByRole('heading', { name: 'What are your goals?' })).toBeVisible()
 })
 
@@ -115,7 +115,7 @@ test('trainer logs mixed sets without a gym and sees the private history as a me
   await register(page, 'trainer')
   await coachProfile(page)
   await expect(page).toHaveURL('/account/trainer')
-  await page.getByRole('link', { name: 'My workouts' }).click()
+  await openWorkspaceLink(page, 'My workouts')
   await expect(page.getByText('Log your first workout')).toBeVisible()
   await button(page, '+ Log workout').click()
   const search = page.getByRole('searchbox', { name: 'Exercise library' })
@@ -142,8 +142,8 @@ test('trainer logs mixed sets without a gym and sees the private history as a me
   await page.screenshot({ path: 'test-results/workout.png', fullPage: true })
   await button(page, 'Save workout').click()
   await expect(page.getByText('Workout saved')).toBeVisible()
-  await page.getByRole('link', { name: 'Member', exact: true }).click()
-  await page.getByRole('link', { name: 'My workouts' }).click()
+  await openWorkspaceLink(page, 'Member')
+  await openWorkspaceLink(page, 'My workouts')
   await page.setViewportSize({ width: 375, height: 812 })
   await button(page, 'Switch to light mode').click()
   await page.reload()
@@ -158,7 +158,7 @@ test('trainer logs mixed sets without a gym and sees the private history as a me
 test('mobile workout editor keeps a failed save for retry and cancellation discards only the draft', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await register(page)
-  await page.getByRole('link', { name: 'My workouts' }).click()
+  await openWorkspaceLink(page, 'My workouts')
   await button(page, '+ Log workout').click()
   const search = page.getByRole('searchbox')
   await search.fill('pushup')
@@ -191,7 +191,7 @@ test('mobile workout editor keeps a failed save for retry and cancellation disca
 test('nutrition targets and food persist across member and trainer views, including a lost response', async ({ page }) => {
   await register(page, 'trainer')
   await coachProfile(page)
-  await page.getByRole('link', { name: 'My nutrition' }).click()
+  await openWorkspaceLink(page, 'My nutrition')
   await button(page, 'Set targets').click()
   for (const [name, value] of [['Calories (kcal)', '2100'], ['Protein (g)', '110'], ['Carbs (g)', '245'], ['Fat (g)', '75']] as const) {
     await page.getByLabel(name).fill(value)
@@ -221,8 +221,8 @@ test('nutrition targets and food persist across member and trainer views, includ
   await page.getByRole('combobox', { name: 'Meal', exact: true }).selectOption('Lunch')
   await button(page, 'Save food').click()
   await expect(page.getByRole('article')).toHaveCount(2)
-  await page.getByRole('link', { name: 'Member', exact: true }).click()
-  await page.getByRole('link', { name: 'My nutrition' }).click()
+  await openWorkspaceLink(page, 'Member')
+  await openWorkspaceLink(page, 'My nutrition')
   await page.reload()
   await expect(page.getByText(/No food logged/)).toBeVisible()
   await page.getByLabel('Log date (IST)').fill('2026-10-02')
@@ -245,7 +245,7 @@ test('mobile weight chart and accessible history survive a refresh and handle ba
   await register(page)
   await page.setViewportSize({ width: 375, height: 812 })
   await button(page, 'Switch to light mode').click()
-  await page.getByRole('link', { name: 'Weight history' }).click()
+  await openWorkspaceLink(page, 'Weight history')
   await expect(page.getByText(/Add your first measurement/)).toBeVisible()
   for (const [when, kg] of [['01', '68.2'], ['07', '68.5'], ['04', '68.6'], ['09', '68.9']] as const) {
     await button(page, '+ Log weight').click()

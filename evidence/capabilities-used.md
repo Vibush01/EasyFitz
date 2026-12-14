@@ -33,3 +33,5 @@
 | EFT-036 | Code inspection, TypeScript, Supertest, MongoDB and Playwright | Examined authorization, reproduced shared-window and keyboard issues, measured contrast and reviewed responsive layouts. |
 | EFT-037 | Local process checks, Supertest and Playwright | Verified member login and separated demo account guidance from external mode. |
 | EFT-038 | Git and local file checks | Reviewed pending files, screenshots, evidence links and private file exclusions. |
+| EFT-039 | Visual reference review and local source inspection | Compared four dashboard references with current routes, role grants, styles and browser coverage. Documented a proposed implementation sequence. |
+| EFT-040 | React, React Router, TypeScript, CSS Grid, native dialog and Playwright | Built role-based navigation and checked sign-in, branch selection, responsive layout and keyboard focus. |

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { button, signIn } from './steps.js'
+import { button, openWorkspaceLink, openWorkspaceMenu, signIn } from './steps.js'
 
 test.use({ viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' })
 
@@ -41,7 +41,6 @@ async function checkPage(page: Page) {
 
 test('keyboard registration controls have visible focus and readable fields in both themes', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.workspace').first()).toHaveCSS('transition-duration', '0s')
   await page.goto('/register')
   await expect(page).toHaveTitle(/Create account/)
   for (const theme of ['dark', 'light']) {
@@ -83,6 +82,34 @@ test('member can skip navigation, reach logging by keyboard and sign out in anot
     const button = el.getBoundingClientRect()
     return icon.top >= button.top && icon.bottom <= button.bottom && icon.left >= button.left && icon.right <= button.right
   })).toBe(true)
+  await page.setViewportSize({ width: 375, height: 812 })
+  const menu = button(page, 'Menu')
+  const drawer = page.getByRole('dialog')
+  await menu.press('Enter')
+  await expect(drawer).toBeVisible()
+  await expect(button(page, 'Close menu')).toBeFocused()
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Shift+Tab')
+  expect(await page.evaluate(() => !!document.activeElement?.closest('dialog'))).toBe(true)
+  await page.keyboard.press('Escape')
+  await expect(drawer).toBeHidden()
+  await expect(menu).toBeFocused()
+  await menu.click()
+  await page.mouse.click(370, 400)
+  await expect(drawer).toBeHidden()
+  await menu.click()
+  await drawer.getByRole('link', { name: 'My nutrition' }).press('Enter')
+  await expect(drawer).toBeHidden()
+  await expect(page.getByRole('region', { name: 'My nutrition' })).toBeFocused()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  await menu.click()
+  await page.setViewportSize({ width: 1024, height: 812 })
+  await expect(drawer).toBeHidden()
+  await expect(page.getByRole('complementary').getByRole('link', { name: 'My nutrition' })).toBeVisible()
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto('/account/member')
+  await expect(create).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(button(page, 'Skip to Profile')).toBeFocused()
   await page.keyboard.press('Enter')
@@ -92,13 +119,13 @@ test('member can skip navigation, reach logging by keyboard and sign out in anot
   await page.keyboard.press('Tab')
   await expect(create).toBeFocused()
   await create.screenshot({ path: 'test-results/review-mobile.png' })
-  await page.getByRole('link', { name: 'My workouts' }).press('Enter')
+  await openWorkspaceLink(page, 'My workouts', true)
   await button(page, '+ Log workout').press('Enter')
   await expect(page.getByLabel('Exercise library')).toBeFocused()
   await expect(page.getByRole('button', { name: /^Add / }).first()).toBeVisible()
   await checkPage(page)
   await button(page, 'Cancel').press('Enter')
-  await page.getByRole('link', { name: 'My nutrition' }).press('Enter')
+  await openWorkspaceLink(page, 'My nutrition', true)
   await expect(page.getByRole('region', { name: 'My nutrition' })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(page.getByLabel('Log date (IST)')).toBeFocused()
@@ -106,7 +133,7 @@ test('member can skip navigation, reach logging by keyboard and sign out in anot
   await button(page, '+ Add food').press('Enter')
   await expect(page.getByLabel('Search foods')).toBeFocused()
   await button(page, 'Cancel').press('Enter')
-  await page.getByRole('link', { name: 'Weight history' }).press('Enter')
+  await openWorkspaceLink(page, 'Weight history', true)
   await expect(page).toHaveTitle(/Weight history/)
   await page.keyboard.press('Tab')
   await expect(button(page, '+ Log weight')).toBeFocused()
@@ -116,12 +143,13 @@ test('member can skip navigation, reach logging by keyboard and sign out in anot
   await checkPage(page)
   const other = await context.newPage()
   await other.goto('/account/member')
-  await expect(button(other, 'Sign out')).toBeVisible()
+  await expect(button(other, 'Menu')).toBeVisible()
   // Hold the identity check so old health fields must disappear before the API replies.
   let resume!: () => void
   const gate = new Promise<void>(resolve => { resume = resolve })
   await page.route('**/auth/workspaces/member', async route => { await gate; await route.continue() })
   try {
+    await openWorkspaceMenu(other)
     await button(other, 'Sign out').click()
     await expect(other).toHaveURL('/')
     await expect(field).toHaveCount(0)

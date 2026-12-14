@@ -49,7 +49,7 @@ test('J1–J6 connect home training, a new verified gym, full payment and a trai
       await page.getByRole('button', { name: /Banana, raw/ }).click()
       await click(page, 'Save food')
       await expect(page.getByRole('article')).toContainText('105.02 kcal')
-      await link(page, 'Back to profile')
+      await link(page, 'Profile')
       await expect(page.getByText('No gym needed')).toBeVisible()
     })
     await test.step('J2 · Register a gym, add a plan and keep hiring and discovery closed until review', async () => {
@@ -123,7 +123,7 @@ test('J1–J6 connect home training, a new verified gym, full payment and a trai
       await owner.getByLabel('Job description').fill('Lead beginner running groups on the indoor track.')
       await click(owner, 'Publish vacancy')
       await expect(owner.getByText('Vacancy published')).toBeVisible()
-      await link(page, 'Back to profile')
+      await link(page, 'Profile')
       await page.getByRole('button', { name: /Create trainer profile/ }).click()
       await coachProfile(page)
       await link(page, 'Trainer jobs')

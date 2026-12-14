@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-14 · Landing page and dashboard navigation
+
+- Added public entry points for members, trainers and gym owners. Reviewers use existing private sign-in.
+- Added role-based navigation in a 30/70 desktop layout and a mobile drawer. Existing role tools keep their routes and the selected gym stays in the owner URL.
+
 ## 2026-12-13 · Demo login guidance
 
 - Show sample sign-ins only when the API confirms demo provisioning. Explain how to open the demo from an external server.

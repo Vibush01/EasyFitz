@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { testAccounts } from './steps.js'
+import { openWorkspaceMenu, testAccounts } from './steps.js'
 import { randomBytes } from 'node:crypto'
 
 test('all 15 isolated demo accounts sign in through the form and sign out', async ({ page }) => {
@@ -8,7 +8,8 @@ test('all 15 isolated demo accounts sign in through the form and sign out', asyn
   expect(accounts.length).toBe(15)
   await page.goto('/')
   for (const { role, name, email, password } of accounts) {
-    await page.locator('a[href="/workspaces/' + role + '"]').click()
+    if (role === 'admin') await page.goto('/workspaces/admin')
+    else await page.locator('a[href="/workspaces/' + role + '"]').click()
     await page.getByRole('button', { name: email, exact: true }).click()
     await expect(page.getByLabel('Email')).toHaveValue(email)
     if (email === 'member1@easyfit.test') {
@@ -17,7 +18,11 @@ test('all 15 isolated demo accounts sign in through the form and sign out', asyn
     }
     await page.getByLabel('Password', { exact: true }).fill(password)
     await page.locator('form').getByRole('button', { name: 'Sign in' }).click()
-    await expect(page).toHaveURL('/account/' + role)
+    if (role === 'owner') {
+      await expect(page).toHaveURL(/\/account\/owner\?gym=[a-f0-9]{24}$/)
+    } else {
+      await expect(page).toHaveURL('/account/' + role)
+    }
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
     if (role === 'admin') await expect(page.getByRole('link', { name: 'Member' })).toHaveCount(0)
     if (email === 'trainer1@easyfit.test') {
@@ -61,6 +66,7 @@ test('register a fictional member on mobile and reject direct admin access', asy
   await expect(page.getByRole('heading', { name: 'Admin workspace' })).toHaveCount(0)
   await page.goto('/')
   await page.getByRole('link', { name: 'Account', exact: true }).click()
+  await openWorkspaceMenu(page)
   const logout = page.waitForResponse(response => response.url().endsWith('/auth/logout'))
   await page.getByRole('button', { name: 'Sign out' }).click()
   expect((await logout).status()).toBe(204)

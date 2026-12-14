@@ -22,5 +22,5 @@
 @media (max-width: 540px) {
   .hiring .hiring-line h2 { font-size: 1.4rem; }
   .hiring .primary { padding-inline: 10px; font-size: .83rem; }
-  .hiring-filters button, .gym-tabs a { font-size: .8rem; }
+  .hiring-filters button { font-size: .8rem; }
 }

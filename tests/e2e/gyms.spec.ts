@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { register, signIn } from './steps.js'
+import { openWorkspaceLink, register, signIn } from './steps.js'
 
 function click(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true }).click()
@@ -120,6 +120,23 @@ test('owner can switch independent gyms on mobile with separate status and price
   await page.evaluate(() => document.fonts.ready)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
   await page.screenshot({ path: 'test-results/gym-mobile.png', fullPage: true })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const sidebar = page.getByRole('complementary')
+  const main = page.locator('.dashboard-main')
+  const [left, right] = await Promise.all([sidebar.boundingBox(), main.boundingBox()])
+  expect(left!.width / (left!.width + right!.width)).toBeCloseTo(.30, 2)
+  expect(right!.width / (left!.width + right!.width)).toBeCloseTo(.70, 2)
+  const gym = page.getByRole('combobox', { name: 'Active gym' })
+  const selected = await gym.inputValue()
+  await sidebar.getByRole('link', { name: 'Hiring' }).click()
+  await expect(sidebar.getByRole('link', { name: 'Hiring' })).toHaveAttribute('aria-current', 'page')
+  await expect(gym).toHaveValue(selected)
+  await expect(page.getByText(/Verify this gym/)).toBeVisible()
+  await page.reload()
+  await expect(gym).toHaveValue(selected)
+  await expect(sidebar.getByRole('link', { name: 'Hiring' })).toHaveAttribute('aria-current', 'page')
+  await page.goBack()
+  await expect(sidebar.getByRole('link', { name: 'Gym details' })).toHaveAttribute('aria-current', 'page')
 })
 
 test('Riverline Studio becomes searchable only after an independent approval', async ({ page, browser }) => {
@@ -191,7 +208,7 @@ test('member requests a plan, owner approves and records full offline payment, m
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
     await page.screenshot({ path: 'test-results/membership-mobile.png', fullPage: true })
-    await page.getByRole('link', { name: 'Back to profile' }).click()
+    await openWorkspaceLink(page, 'Profile')
     await expect(page.getByRole('button', { name: 'Edit fitness profile' })).toBeVisible()
   } finally { await owner.close() }
 })

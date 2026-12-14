@@ -254,3 +254,23 @@ Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --check`. 
 ## EFT-038 · Local source checkpoint
 
 13 December 2026 · Codex workspace · Ship. Owner request excerpt — “commit all the changes we have done after updated evidences”. Reviewed pending source changes and three synthetic screenshots, reconciled test totals and recorded the [local checkpoint](07-ship/README.md#eft-038--local-review-checkpoint). The owner plans to expand the application next. Feature selection remains open.
+
+## EFT-039 · Landing page and dashboard plan
+
+14 December 2026 · Codex workspace · Plan. Owner excerpt from the private session — “create a complete implementation plan for it only”. Used four private screenshots as layout references. Compared existing routes, theme variables, sidebar behavior, access checks and browser tests. [IP-01](../docs/landing-dashboard-plan.md) proposes eight increments with a shared desktop sidebar and a mobile drawer. The [change record](../BACKLOG.md#cr-001--landing-page-and-dashboard-navigation) preserves the existing release scope. No source images, personal data or credentials were copied. A local document check verified 370 relative link targets across nine Markdown files and confirmed that the eight estimates total 16–24 hours. `git diff --check` passed. Application source and tests are unchanged. No application test run, commit or deployment for this planning task.
+
+### MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the proposed layout and checkpoint table as `EasyFitTrack/Codex-Evidence/02-Plan/EFT-039-plan.png`. If a sanitized export is supported, save `EFT-039-plan.md` there. Exclude the supplied screenshots and private details. UI captures belong to later implementation work.
+
+## EFT-040 · Landing page and shared navigation
+
+14 December 2026 · Codex workspace · Build and test. Owner request excerpt — “start with the 1.1 to 1.3 in once”. Implemented the first three parts of [IP-01](../docs/landing-dashboard-plan.md). The landing page offers member, trainer and owner signup and sign-in, FAQs, and illustrative examples. The authenticated shell uses a 30/70 desktop split and a drawer below 1024px. Existing feature panels render in the main area. The owner URL includes the selected gym so sidebar navigation and refresh keep the branch in view. The dashboard overview cards are scheduled for Parts 1.4 onward.
+
+- `npm run typecheck` passed. `npm test` passed all 54 API tests. The final `npm run test:e2e` passed both builds and 29 Chrome tests, including all 15 demo sign-ins and J1–J6. Browser assertions cover signup paths, the private reviewer entry, sidebar widths, branch persistence and keyboard dismissal.
+- One browser run reached the demo sign-in rate limit. Moved layout assertions into existing authenticated journeys to reuse their sessions, and waited for the dashboard before opening the drawer. Kept the API rate limit and permissions in place.
+- Checked horizontal fit at 320, 375, 768, 1023, 1024, 1280 and 1440 pixels in both themes on the landing and member pages. Used only the local synthetic demo. [Landing](03-build/EFT-040-landing.png) · [Desktop sidebar](03-build/EFT-040-sidebar.png) · [Mobile drawer](03-build/EFT-040-drawer.png). Physical devices and screen readers were outside this check.
+
+### MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the three captures above in `EasyFitTrack/Codex-Evidence/03-Build/` as `EFT-040-landing.png`, `EFT-040-sidebar.png` and `EFT-040-drawer.png`. They show the public entry, desktop split and light-theme menu. If a sanitized export is supported, save it there as `EFT-040-build.md`.

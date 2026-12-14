@@ -61,3 +61,11 @@ Confirm publication by comparing `git rev-parse HEAD` with `git ls-remote origin
 ## MANUAL EVIDENCE REQUIRED
 
 - [ ] Save a cropped view of the local commit summary and clean working tree as `EasyFitTrack/Codex-Evidence/07-Ship/EFT-038-local.png`. Exclude private paths and editor tabs.
+
+# EFT-041 · Landing page and sidebar checkpoint
+
+14 December 2026 · This checkpoint includes the [landing page, desktop sidebar and mobile drawer](../development-log.md#eft-040--landing-page-and-shared-navigation), screenshots and documentation. The preceding baseline is `f8653ea`. The owner authorized publication of both commits to GitHub main. The implementation checks passed with 54 API tests and 29 Chrome tests. Use the remote main revision to verify the source push. The private login sheet and environment file are excluded.
+
+## MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the GitHub commit page and matching local revision in `EasyFitTrack/Codex-Evidence/07-Ship/EFT-041-checkpoint.png`.

@@ -1,5 +1,5 @@
 import { TrainerJobs } from '../recruitment/Recruitment'
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { AdminPanel, OwnerPanel, RegisterGym } from '../gyms/Business'
 import { Memberships } from '../memberships/Memberships'
@@ -10,6 +10,8 @@ import { ProfilePanel } from '../profiles/ProfilePanel'
 import { Icon } from '../../app/Icon'
 import { ApiError, messageFor, watchIdentity, signOut, submit, type Session } from './client'
 import { roles } from './roles'
+import { DashboardLayout } from '../dashboard/DashboardLayout'
+import { dashboardNavigation, workspaceSection } from '../dashboard/navigation'
 
 export function AccountForm({ register = false, demo }: { register?: boolean, demo?: boolean }) {
   const navigate = useNavigate()
@@ -139,51 +141,21 @@ export function Missing() {
   return <section className="account-page"><h1>Page not found</h1><Link to="/">All workspaces</Link></section>
 }
 
-function sectionName(view: string | undefined, params: URLSearchParams) {
-  const tab = params.get('tab')
-  const setup = params.get('setup')
-  if (view === 'admin') return 'Review queue'
-  if (setup === 'gym') return 'Register a gym'
-  if (view === 'owner') {
-    if (tab === 'memberships') return 'Memberships'
-    return tab === 'hiring' ? 'Hiring' : 'Gym details'
-  }
-  if (tab === 'jobs' && view === 'trainer') return 'Trainer jobs'
-  if (tab === 'memberships') return 'My memberships'
-  if (tab === 'nutrition') return 'My nutrition'
-  if (tab === 'progress') return 'Weight history'
-  if (tab === 'workouts') return 'My workouts'
-  return setup === 'trainer' && view === 'member' ? 'Create trainer profile' : 'Profile'
-}
-
-export function Workspace() {
+export function Workspace({ tools }: { tools: ReactNode }) {
   const { view } = useParams()
   const [params] = useSearchParams()
-  const jobs = view === 'trainer' && params.get('tab') === 'jobs'
-  const history = params.get('tab') === 'memberships'
-  const nutrition = params.get('tab') === 'nutrition'
-  const progress = params.get('tab') === 'progress'
-  const workouts = params.get('tab') === 'workouts'
-  const registering = view !== 'admin' && params.get('setup') === 'gym'
   const role = roles.find(r => r.id === view)
   const navigate = useNavigate()
   const [user, setUser] = useState<Session>()
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
   const [busy, setBusy] = useState(false)
-  const content = useRef<HTMLElement>(null)
-  const section = sectionName(view, params)
-
-  // Query-only navigation replaces the focused link without changing the page route.
-  const previous = useRef(section)
-  useLayoutEffect(() => {
-    document.title = role ? section + ' · ' + role.name + ' · EasyFitTrack' : 'Page not found · EasyFitTrack'
-    if (previous.current !== section) content.current?.focus()
-    previous.current = section
-  }, [role, section])
-
   useEffect(() => {
-    if (!role) return
+    if (!role) {
+      document.title = 'Page not found · EasyFitTrack'
+      return
+    }
+    document.title = role.name + ' workspace · EasyFitTrack'
     return watchIdentity(view, current => {
       setUser(current)
       setError('')
@@ -209,47 +181,27 @@ export function Workspace() {
   }
 
   if (!role) return <Missing/>
-  const personal = role.id === 'member' || role.id === 'trainer'
-  return <section className="account-page dashboard">
-    {user && <button className="skip" onClick={() => content.current?.focus()}>Skip to {section}</button>}
-    <Link to="/" className="back"><Icon name="back" size={18}/> All workspaces</Link>
-    {error && <p role="alert">{error} <button className="retry" onClick={() => setRetry(retry + 1)}>Retry</button></p>}
-    {user ? <div className="profile-grid">
-      <div className="account-intro">
-        <span className="symbol"><Icon name={role.id} size={27}/></span>
-        <h1>{role.name} <span>workspace</span></h1>
-        <p>{role.detail}</p>
-      </div>
-      <nav className="auth-form account-nav" aria-label="Account">
-        <p>Signed in as</p>
-        <h2>{user.name}</h2>
-        {user.views.map(id => <Link key={id} to={'/account/' + id}
-          className="account-view" aria-current={view === id ? 'page' : undefined}>
-          {roles.find(item => item.id === id)?.name}
-          {view === id ? <span>Current</span> : <Icon name="arrow" size={18}/>}
-        </Link>)}
-        {personal && (history || workouts || nutrition || progress || jobs) && <Link className="account-view" to={'/account/' + view}>Back to profile <Icon name="arrow" size={18}/></Link>}
-        {view === 'trainer' && !jobs && <Link className="account-view" to="?tab=jobs">Trainer jobs <Icon name="arrow" size={18}/></Link>}
-        {personal && !workouts && <Link className="account-view" to="?tab=workouts">My workouts <Icon name="member" size={18}/></Link>}
-        {personal && !nutrition && <Link className="account-view" to="?tab=nutrition">My nutrition <Icon name="arrow" size={18}/></Link>}
-        {personal && !progress && <Link className="account-view" to="?tab=progress">Weight history <Icon name="arrow" size={18}/></Link>}
-        {personal && !history && <Link className="account-view" to="?tab=memberships">My memberships <Icon name="arrow" size={18}/></Link>}
-        {personal && <Link className="account-view" to="/gyms">Find gyms <Icon name="arrow" size={18}/></Link>}
-        {personal && !registering && !user.views.includes('owner') &&
-          <Link className="account-view" to={'/account/' + view + '?setup=gym'}>Register a gym <Icon name="arrow" size={18}/></Link>}
-        <button className="primary" onClick={logout} disabled={busy}>{busy ? 'Signing out…' : 'Sign out'}</button>
-      </nav>
-      <section className="profile-panel" key={user.id} ref={content} aria-label={section} tabIndex={-1}>
-        {registering && <RegisterGym user={user}/>}
-        {view === 'owner' && !registering && <OwnerPanel key={user.gymIds.toSorted().join(':')} user={user}/>}
-        {view === 'admin' && <AdminPanel user={user}/>}
-        {personal && !registering && history && <div className="business"><Memberships user={user}/></div>}
-        {personal && !registering && workouts && <Workouts user={user}/>}
-        {personal && !registering && nutrition && <Nutrition user={user}/>}
-        {personal && !registering && progress && <Progress user={user}/>}
-        {jobs && !registering && <TrainerJobs user={user}/>}
-        {personal && !registering && !jobs && !nutrition && !progress && !workouts && !history && <ProfilePanel user={user} trainer={role.id === 'trainer'}/>}
-      </section>
-    </div> : !error && <p role="status">Checking access…</p>}
+  if (!user) return <section className="account-page">
+    <header className="dashboard-toolbar">
+      <Link to="/" className="back"><Icon name="back" size={18}/> Home</Link>
+      <div className="dashboard-tools">{tools}</div>
+    </header>
+    {error ? <p role="alert">{error} <button className="retry" onClick={() => setRetry(retry + 1)}>Retry</button></p> :
+      <p role="status">Checking access…</p>}
   </section>
+
+  const section = workspaceSection(role.id, params)
+  const navigation = dashboardNavigation(role.id, section, params, user)
+  return <DashboardLayout key={user.id} {...navigation} role={role.name} user={user} tools={tools} busy={busy} logout={logout}>
+    {error && <p className="dashboard-error" role="alert">{error}</p>}
+    {section === 'register' ? <RegisterGym user={user}/> :
+      role.id === 'owner' ? <OwnerPanel key={user.gymIds.toSorted().join(':')} user={user}/> :
+      section === 'reviews' ? <AdminPanel user={user}/> :
+      section === 'memberships' ? <div className="business"><Memberships user={user}/></div> :
+      section === 'workouts' ? <Workouts user={user}/> :
+      section === 'nutrition' ? <Nutrition user={user}/> :
+      section === 'progress' ? <Progress user={user}/> :
+      section === 'jobs' ? <TrainerJobs user={user}/> :
+      <ProfilePanel user={user} trainer={role.id === 'trainer'}/>}
+  </DashboardLayout>
 }

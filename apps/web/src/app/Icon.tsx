@@ -1,4 +1,15 @@
 const paths = {
+  home: <path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/>,
+  person: <><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></>,
+  menu: <path d="M3 6h18M3 12h18M3 18h18"/>,
+  close: <path d="m6 6 12 12M18 6 6 18"/>,
+  logout: <path d="M11 3H4v18h7m2-14 5 5-5 5m-5-5h12"/>,
+  plus: <path d="M12 4v16M4 12h16"/>,
+  chart: <path d="M3 3v18h18M7 15l4-5 4 2 5-6"/>,
+  nutrition: <path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v19M20 3v19m0-19c-4 2-5 6-5 11h5"/>,
+  card: <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></>,
+  briefcase: <><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12l9 3 9-3"/></>,
+
   member: <g transform="rotate(-45 12 12)">
     <rect x="4" y="5" width="4" height="14" rx="1.5"/>
     <rect x="16" y="5" width="4" height="14" rx="1.5"/>

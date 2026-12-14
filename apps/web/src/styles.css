@@ -97,21 +97,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .hero h1 span { color: var(--lime); }
 .hero p { font-size: clamp(.95rem, 1.28vw, 1.1rem); margin-top: 23px; color: #e4e5e5; font-weight: 500; }
 h2 { font-size: clamp(1.4rem, 2.1vw, 1.8rem); font-weight: 800; letter-spacing: -.045em; margin: 36px 0 20px; }
-.workspace {
-  padding: clamp(20px, 1.9vw, 30px);
-  display: block;
-  border: 1px solid var(--line);
-  border-radius: 19px;
-  background: var(--card);
-  transition: border-color .18s ease, transform .18s ease;
-}
 .symbol { color: var(--accent); background: var(--icon-bg); border-radius: 14px; width: 52px; height: 52px; }
-.arrow { color: var(--subtle); padding-top: 4px; }
-.workspace:hover, .workspace:focus-visible { border-color: var(--accent); transform: translateY(-3px); }
-.workspace:is(:hover,:focus-visible) .symbol { background: var(--lime); color: #101510; }
-.workspace:is(:hover,:focus-visible) .arrow { color: var(--accent); }
 h3 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.035em; margin: 22px 0 6px; }
-.workspace p { font-weight: 500; color: var(--subtle); font-size: .92rem; line-height: 1.6; text-wrap: pretty; }
 footer {
   margin-top: 45px;
   padding-block: 22px 28px;
@@ -147,22 +134,14 @@ footer {
   .hero h1 { font-size: clamp(2.55rem, 11vw, 3.45rem); }
   .hero p { font-size: .86rem; margin-top: 12px; max-width: 28ch; }
   h2 { margin: 26px 0 15px; }
-  .workspace { position: relative; padding: 17px 43px 17px 80px; border-radius: 16px; }
-  .workspace .symbol { position: absolute; left: 17px; top: calc(50% - 23px); width: 46px; height: 46px; }
-  .arrow { position: absolute; right: 15px; top: calc(50% - 12px); }
   h3 { margin: 0 0 2px; font-size: 1.12rem; }
-  .workspace p { font-size: .84rem; line-height: 1.45; }
 
   footer { margin-top: 26px; font-size: .75rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .workspace { transition: none; }
-  .workspace:hover, .workspace:focus-visible { transform: none; }
 }
 
 .signin, .back, .auth-form a, .password button { font-size: .94rem; font-weight: 750; }
 .signin:hover, .back:hover, .auth-form a, .password button, .auth-form p[role=status] { color: var(--accent); }
-.back, .primary, .account-view, .roster button { display: inline-flex; align-items: center; gap: 10px; }
+.back, .primary, .roster button { display: inline-flex; align-items: center; gap: 10px; }
 .account-page { width: min(100%, 1000px); margin: 28px auto; }
 .account-grid {
   display: grid;
@@ -175,7 +154,7 @@ footer {
 .account-page p, .auth-form small { font-weight: 500; color: var(--subtle); line-height: 1.6; }
 .account-intro p { max-width: 43ch; }
 .roster { margin-top: 22px; display: grid; gap: 5px; }
-.roster button, .account-view {
+.roster button {
   justify-content: space-between;
   width: 100%;
   min-height: 44px;
@@ -184,8 +163,8 @@ footer {
   font-size: .92rem;
   border: 1px solid var(--line);
 }
-.roster button:hover, .account-view:hover { border-color: var(--accent); }
-.roster button[aria-pressed=true], .auth-form .account-view[aria-current] {
+.roster button:hover { border-color: var(--accent); }
+.roster button[aria-pressed=true] {
   color: var(--accent);
   border-color: var(--accent);
   background: var(--icon-bg);
@@ -222,7 +201,6 @@ footer {
 .auth-form p { font-size: .9rem; }
 .account-page [role=alert] { color: #ffac8b; }
 [data-theme=light] .account-page [role=alert] { color: #9f330c; }
-.auth-form .account-view { color: var(--text); }
 .primary {
   justify-content: center;
   min-height: 50px;

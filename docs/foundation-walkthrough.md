@@ -314,6 +314,8 @@ For an unexpected session change, check the status of the workspace request in t
 | [backend-architecture.md](backend-architecture.md) | Approved system shape, permissions, MongoDB relationships and backend conventions. |
 | [api-contract.md](api-contract.md) | All 43 Stage 3 routes, access requirements, inputs and expected responses. |
 | [implementation-plan.md](implementation-plan.md) | Ten parts with feature order, acceptance checks and effort estimates. |
+| [landing-dashboard-plan.md](landing-dashboard-plan.md) | Proposed public landing page, signed-in sidebar, role layouts and eight UI checkpoints. |
+| [LandingPage.tsx](../apps/web/src/features/landing/LandingPage.tsx), [DashboardLayout.tsx](../apps/web/src/features/dashboard/DashboardLayout.tsx), [navigation.ts](../apps/web/src/features/dashboard/navigation.ts) | Public role benefits and signup choices, shared workspace shell and route-aware sidebar. |
 | [technology-options.md](technology-options.md) | Technology choices and options still under review. |
 | [decisions/0001-mern-typescript.md](decisions/0001-mern-typescript.md) | Why the project uses MERN and TypeScript. |
 | [decisions/0002-frontend.md](decisions/0002-frontend.md) | Why the project uses React, Vite, Tailwind CSS and the chosen frontend libraries. |

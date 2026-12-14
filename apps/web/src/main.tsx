@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router'
 import { Icon } from './app/Icon'
 import { Connection } from './app/Connection'
-import { watchIdentity, type Identity, type Session } from './features/auth/client'
+import { watchIdentity, type Session } from './features/auth/client'
 import '@fontsource/anton/latin-400.css'
 import './styles.css'
 
@@ -12,40 +12,12 @@ import { PublicGym } from './features/gyms/Business'
 import { roles } from './features/auth/roles'
 import { AccountForm, Missing, Workspace } from './features/auth/Account'
 
-function Home({ user }: { user?: Identity }) {
-  return (
-    <>
-      <div className="hero">
-        <h1>Your fitness.<br/><span>Your way.</span></h1>
-        <p>One place to train, coach and manage your gym.</p>
-      </div>
-      <section aria-labelledby="workspaces">
-        <div className="workspace-heading">
-          <h2 id="workspaces">Explore workspaces</h2>
-          <Link to="/gyms">Find gyms <Icon name="arrow" size={18}/></Link>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {roles.map(role => (
-            <Link to={user?.views.includes(role.id) ? '/account/' + role.id :
-              role.id === 'trainer' && user?.views.includes('member') ? '/account/member?setup=trainer' :
-              role.id === 'owner' && user?.views.includes('member') ? '/account/member?setup=gym' :
-              '/workspaces/' + role.id} key={role.id} className="workspace">
-              <div className="flex items-start justify-between">
-                <span className="symbol"><Icon name={role.id} size={27}/></span>
-                <span className="arrow"><Icon name="arrow" size={20}/></span>
-              </div>
-              <h3>{role.name}</h3>
-              <p>{role.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </>
-  )
-}
+import { LandingNavigation, LandingPage } from './features/landing/LandingPage'
 
 function App() {
   const { pathname } = useLocation()
+  const dashboard = pathname.startsWith('/account/')
+  const landing = pathname === '/'
   const [demo, setDemo] = useState<boolean>()
   const [user, setUser] = useState<Session>()
   useEffect(() => {
@@ -73,37 +45,45 @@ function App() {
     window.scrollTo(0, 0)
   }, [pathname])
 
+  const tools = <>
+    <span className="demo">{demo === undefined ? 'Local' : demo ? 'Demo' : 'External'}</span>
+    <button className="theme" onClick={() => setLight(!light)}
+      aria-label={'Switch to ' + (light ? 'dark' : 'light') + ' mode'}>
+      <Icon name={light ? 'moon' : 'sun'} size={20}/>
+    </button>
+  </>
+
   return (
-    <div className="shell flex min-h-dvh flex-col">
-      <header className="flex items-center justify-between">
+    <div className={(dashboard ? '' : 'shell ') + 'flex min-h-dvh flex-col'}>
+      {!dashboard && <header className={'flex items-center justify-between gap-3' + (landing ? ' landing-header' : '')}>
         <Link className="brand flex items-center" to="/" aria-label="EasyFitTrack home">
           <img src="/mark.svg" alt="" width="34" height="30"/>
           EasyFit<span>Track</span>
         </Link>
+        {landing && <div className="landing-desktop-links"><LandingNavigation/></div>}
         <div className="flex items-center gap-4">
-          <span className="demo">{demo === undefined ? 'Local' : demo ? 'Demo' : 'External'}</span>
-          {!pathname.startsWith('/account/') && (user ?
-            <Link className="signin" to={'/account/' + user.views[0]}>Account</Link> :
-            <Link className="signin" to="/login">Sign in</Link>)}
-          <button className="theme" onClick={() => setLight(!light)}
-            aria-label={'Switch to ' + (light ? 'dark' : 'light') + ' mode'}>
-            <Icon name={light ? 'moon' : 'sun'} size={20}/>
-          </button>
+          {landing && <details className="landing-mobile-links" onClick={event => {
+            if (event.target instanceof Element && event.target.closest('a')) event.currentTarget.open = false
+          }}><summary>Explore</summary><LandingNavigation/></details>}
+          {user ? <Link className="signin" to={'/account/' + user.views[0]}>Account</Link> :
+            <Link className="signin" to="/login">Sign in</Link>}
+          {tools}
         </div>
-      </header>
+        {landing && !user && <a href="#audiences" className="primary">Get started <Icon name="arrow" size={16}/></a>}
+      </header>}
       <main tabIndex={-1} className="grow outline-none">
         <Routes>
-          <Route path="/" element={<Home user={user}/>}/>
+          <Route path="/" element={<LandingPage user={user}/>}/>
           <Route path="/workspaces/:roleId" element={<AccountForm demo={demo} key={pathname}/>}/>
           <Route path="/login" element={<AccountForm demo={demo} key="login"/>}/>
           <Route path="/register" element={<AccountForm demo={demo} key="register" register/>}/>
-          <Route path="/account/:view" element={<Workspace key={pathname}/>}/>
+          <Route path="/account/:view" element={<Workspace key={pathname} tools={tools}/>}/>
           <Route path="/gyms" element={<Directory user={user}/>}/>
           <Route path="/gyms/:id" element={<PublicGym key={pathname} user={user}/>}/>
           <Route path="*" element={<Missing/>}/>
         </Routes>
       </main>
-      <footer className="flex items-center justify-between flex-wrap gap-3">
+      <footer className={'flex items-center justify-between flex-wrap gap-3' + (dashboard ? ' dashboard-footer' : '')}>
         <Connection onDemo={setDemo}/>
         <span>EasyFitTrack &copy; 2026</span>
       </footer>

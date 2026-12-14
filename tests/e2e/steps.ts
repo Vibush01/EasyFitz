@@ -47,5 +47,18 @@ export async function signIn(page: Page, id: string) {
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Password', { exact: true }).fill(row.password)
   await page.getByRole('button', { name: 'Sign in' }).click()
-  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: row.name, exact: true })).toBeVisible()
+}
+
+export async function openWorkspaceMenu(page: Page) {
+  await expect(page.locator('.dashboard-heading h1')).toBeVisible()
+  const menu = button(page, 'Menu')
+  if (await menu.isVisible() && !(await page.getByRole('dialog').isVisible())) await menu.click()
+}
+
+export async function openWorkspaceLink(page: Page, name: string, keyboard = false) {
+  await openWorkspaceMenu(page)
+  const link = page.getByRole('navigation', { name: 'Workspace navigation' }).getByRole('link', { name, exact: true })
+  if (keyboard) await link.press('Enter')
+  else await link.click()
 }

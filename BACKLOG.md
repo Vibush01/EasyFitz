@@ -40,4 +40,15 @@ The [108-entry register](docs/product/requirements.md) preserves product intent.
 
 ## Requirement change log
 
+### CR-001 · Landing page and dashboard navigation
+
+14 December 2026 · [IP-01](docs/landing-dashboard-plan.md) · Parts 1.1–1.3 implemented locally on owner request. Parts 1.4–1.8 and the competition release decision remain open.
+
+- Help visitors choose a member, trainer or gym owner starting point. Give signed-in users, including the private reviewer, consistent navigation and more working space.
+- Reuse React Router, the existing themed components, session checks and gym selection. Keep admin off public role navigation and preserve per-gym permissions. Use synthetic examples only.
+- Moderate complexity, estimated 16–24 hours over 4–8 working days. Suggested delivery is an incremental UI update after the reviewed baseline. Reassess after the shared layout, protect the eight-day testing reserve and plan new business features separately.
+- Related requirements include REQ-001–009, 012–016 and 020–023. See the plan for the affected tracking, marketplace and membership journeys.
+
+### Recording future changes
+
 The baseline and subsequent planning decisions are recorded in [CHANGELOG.md](CHANGELOG.md). The release scope is unchanged. For a new request record an ID, date, purpose, affected users, value, dependencies, security/privacy, complexity, deadline effect, proposed release, owner decision and linked requirements. Preserve earlier decisions when superseded.
