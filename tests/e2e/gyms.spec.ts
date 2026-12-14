@@ -7,7 +7,7 @@ function click(page: Page, name: string) {
 
 test('visitors filter approved gyms, inspect plans and return to their search', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Find gyms' }).click()
+  await page.getByRole('link', { name: 'Browse gyms' }).click()
   await expect(page.getByRole('heading', { name: '2 gyms' })).toBeVisible()
   await expect(page.getByText('Lime Yard')).toBeVisible()
   await expect(page.getByText('Summit Loop')).toBeVisible()

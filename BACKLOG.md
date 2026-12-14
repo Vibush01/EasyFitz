@@ -52,3 +52,9 @@ The [108-entry register](docs/product/requirements.md) preserves product intent.
 ### Recording future changes
 
 The baseline and subsequent planning decisions are recorded in [CHANGELOG.md](CHANGELOG.md). The release scope is unchanged. For a new request record an ID, date, purpose, affected users, value, dependencies, security/privacy, complexity, deadline effect, proposed release, owner decision and linked requirements. Preserve earlier decisions when superseded.
+
+### CR-002 · Public guides and contact inbox
+
+14 December 2026 · Requested by the owner after CR-001. Visitors need to understand the product, compare three roles and ask for help without signing in. Platform reviewers need to handle website messages privately. The four public pages reuse existing account flows. The inbox uses the current reviewer permission, session checks, Zod and MongoDB. Only fictional contact data belongs in the demo. Never copy a complaint to a gym.
+
+Medium complexity due to anonymous input, retry safety and private records. Implemented locally ahead of Part 1.4 with no new services or changes to the January testing reserve. Review for inclusion after the frozen Stage 3 baseline. Before real use decide retention, sender verification, abuse controls and reply delivery. Gym tickets remain a separate future workflow.

@@ -163,3 +163,10 @@ The owner approved priorities by module. The row-level mapping is a planning int
 | REQ-106 | Should | Support member and trainer check-in and check-out. Begin with manual member attendance. Staff attendance follows later. |
 | REQ-107 | Later | Manage staff shifts, leave, lateness and absences. |
 | REQ-108 | Later | Calculate peak periods and occupancy from reliable attendance data. Do not imply live counts from incomplete check-outs. |
+
+## Public site follow-up · 14 December 2026
+
+| ID | Priority | Product requirement and scope notes |
+| --- | --- | --- |
+| REQ-109 | Local follow-up | Explain the shared product and link to dedicated member, trainer and gym owner guides. Keep the signed-out header to the brand, Get started, Sign in and theme control. Keep Browse gyms in the hero. |
+| REQ-110 | Local follow-up | Accept categorized messages on all four pages. Let provisioned platform administrators review and resolve them privately. Keep gym operations and permissions unchanged. |

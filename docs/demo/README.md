@@ -67,3 +67,9 @@ At this stage, stop the demo and restart it to reset registrations, profile edit
 - Import using stable demo identifiers and the approved authentication hash path. Link gym ownership from the gyms table and trainer profiles from trainer identities. Treat a trainer's personal membership as a member entitlement. Keep role and verification fields out of public signup input.
 - On first import capture one reference instant. Derive starts from `startDay` offsets and exclusive ends from plan duration. Prices are synthetic integer paise. Preserve payment and expiry history. Re-running setup should preserve dates, passwords, approvals and user edits. An explicit reset should affect only the selected disposable demo database, invalidate its old sessions and rebuild relative dates.
 - Verify every login through the regular form and check that owners cannot cross tenants, administrators cannot browse logs, pending gyms stay private and expired members retain personal history. Include a second import and a clean reset in the test plan.
+
+## Try the website inbox
+
+1. Open the homepage or one of the three **Explore features** links. Scroll to **Contact us**. Enter fictional details with a .test email, choose a category and send a message. No sign-in is required.
+2. Sign in through the existing reviewer entry at `/workspaces/admin`. Open **Platform support → Contact inbox** and select the category. Expand the subject to see the sender, source page and message.
+3. Choose **Mark resolved** and filter by **Resolved** to verify the saved record. Use **Refresh inbox** for new submissions. No email is sent. Restarting the disposable server clears these messages. If the endpoint returns 404, make sure the API was restarted after updating the source.

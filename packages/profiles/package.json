@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./index.ts",
+    "./contact": "./contact.ts",
     "./gyms": "./gyms.ts",
     "./workouts": "./workouts.ts",
     "./nutrition": "./nutrition.ts",
@@ -14,6 +15,6 @@
     "zod": "^4.3.0"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit --module NodeNext --strict --skipLibCheck --target ES2023 index.ts gyms.ts workouts.ts nutrition.ts recruitment.ts"
+    "typecheck": "tsc --noEmit --module NodeNext --strict --skipLibCheck --target ES2023 index.ts contact.ts gyms.ts workouts.ts nutrition.ts recruitment.ts"
   }
 }

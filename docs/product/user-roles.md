@@ -12,6 +12,7 @@ This is a planning matrix. Each positive permission is scoped to the authenticat
 | Vacancy and application | Switch to trainer to apply | Apply and view own applications | Manage verified gym's vacancies and applicants | Report oversight only |
 | Credentials | View public status | Supply own evidence | View permitted job information | Authorized reviewer only |
 | Ordinary chat | Same-gym trainers or independent coach | Eligible gym members, clients and associated owners | Associated trainers | No general access |
+| Website contact | Submit only | Submit only | Submit only | Read and resolve website enquiries |
 | Ticket | Gym matter or confidential platform complaint | Authorized support channel | Respond to own gym tickets | Platform cases only |
 | Announcement | Read for active gym | Read for active gym | Publish to owned gym | No ordinary role |
 | Plans and coaching | Request, accept and keep own copy | Deliver under eligible relationship | No general client access | No general access |

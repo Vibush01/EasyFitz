@@ -4,7 +4,9 @@ EasyFitTrack connects personal fitness tracking, gym discovery, membership manag
 
 **Stage 5 · Local review complete · 13 December 2026** — Register a fictional member or sign in as one of 15 demo users. Choose fitness goals, save home or gym preferences and add an editable trainer profile to the same account. Register gyms, add membership plans and review fictional verification submissions. Visitors can compare approved plans. Members and trainers can request memberships, and gym owners can review requests and record full offline payments. Personal accounts can log workouts, food and weight at home or at the gym. Verified gyms can publish roles and review trainer applications.
 
-![EasyFitTrack desktop preview](evidence/03-build/EFT-016-desktop.png)
+**Public website · 14 December 2026** — Explore the three role guides from **Who it’s for**. Send fictional feedback from any guide or the homepage. [Try the private inbox](docs/demo/README.md#try-the-website-inbox) with a demo reviewer.
+
+![EasyFitTrack public website](evidence/03-build/EFT-042-home.png)
 
 [All eight stages and current part status](PLANS.md#eight-stage-status)
 
@@ -21,7 +23,7 @@ npm run dev:demo
 
 The `dev:demo` command explicitly uses the disposable database even when your private `.env` points to Atlas. Use `npm run dev` to respect your configured database instead.
 
-**Demo login fails?** Check the header. **Demo** means the private login sheet works on this server. **External** means demo accounts are skipped. Start `npm run dev:demo` and use its printed Local URL. **Local** means availability is still unknown. An older API needs restarting to report this flag. A signed-out `GET /auth/me` can return 401 normally. Check the response to `POST /auth/login` for an actual sign-in failure.
+**Demo login fails?** Check the sign-in page header. **Demo** means the private login sheet works on this server. **External** means demo accounts are skipped. Start `npm run dev:demo` and use its printed Local URL. **Local** means availability is still unknown. An older API needs restarting to report this flag. A signed-out `GET /auth/me` can return 401 normally. Check the response to `POST /auth/login` for an actual sign-in failure.
 
 Open the **Local** URL printed in the terminal. The defaults are [EasyFitTrack](http://127.0.0.1:5173/) and API port 3001. If either port is occupied, the combined launcher chooses an available port and points the frontend to its own API. For example, you may see 5174 and 3002. Use the printed frontend URL for all links below. Press Ctrl+C in that terminal to stop the pair. Restart after API source changes. The web app reloads automatically.
 

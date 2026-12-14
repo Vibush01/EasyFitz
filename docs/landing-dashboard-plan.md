@@ -17,21 +17,20 @@ A visitor should be able to choose a starting point in one screen. A signed-in u
 | Give the main screen at least 70% and the sidebar 30%. | Use a full-width 30/70 desktop layout. Below 1024 CSS pixels, put navigation in a drawer so the open page gets the full width. |
 | Work one change at a time. Discuss missing features in the next plan. | Use eight independently reviewable parts. Each part ends with a working route, a test and a review checkpoint. Parts 1.1–1.3 are implemented. Parts 1.4–1.8 are pending. |
 
-This plan covers presentation, navigation and reuse of existing tools. It requires no new API routes, permissions, database collections, paid services or libraries. The [competition baseline](product/mvp-scope.md#stage-3-freeze) stays intact until a release decision. Related requirements include REQ-001–009, 012–016, 020–023, 028–032, 036, 039–043, 050–053, 056–059, 067 and 085 in the [register](product/requirements.md).
+The original layout uses existing tools. [CR-002](../BACKLOG.md#cr-002--public-guides-and-contact-inbox) adds a public form, three API routes and one private collection with existing reviewer access. It adds no services or libraries. The [competition baseline](product/mvp-scope.md#stage-3-freeze) stays intact until a release decision. Related requirements include REQ-001–009, 012–016, 020–023, 028–032, 036, 039–043, 050–053, 056–059, 067 and 085 in the [register](product/requirements.md).
 
 ## 1. Public landing page
 
-### Page order and draft copy
+### Public site update · 14 December 2026
 
-| Section | What the visitor sees and can do |
+| Section | Current behavior |
 | --- | --- |
-| Header | EasyFitTrack logo, **How it works**, **Who it's for**, **Find gyms**, theme control, **Sign in** and **Get started**. Collapse secondary links into a menu on narrow screens. Retain the server mode indicator. |
-| Hero | **Your fitness. Your way.** Train at home, find a gym, or grow your coaching career. Run a gym? Manage memberships and hiring in one place. Use the existing sprint photo with a readable overlay. **Get started** scrolls to the three role choices. **Find gyms** opens the public directory. |
-| Role choices | Show the three benefits and actions below. Lay the cards side by side on wide screens and stack them in the same order on phones. Provide one primary action and a quieter sign-in link per role. |
-| How it works | Choose a starting role → complete a personal profile or gym draft → open the relevant tools. Show where gym verification fits. Make clear that personal tracking works immediately without a membership. |
-| Product preview | Show one clean, synthetic example at a time. Suggested examples are a workout log, a trainer application and a gym membership request. Use local assets and accessible captions. Use short illustrative examples with fictional values for the initial landing page. |
-| Common questions | Explain home training, using member and trainer views on one account, gym verification, full offline payment and what happens to personal history after membership expiry. Use expandable native disclosure controls. |
-| Closing action and footer | Repeat **Choose your role** and **Sign in**. Include the directory, section links, theme access, service status, demo reset guidance where relevant and copyright. Include only working destinations. |
+| Header | Brand, Get started, Sign in and theme switch. Signed-in visitors see Account in place of the two entry actions. |
+| Hero | Get started moves focus to the audience choices. Browse gyms opens the directory. |
+| Who it’s for | Each card opens a dedicated guide, role signup or sign-in. Guides at `/for/members`, `/for/trainers` and `/for/gym-owners` offer concrete steps, a sample, cross-links and role-specific onboarding. |
+| How it works | Switch between a workout, trainer application and membership example. A separate walkthrough connects gym search, requests and activation. |
+| Common questions | Expand answers on home use, role changes, verification, payment and expiry. |
+| Contact us | All four pages submit to the [platform inbox](api-contract.md#website-contact--local-follow-up). The footer keeps service status and copyright. |
 
 ### Role cards and existing routes
 
@@ -96,7 +95,7 @@ Keep a single source for labels, paths, active states and titles. Every sidebar 
 | Member | Dashboard · **My fitness** → My workouts, My nutrition, Weight history · **Gyms** → My memberships, Find gyms · **Account** → Fitness profile, eligible setup actions | A first-time user sees the current goals form. A returning user sees the latest workout, today's nutrition, membership status and shortcuts. A home user can skip gym discovery. |
 | Trainer | Dashboard · **Coaching** → Trainer jobs, My applications · **My fitness** → My workouts, My nutrition, Weight history · **Gyms** → My memberships, Find gyms · **Account** → Trainer profile | Prioritize professional profile status, open roles and existing application decisions. Use the reference's filter and row pattern for jobs. Keep personal tracking separate from professional activity. |
 | Gym owner | Active gym selector · **Business** → Gym details and plans, Memberships, Hiring, Register gym · **Account** → available personal views | Gym details serve as the overview. Lead with verification status and the next allowed action. Show plans, membership requests and hiring entry points for the selected gym. Keep draft editing, verification feedback and full payment confirmation in their existing flows. |
-| Admin · private | **Gym verification** → Review queue with Pending, Approved and Rejected filters · **Account** → Sign out | Open the pending queue. Use compact rows with gym name, revision and submission time. Open details for evidence, approval or rejection with reason. Keep the confirmation step and limit displayed fields to the current reviewer contract. |
+| Admin · private | **Gym verification** → Review queue with Pending, Approved and Rejected filters · **Platform support** → Contact inbox · **Account** → Sign out | Open the pending queue. Use compact rows with gym name, revision and submission time. Open details for evidence, approval or rejection with reason. Keep the confirmation step and limit displayed fields to the current reviewer contract. |
 
 **Shared account controls.** Offer Member ↔ Trainer switching only when the session has both views. Offer **Create trainer profile** when appropriate. Open owned gyms through a separate business workspace. The owner can return to a personal view without mixing business records into it. Keep reviewer identities separate. Keep Home, theme and sign-out reachable at every size.
 
@@ -108,7 +107,7 @@ Keep a single source for labels, paths, active states and titles. Every sidebar 
 | Personal tools | Preserve `?tab=workouts`, `?tab=nutrition`, `?tab=progress`, `?tab=memberships` and `/gyms`. Fetch only the current person's data. Keep membership history separate from gym services that expire. |
 | Trainer tools | Preserve `/account/trainer?tab=jobs`. Propose `?tab=jobs&list=applications` to link to the existing My applications filter. Keep both filters, search and status labels in the jobs screen. |
 | Owner | Preserve `/account/owner?gym=<id>` plus `&tab=memberships` or `&tab=hiring`. Keep `/account/owner?setup=gym` for additional gyms. Preserve the current tab on an authorized branch change. On first entry, use the existing first authorized gym and show its name. An invalid or revoked selection prompts a new choice without silently switching branches. Unpublished gyms see verification guidance in Hiring. |
-| Reviewer | Preserve `/account/admin` and the existing review status filter. No new platform actions. |
+| Reviewer | Preserve `/account/admin` and the existing review status filter. Website messages are separate at `/account/admin?tab=contacts`. |
 
 Use React Router for navigation, refresh and Back/Forward. Keep valid setup links ahead of generic defaults. Resolve an unknown tab to the authorized home for that view. Reject inaccessible workspaces through the existing session check. Preserve a single public gym directory and a clear route back to the signed-in workspace.
 

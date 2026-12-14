@@ -1,3 +1,4 @@
+import { contactRoutes } from '../contact/routes.js'
 import { recruitmentRoutes } from '../recruitment/routes.js'
 import { nutritionRoutes } from '../nutrition/routes.js'
 import { workoutRoutes } from '../workouts/routes.js'
@@ -91,6 +92,7 @@ export function createApi(models: Models, port: number, dev = false, now = () =>
     await destroy(req, res)
     res.sendStatus(204)
   })
+  api.use(contactRoutes(models, signedIn, now))
   api.use(recruitmentRoutes(models, signedIn, now))
   api.use(nutritionRoutes(models, signedIn, now))
   api.use(workoutRoutes(models, signedIn, now))

@@ -274,3 +274,26 @@ Ran `npm run typecheck`, `npm test`, `npm run test:e2e` and `git diff --check`. 
 ### MANUAL EVIDENCE REQUIRED
 
 - [ ] Save the three captures above in `EasyFitTrack/Codex-Evidence/03-Build/` as `EFT-040-landing.png`, `EFT-040-sidebar.png` and `EFT-040-drawer.png`. They show the public entry, desktop split and light-theme menu. If a sanitized export is supported, save it there as `EFT-040-build.md`.
+
+## EFT-042 · Public guides and contact inbox
+
+14 December 2026 · Codex workspace · Build, test and review. Owner excerpt from the private session — “Add a contact form in every pages common home page, other details pages”. [CR-002](../BACKLOG.md#cr-002--public-guides-and-contact-inbox) revises the [public site](../docs/landing-dashboard-plan.md). Used one shared guide layout and form for the three roles. The homepage introduces the product, includes a role preview and explains both sides of membership activation. The simplified header keeps gym discovery in the hero.
+
+- [Web form](../apps/web/src/features/contact/ContactForm.tsx) → [shared validation](../packages/profiles/contact.ts) → [API](../apps/api/src/modules/contact/routes.ts) → MongoDB → [reviewer inbox](../apps/web/src/features/contact/ContactInbox.tsx). The service accepts anonymous submissions with CSRF protection, rate limits and retry IDs. Only current platform reviewers can read and resolve messages. The source page gives context without assigning a role.
+- Type checking caught a missing empty demo collection count and a widened test fixture. Corrected both. Localhost initially failed with EPERM in the sandbox. The local rerun of `npm test` passed 57 tests, including malformed requests, replay handling, denied accounts, revoked review access, competing decisions and pagination.
+- A first browser run hit the sign-in limit and timed out locating the status filter. Shared the existing reviewer journey and selected the status control by its accessible role. Preserved the rate limits. Final `npm run typecheck` and `npm run test:e2e` passed, including both builds and 31 Chrome tests. Checked four public pages at 320, 393, 768, 1024 and 1440 CSS pixels in both themes. Retried a lost response, opened the message in the mobile drawer workflow, marked it resolved and checked the archive after refresh.
+- [Homepage](03-build/EFT-042-home.png) · [Member guide](03-build/EFT-042-guide.png) · [Contact inbox](03-build/EFT-042-inbox.png). Local synthetic data only. Physical devices and screen readers remain unchecked. The demo accepts fictional .test addresses, sends no outbound mail and clears its disposable database on restart. No release, commit or deployment for this task.
+
+### MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the linked public page, guide example and expanded synthetic inbox captures in `EasyFitTrack/Codex-Evidence/03-Build/` using their EFT-042 filenames. If a sanitized export is supported, save `EFT-042-build.md` there. Exclude login sheets, real messages and personal account data.
+
+## EFT-043 · FAQ and contact styling
+
+14 December 2026 · Build and test. Redesigned the FAQ as expandable cards with animated answers and restyled the shared contact form in both themes. The category field progressively enhances the native picker. Motion follows the device preference.
+
+TypeScript and both builds passed. The first Chrome run exposed a test that left light mode selected for the next page. The final run passed all 31 tests, including keyboard expansion and dismissal, contact submission through inbox resolution and viewport checks in both themes.
+
+### MANUAL EVIDENCE REQUIRED
+
+- [ ] Save the [expanded desktop FAQ](03-build/EFT-043-faq.png) and [open mobile contact dropdown](03-build/EFT-043-contact.png) in `EasyFitTrack/Codex-Evidence/03-Build/` with their EFT-043 filenames.

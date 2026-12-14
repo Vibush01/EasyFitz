@@ -1,13 +1,13 @@
-.landing-nav, .landing-actions, .landing-role, .landing-card-actions {
+.landing-actions, .landing-role, .landing-card-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
 }
-.landing-nav { gap: clamp(12px, 2vw, 26px); font-size: .88rem; font-weight: 750; }
-.landing-nav a:hover, .landing-text-link:hover { color: var(--accent); text-decoration: underline; }
-.landing-mobile-links { display: none; }
-.landing-header > .primary { padding-inline: 16px; min-height: 42px; font-size: .88rem; }
+.landing-header .primary { padding-inline: 18px; min-height: 42px; font-size: .9rem; }
+.landing-header .signin { display: inline-flex; align-items: center; min-height: 42px; }
+.landing-header .public-actions { gap: clamp(16px, 2vw, 28px); }
+.landing-text-link:hover { text-decoration: underline; }
 .landing .hero {
   min-height: clamp(400px, 40vw, 530px);
   background-image: linear-gradient(90deg, #090a0bf5, #090a0baf 34%, transparent 68%), url('/sprint.jpg');
@@ -52,16 +52,82 @@
   font-size: .95rem;
 }
 .landing-card li::marker { color: var(--accent); }
-.landing-card-actions { margin-top: auto; }
-.landing-text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 750; }
+.landing-card-actions { margin-top: 18px; gap: 12px 20px; }
+.landing-card .role-guide { margin-top: auto; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.landing-text-link { display: inline-flex; gap: 8px; color: var(--accent); align-items: center; min-height: 44px; font-size: .9rem; font-weight: 750; }
 .landing-steps li { padding: 0 12px 12px; border-left: 3px solid var(--accent); }
 .landing-steps h3 { margin: 0 0 8px; }
 .landing-steps p, .landing-faq p { color: var(--subtle); line-height: 1.65; }
-.landing-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
-.landing-faq details { border-bottom: 1px solid var(--line); }
-.landing-faq summary { cursor: pointer; padding: 14px 8px; font-weight: 750; }
-.landing-faq summary:focus-visible, .landing-mobile-links summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.landing-faq p { padding: 0 8px 16px; }
+.landing-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 60px);
+  padding: clamp(20px, 4vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: radial-gradient(ellipse at top left, var(--icon-bg), transparent 65%), var(--card);
+}
+.faq-intro p { max-width: 34ch; }
+.faq-intro a { margin-top: 12px; }
+.faq-list { display: grid; gap: 10px; }
+.faq-list details {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--page);
+  transition: border-color 220ms ease;
+}
+.faq-list details:is([open], :hover) { border-color: var(--accent); }
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 750;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.faq-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--icon-bg);
+  color: var(--accent);
+}
+.faq-toggle::before, .faq-toggle::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.faq-toggle::after { rotate: 90deg; transition: rotate 230ms ease; }
+.faq-list [open] .faq-toggle::after { rotate: 0deg; }
+.faq-list p { padding: 0 16px 18px; max-width: 62ch; }
+
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-list details { interpolate-size: allow-keywords; }
+    .faq-list details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 240ms ease, opacity 200ms ease, content-visibility 240ms allow-discrete;
+    }
+    .faq-list details[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-list details, .faq-toggle::after { transition: none; }
+}
 .landing-close {
   margin-top: clamp(38px, 6vw, 78px);
   display: flex;
@@ -75,26 +141,8 @@
   background: var(--icon-bg);
 }
 .landing-close h2 { margin: 0; }
-@media (max-width: 1023px) {
-  .landing-desktop-links, .landing-header > .primary { display: none; }
-  .landing-mobile-links { display: block; position: relative; }
-  .landing-mobile-links summary { cursor: pointer; padding: 12px 6px; font-size: .85rem; font-weight: 750; }
-  .landing-mobile-links .landing-nav {
-    position: absolute;
-    z-index: 2;
-    right: 0;
-    min-width: 155px;
-    display: grid;
-    gap: 0;
-    padding: 8px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
-  }
-  .landing-mobile-links a { display: block; padding: 12px; }
-}
 @media (max-width: 740px) {
-  .landing-grid, .landing-faq { grid-template-columns: 1fr; }
+  .landing-faq { grid-template-columns: minmax(0, 1fr); }
   .landing .hero {
     min-height: 400px;
     background-image: linear-gradient(0deg, #090a0b 2%, #090a0b92 57%, #090a0b00 88%), url('/sprint.jpg');
@@ -102,22 +150,84 @@
     background-size: cover;
   }
 }
-@media (max-width: 380px) {
-  .landing-header { gap: 4px; }
-  .landing-header > div { gap: 5px; }
-  .landing-mobile-links summary { padding-inline: 4px; }
+.landing-lead, .role-hero p, .walkthrough p, .role-guide-body p {
+  max-width: 65ch;
+  color: var(--subtle);
+  line-height: 1.7;
 }
-.landing-preview h3 { margin-top: 0; }
-.landing-preview dl { font-size: .9rem; }
-.landing-preview dl > div {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
+.landing-lead { margin: -8px 0 26px; }
+.landing-steps, .role-guide-body ol { counter-reset: step; }
+.landing-steps li, .role-guide-body li { counter-increment: step; }
+.landing-steps li::before, .role-guide-body li::before {
+  display: block;
+  content: counter(step, decimal-leading-zero);
+  font: 400 1.35rem/1.25 Anton, Impact, sans-serif;
+  color: var(--accent);
+  margin-bottom: 16px;
 }
-.landing-preview dt, .landing-preview-caption { color: var(--subtle); }
-.landing-preview dd { font-weight: 750; }
-.landing-preview-caption { margin-top: 9px; font-size: .8rem; }
-.landing-state { color: var(--accent); }
+.walkthrough, .role-hero {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(22px, 5vw, 70px);
+  padding: clamp(24px, 4.5vw, 66px);
+  background: radial-gradient(ellipse at 100% 0%, var(--icon-bg), transparent 78%), var(--card);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+}
+.walkthrough-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.walkthrough-options button {
+  padding: 9px 15px;
+  border-radius: 25px;
+  border: 1px solid var(--control);
+  font-size: .86rem;
+  font-weight: 750;
+  min-height: 44px;
+}
+.walkthrough-options button[aria-pressed=true] { background: var(--lime); color: #101510; border-color: var(--lime); }
+.walkthrough-options button:hover { border-color: var(--accent); }
+.walkthrough h3 { margin: 24px 0 8px; }
+.walkthrough .landing-text-link { margin-top: 12px; }
+.landing-example { background: var(--page); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 36px); }
+.landing-kicker { display: flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.landing-example h3 { margin: 18px 0; font-size: clamp(1.2rem, 2vw, 1.65rem); }
+.landing-example dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+.landing-example dt { color: var(--subtle); }
+.landing-example dd { font-weight: 750; }
+.landing-example dl > div:last-child { padding-bottom: 0; }
+.role-hero { margin-top: 16px; }
+.role-hero h1 { text-wrap: balance; font: 400 clamp(2.5rem, 4.8vw, 4.7rem)/1.09 Anton, Impact, sans-serif; text-transform: uppercase; margin: 22px 0; }
+.role-hero .landing-card-actions { margin-top: 26px; }
+.role-guide-body { display: grid; grid-template-columns: 1fr 1.85fr; gap: clamp(20px, 5vw, 60px); }
+.role-guide-body li { display: flex; gap: clamp(16px, 2vw, 30px); padding-block: 28px; border-bottom: 1px solid var(--line); }
+.role-guide-body li:first-child { padding-top: 0; }
+.role-guide-body li h3 { margin: 0 0 8px; line-height: 1.25; }
+.landing-close .landing-actions { margin-top: 0; gap: 24px; }
+@media (max-width: 960px) {
+  .landing-card .primary { padding-inline: 12px; font-size: .88rem; }
+  .landing-card-actions { gap: 8px 14px; }
+  .walkthrough-options button { padding-inline: 10px; }
+}
+@media (max-width: 820px) {
+  .landing-grid, .walkthrough, .role-hero, .role-guide-body { grid-template-columns: minmax(0, 1fr); }
+  .role-guide-body h2 { margin-bottom: 6px; }
+  .landing-steps { gap: 24px; }
+}
+@media (max-width: 560px) {
+  .landing-header .public-actions { gap: 10px; }
+  .landing-header .primary { padding-inline: 11px; min-height: 38px; font-size: .8rem; }
+  .landing-header { gap: 6px; }
+  .landing-header .brand { font-size: 1rem; }
+  .landing-header .brand img { width: 23px; margin-right: 5px; }
+  .landing-actions { gap: 8px; }
+  .landing .hero a { font-size: .85rem; padding-inline: 12px; gap: 6px; }
+  .walkthrough-options button { font-size: .78rem; padding-inline: 8px; }
+  .landing-example { font-size: .9rem; }
+}
+@media (max-width: 370px) {
+  .landing-header .brand { font-size: 0; }
+  .landing-header .brand img { width: 32px; }
+  .landing .hero { padding-inline: 16px; }
+  .landing .hero a { padding-inline: 9px; }
+  .walkthrough, .role-hero { padding: 18px; }
+}

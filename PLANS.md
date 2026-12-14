@@ -2,6 +2,8 @@
 
 ## Resume here
 
+**14 December 2026 · Public site follow-up** — [CR-002](BACKLOG.md#cr-002--public-guides-and-contact-inbox) implements REQ-109–110 locally on top of `b41853a`. The homepage, three guides and private contact inbox passed type checking, 57 API tests and 31 browser tests. [EFT-042](evidence/development-log.md#eft-042--public-guides-and-contact-inbox) records the changes. Review these pages before Part 1.4. The rest of the dashboard is unchanged.
+
 **14 December 2026 · IP-01.1–1.3 implemented locally** — The public landing page, shared desktop sidebar and mobile drawer are available for the synthetic demo. [IP-01](docs/landing-dashboard-plan.md) lists scope and acceptance checks. [EFT-040](evidence/development-log.md#eft-040--landing-page-and-shared-navigation) records the implementation. The next UI part is 1.4, the member dashboard overview. Product feature additions remain in IP-02.
 
 **13 December 2026 · Stage 5 local review complete for the synthetic competition demo.** The [Stage 5 record](evidence/05-review/README.md) covers four fixes. After the [demo login update](evidence/development-log.md#eft-037--demo-login), 54 API tests and 28 Chrome tests passed, including all six journeys. The [API contract](docs/api-contract.md) covers 43 routes. [Build scope is frozen](docs/product/mvp-scope.md#stage-3-freeze). See the [eight-stage status](#eight-stage-status).
@@ -45,7 +47,7 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 | 2.3 | MongoDB ownership, relationships, embedding, indexes and discovery | Designed. Identity, profile, gym, membership, workout, nutrition, weight and recruitment storage implemented. Later collections pending. |
 | 2.4 | Authentication, authorization and privacy | Architecture approved. Demo checks specified. Review real-user controls before a future public rollout. |
 | 2.5 | Role navigation, themes and accessibility | Keyboard, theme, contrast and layout checks completed in local Chrome. Physical devices and screen readers unverified. |
-| 2.6 | API contracts, validation, error handling and transitions | 43 implemented routes including health probes. |
+| 2.6 | API contracts, validation, error handling and transitions | 43 baseline routes plus 3 website contact endpoints locally. |
 | 2.7 | Tests, release, recovery and CI | Local tests running. Release rehearsal, recovery and CI pending. |
 | 2.8 | Acceptance criteria, estimates and dependencies | Ten-part estimate and six journeys documented. Revisit timing as work lands. |
 
@@ -68,8 +70,8 @@ The [competition scope](docs/product/mvp-scope.md) is approved. All 108 requirem
 
 | Stage | Part | Status |
 | --- | --- | --- |
-| 4 · Test | API and database checks | 54 passing after the login fix |
-| 4 | Browser checks | 28 passing in Chrome after the login fix |
+| 4 · Test | API and database checks | 57 passing with website contact checks |
+| 4 | Browser checks | 31 passing in Chrome with the public guides and inbox |
 | 4 | Linked six-journey regression and final access checks | Passed locally with disposable data. Recheck on the final release candidate |
 | 5 · Review | Code, privacy and interface checks | [Complete for the local demo](evidence/05-review/README.md) |
 | 5 | Independent session and grant checks, accessibility, fixes and retesting | Separate Codex review pass complete. Four findings fixed and retested. No external assessment. |

@@ -19,7 +19,7 @@ test('desktop navigation, keyboard control and saved theme', async ({ page }) =>
   await expect(page.getByRole('status')).toHaveText('System online')
   await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: 'test-results/light.png', fullPage: true })
-  await page.getByRole('navigation', { name: 'Explore' }).getByRole('link', { name: 'Who it’s for' }).press('Enter')
+  await page.getByRole('banner').getByRole('link', { name: 'Get started' }).press('Enter')
   await expect(page).toHaveURL('/#audiences')
   await expect(page.locator('#audiences')).toBeFocused()
   await page.getByRole('link', { name: 'Member sign in', exact: true }).press('Enter')

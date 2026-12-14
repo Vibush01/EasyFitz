@@ -46,3 +46,7 @@ Comprehensive accounting and salaries, advanced staff permissions, independent c
 - Personal tracking works without a gym. Calculated targets are the desired long-term default. Manual targets are the committed starting point.
 - No separate fees for custom plans. Independent coaching packages are deferred.
 - Complete the [six demo journeys](user-journeys.md) before allocating effort to conditional work. Discuss any scope changes with the owner.
+
+## Local follow-up · 14 December 2026
+
+[CR-002](../../BACKLOG.md#cr-002--public-guides-and-contact-inbox) adds public role guides and a platform contact inbox to the local synthetic build. It does not change the six baseline journeys. Release selection remains open. Website enquiries have no gym ticket, email delivery, live chat or moderation side effects.

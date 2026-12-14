@@ -11,7 +11,7 @@ type MenuGroup = { label: string, items: MenuItem[] }
 
 export function workspaceSection(view: View, query: URLSearchParams) {
   const tab = query.get('tab')
-  if (view === 'admin') return 'reviews'
+  if (view === 'admin') return tab === 'contacts' ? 'contacts' : 'reviews'
   if (query.get('setup') === 'gym') return 'register'
   if (view === 'owner') return tab === 'memberships' || tab === 'hiring' ? tab : 'gym'
   if (tab === 'jobs' && view === 'trainer') return 'jobs'
@@ -37,6 +37,7 @@ export function dashboardNavigation(view: View, section: string, query: URLSearc
 
   if (view === 'admin') {
     groups.push({ label: 'Gym verification', items: [item('reviews', 'Review queue', 'admin')] })
+    groups.push({ label: 'Platform support', items: [item('contacts', 'Contact inbox', 'mail', '?tab=contacts')] })
   } else if (view === 'owner') {
     const registerQuery = new URLSearchParams({ setup: 'gym' })
     if (gym) registerQuery.set('gym', gym)

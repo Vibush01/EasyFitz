@@ -1,3 +1,4 @@
+import { ContactInbox } from '../contact/ContactInbox'
 import { TrainerJobs } from '../recruitment/Recruitment'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
@@ -196,6 +197,7 @@ export function Workspace({ tools }: { tools: ReactNode }) {
     {error && <p className="dashboard-error" role="alert">{error}</p>}
     {section === 'register' ? <RegisterGym user={user}/> :
       role.id === 'owner' ? <OwnerPanel key={user.gymIds.toSorted().join(':')} user={user}/> :
+      section === 'contacts' ? <ContactInbox user={user}/> :
       section === 'reviews' ? <AdminPanel user={user}/> :
       section === 'memberships' ? <div className="business"><Memberships user={user}/></div> :
       section === 'workouts' ? <Workouts user={user}/> :

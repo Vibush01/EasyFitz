@@ -1,4 +1,5 @@
 const paths = {
+  mail: <><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></>,
   home: <path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/>,
   person: <><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></>,
   menu: <path d="M3 6h18M3 12h18M3 18h18"/>,

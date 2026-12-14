@@ -9,7 +9,7 @@
 | J4–J5 | Discovery, plan requests, decisions, full payment, activation and expiry | No further routes for the core membership flow |
 | J6 | Trainer profile, switching, vacancies, applications and hiring decisions | Staff onboarding is outside the demo |
 
-The implemented sections cover 43 method and path pairs including the probes.
+The baseline covers 43 method and path pairs including the probes. The local website follow-up adds three for a total of 46.
 
 ## Request and response rules
 
@@ -206,3 +206,15 @@ Enforce one application per trainer and vacancy. Reject ineligible applicants be
 The [recruitment inputs](../packages/profiles/recruitment.ts) require a 2–80 character title, a 10–600 character description and a boolean `verifiedOnly`. An optional UUID `Idempotency-Key` on vacancy creation returns the original vacancy on an identical retry and 409 for a different payload. Filter the vacancy list by `gym` and an owner queue by `vacancy`. Both filters take a gym or vacancy ID. The owner gym list includes `publishedRevision` when approved content exists. The last published listing stays in use during private edits.
 
 Application bodies accept an optional `message` of up to 400 characters. The server derives the trainer and employer. A submitted snapshot shares only the trainer’s name, summary, experience, specializations, verification flag and message with that gym. The owner submits `{"decision":"shortlisted"}`, `{"decision":"accepted"}` or `{"decision":"rejected"}`. A missing trainer profile or required verification returns 403. An inaccessible gym or application returns 404. A duplicate submission or invalid transition returns 409. Reload the relevant queue before another decision.
+
+## Website contact · Local follow-up
+
+[Shared fields](../packages/profiles/contact.ts) · [Routes](../apps/api/src/modules/contact/routes.ts) · [Checks](../apps/api/tests/contact.test.ts)
+
+| Route | Access and input | Result |
+| --- | --- | --- |
+| POST /contact | Public with session CSRF and origin. Name, fictional .test email, category, subject, message, source page and submissionId UUID. Ten attempts per IP per minute. | 204 with no message details. Identical retries return 204. A changed payload under the same ID returns 409. |
+| GET /admin/contacts | Current platform reviewer. Optional status (open by default or resolved), category and cursor. | Up to 20 entries in descending ID order and nextCursor. Includes sender fields, content, source, createdAt and resolvedAt. |
+| POST /admin/contacts/{id}/resolve | Current platform reviewer, no parameters beyond the ID, no body required. | 204. Atomically stamp resolution time and reviewer on an open record. Missing or already resolved returns 409. |
+
+Source and sender details are unverified visitor input. They grant no access. The inbox excludes internal reviewer and retry identifiers. The demo sends no emails. Refresh the inbox to see new submissions.

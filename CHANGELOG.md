@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-14 · Public guides and contact inbox
+
+- Simplified the public header, kept Browse gyms in the hero and added a role preview, a membership walkthrough and three detailed guides.
+- Added a shared contact form and an admin inbox with filtering, duplicate protection and resolution history. Only synthetic demo data is supported.
+
 ## 2026-12-14 · Landing page and dashboard navigation
 
 - Added public entry points for members, trainers and gym owners. Reviewers use existing private sign-in.

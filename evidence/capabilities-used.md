@@ -35,3 +35,4 @@
 | EFT-038 | Git and local file checks | Reviewed pending files, screenshots, evidence links and private file exclusions. |
 | EFT-039 | Visual reference review and local source inspection | Compared four dashboard references with current routes, role grants, styles and browser coverage. Documented a proposed implementation sequence. |
 | EFT-040 | React, React Router, TypeScript, CSS Grid, native dialog and Playwright | Built role-based navigation and checked sign-in, branch selection, responsive layout and keyboard focus. |
+| EFT-042 | React, Router, Zod, MongoDB, Supertest and Playwright | Built public guides and tested message delivery, retry handling, admin isolation, resolution and responsive layout. |

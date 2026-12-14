@@ -12,12 +12,14 @@ import { PublicGym } from './features/gyms/Business'
 import { roles } from './features/auth/roles'
 import { AccountForm, Missing, Workspace } from './features/auth/Account'
 
-import { LandingNavigation, LandingPage } from './features/landing/LandingPage'
+import { audiences } from './features/landing/audiences'
+import { LandingPage, RolePage } from './features/landing/LandingPage'
 
 function App() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const dashboard = pathname.startsWith('/account/')
-  const landing = pathname === '/'
+  const audience = audiences.find(item => item.path === pathname)
+  const landing = pathname === '/' || !!audience
   const [demo, setDemo] = useState<boolean>()
   const [user, setUser] = useState<Session>()
   useEffect(() => {
@@ -36,17 +38,23 @@ function App() {
   useLayoutEffect(() => {
     if (!pathname.startsWith('/account/')) {
       const role = roles.find(item => pathname === '/workspaces/' + item.id)
-      const page = pathname === '/' ? 'Home' : pathname === '/register' ? 'Create account' :
+      const page = audience ? audience.name + ' guide' : pathname === '/' ? 'Home' : pathname === '/register' ? 'Create account' :
         pathname === '/login' ? 'Sign in' : pathname === '/gyms' ? 'Find a gym' :
         pathname.startsWith('/gyms/') ? 'Gym details' : role ? role.name + ' sign in' : 'Page not found'
       document.title = page + ' · EasyFitTrack'
     }
-    document.querySelector('main')?.focus()
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const target = hash === '#audiences' || hash === '#contact' ? document.getElementById(hash.slice(1)) : null
+    if (target) {
+      target.focus()
+      target.scrollIntoView()
+    } else {
+      document.querySelector('main')?.focus()
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, hash, audience])
 
   const tools = <>
-    <span className="demo">{demo === undefined ? 'Local' : demo ? 'Demo' : 'External'}</span>
+    {!landing && <span className="demo">{demo === undefined ? 'Local' : demo ? 'Demo' : 'External'}</span>}
     <button className="theme" onClick={() => setLight(!light)}
       aria-label={'Switch to ' + (light ? 'dark' : 'light') + ' mode'}>
       <Icon name={light ? 'moon' : 'sun'} size={20}/>
@@ -60,20 +68,18 @@ function App() {
           <img src="/mark.svg" alt="" width="34" height="30"/>
           EasyFit<span>Track</span>
         </Link>
-        {landing && <div className="landing-desktop-links"><LandingNavigation/></div>}
-        <div className="flex items-center gap-4">
-          {landing && <details className="landing-mobile-links" onClick={event => {
-            if (event.target instanceof Element && event.target.closest('a')) event.currentTarget.open = false
-          }}><summary>Explore</summary><LandingNavigation/></details>}
+        <nav className="public-actions flex items-center gap-4" aria-label="Account">
+          {landing && !user && <Link to={audience ? '/register?start=' + audience.id : '/#audiences'} className="primary">Get started</Link>}
           {user ? <Link className="signin" to={'/account/' + user.views[0]}>Account</Link> :
             <Link className="signin" to="/login">Sign in</Link>}
           {tools}
-        </div>
-        {landing && !user && <a href="#audiences" className="primary">Get started <Icon name="arrow" size={16}/></a>}
+        </nav>
       </header>}
       <main tabIndex={-1} className="grow outline-none">
         <Routes>
           <Route path="/" element={<LandingPage user={user}/>}/>
+          {audiences.map(item => <Route key={item.id} path={item.path}
+            element={<RolePage key={item.id} role={item} user={user}/>}/>)}
           <Route path="/workspaces/:roleId" element={<AccountForm demo={demo} key={pathname}/>}/>
           <Route path="/login" element={<AccountForm demo={demo} key="login"/>}/>
           <Route path="/register" element={<AccountForm demo={demo} key="register" register/>}/>
