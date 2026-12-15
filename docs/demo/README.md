@@ -19,6 +19,17 @@ Each account uses its ID followed by `@easyfit.test`. For example, the first own
 | member4 | Simultaneous active memberships at A and B. |
 | member5, member6 | Expired five and twenty days ago. Both lose gym services immediately. Only member5 is within the future chat and ticket window. |
 
+## Dashboard walkthrough
+
+Start with `npm run dev:demo` and open the printed Local URL. Use **Close sidebar** in the desktop toolbar to expand the current view. **Open sidebar** restores navigation. The preference survives reloads. Below 1024px, **Menu** opens the same links and **Escape** closes them.
+
+| Try this account | What to check |
+| --- | --- |
+| member1 | Open **Dashboard** to view the saved goal and today’s nutrition. Choose **Log workout**, **Add food** or **Log weight** to go straight to an editor. Open **Profile** for all preferences. Accounts without a saved fitness profile start with setup. |
+| trainer3 | Inspect **Application updates**, open **My applications** and reload. Switch to **Member** to access personal data without another sign-in. |
+| owner2 | Change **Active gym** between Summit Loop and Cedar Steps. Check different plans and whether the listing is public. Open **Hiring** and switch again to verify branch selection. |
+| admin1 | Use the private sign-in or the general login. Check **Pending**, **Approved** and **Rejected**, then open **Contact inbox** for website messages. |
+
 ## Available profile demo
 
 Start with member1 to edit saved home preferences or member2 for first-time setup. Add a trainer profile, then select Member to see the same fitness preferences. Trainer1 and trainer3 start verified. Trainer2 and trainer4 start unverified. These fictional flags are read-only. Choosing a gym preference or interest in coaching does not create any membership or employment record.

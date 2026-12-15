@@ -41,5 +41,6 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-041 | Ship | [UI source checkpoint](07-ship/README.md#eft-041--landing-page-and-sidebar-checkpoint) | IP-01.1–1.3 source and evidence |
 | EFT-042 | Build and test | [Public guides and contact inbox](development-log.md#eft-042--public-guides-and-contact-inbox) | Public navigation, contact retries, reviewer access and resolution |
 | EFT-043 | Build and test | [FAQ and contact styling](development-log.md#eft-043--faq-and-contact-styling) | Animated disclosures, themed contact form and keyboard checks |
+| EFT-044 | Build, test and review | [Four dashboard views](development-log.md#eft-044--four-dashboard-views) | Revised sidebar, personal shortcuts, branch isolation, private queue and seven screenshots |
 
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

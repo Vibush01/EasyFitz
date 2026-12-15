@@ -3,7 +3,11 @@ import { Link, useLocation } from 'react-router'
 import { Icon } from '../../app/Icon'
 import type { Session } from '../auth/client'
 import type { dashboardNavigation } from './navigation'
+import { useIndiaDay } from './useIndiaDay'
 import './dashboard.css'
+
+const sidebarKey = 'easyfittrack.sidebar'
+const today = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' })
 
 type Props = ReturnType<typeof dashboardNavigation> & {
   role: string
@@ -16,17 +20,29 @@ type Props = ReturnType<typeof dashboardNavigation> & {
 
 export function DashboardLayout({ role, user, groups, title, tools, children, busy, logout }: Props) {
   const { key } = useLocation()
+  const day = useIndiaDay()
   const dialog = useRef<HTMLDialogElement>(null)
   const content = useRef<HTMLElement>(null)
   const prior = useRef({ key, title })
   const [open, setOpen] = useState(false)
+
+  const [collapsed, setCollapsed] = useState(() => {
+    try { return localStorage.getItem(sidebarKey) === 'closed' } catch { return false }
+  })
+  function toggleSidebar() {
+    setCollapsed(!collapsed)
+    try { localStorage.setItem(sidebarKey, collapsed ? 'open' : 'closed') } catch { /* Session only */ }
+  }
+  const initials = user.name.split(' ').slice(0, 2).map(part => part[0]).join('').toUpperCase()
 
   useLayoutEffect(() => {
     document.title = title + ' · ' + role + ' · EasyFitTrack'
     const moved = prior.current.key !== key
     const closing = moved && dialog.current?.open
     if (closing) dialog.current?.close()
-    if (closing || prior.current.title !== title) content.current?.focus()
+    if (closing || (prior.current.title !== title && !content.current?.contains(document.activeElement))) {
+      content.current?.focus()
+    }
     prior.current = { key, title }
   }, [key, role, title])
 
@@ -59,29 +75,38 @@ export function DashboardLayout({ role, user, groups, title, tools, children, bu
     </nav>
   }
 
-  return <div className="dashboard">
+  return <div className="dashboard" data-collapsed={collapsed}>
     <button className="skip" onClick={() => content.current?.focus()}>Skip to {title}</button>
-    <aside className="dashboard-sidebar">
-      <Link className="brand flex items-center" to="/" aria-label="EasyFitTrack home">
-        <img src="/mark.svg" alt="" width="34" height="30"/>EasyFit<span>Track</span>
-      </Link>
-      <p className="dashboard-role">{role} workspace</p>
-      {renderLinks()}
+    <aside className="dashboard-sidebar" id="desktop-sidebar" inert={collapsed} aria-hidden={collapsed}>
+      <div className="sidebar-frame">
+        <Link className="brand flex items-center" to="/" aria-label="EasyFitTrack home">
+          <img src="/mark.svg" alt="" width="34" height="30"/>EasyFit<span>Track</span>
+        </Link>
+        {renderLinks()}
+      </div>
     </aside>
     <div className="dashboard-main">
       <header className="dashboard-toolbar">
+        <button className="dashboard-toggle" type="button" aria-controls="desktop-sidebar"
+          aria-expanded={!collapsed} aria-label={collapsed ? 'Open sidebar' : 'Close sidebar'}
+          title={collapsed ? 'Open sidebar' : 'Close sidebar'} onClick={toggleSidebar}>
+          <Icon name="panel" size={21}/>
+        </button>
         <button className="dashboard-menu" type="button" aria-haspopup="dialog"
           aria-expanded={open} aria-controls="workspace-menu" onClick={() => {
             dialog.current?.showModal()
             setOpen(true)
           }}><Icon name="menu" size={20}/> Menu</button>
-        <span className="dashboard-location">{role} <span aria-hidden="true">/</span> {title}</span>
+        <span className="dashboard-location">{role} <span aria-hidden="true">/</span> <strong>{title}</strong></span>
         <div className="dashboard-tools">{tools}</div>
+        <div className="dashboard-user">
+          <span aria-hidden="true">{initials}</span><h2>{user.name}</h2>
+        </div>
       </header>
       <div className="account-page dashboard-body">
         <div className="dashboard-heading">
           <h1>{role} workspace</h1>
-          <h2>{user.name}</h2>
+          <span>{today.format(new Date(day))}</span>
         </div>
         <section ref={content} className="profile-panel dashboard-content" aria-label={title} tabIndex={-1}>{children}</section>
       </div>

@@ -103,6 +103,26 @@ function AddPlan({ user, gym, done, cancel }: { user: Session, gym: Gym, done: (
   </ActionForm>
 }
 
+function BranchTasks({ user, id }: { user: Session, id: string }) {
+  const [version, setVersion] = useState(0)
+  const path = 'owner/gyms/' + id + '/memberships?status=requested&limit=10'
+  const { value, error } = useResource<{ items: MembershipView[], nextCursor: string | null }>(path, user, version)
+  return <div className="branch-tasks">
+    <div>
+      <Icon name="card"/>
+      <div><strong>Membership requests</strong>
+        {value ? <p>{value.items.length ? value.items.length + (value.nextCursor ? '+' : '') + ' awaiting review' :
+          'No pending requests'}</p> : <Loading error={error} retry={() => setVersion(version + 1)}/>}</div>
+      <Link to={'?gym=' + id + '&tab=memberships'}>Manage members <Icon name="arrow" size={16}/></Link>
+    </div>
+    <div>
+      <Icon name="briefcase"/>
+      <div><strong>Trainer recruitment</strong><p>Post roles and review applicants.</p></div>
+      <Link to={'?gym=' + id + '&tab=hiring'}>Manage vacancies <Icon name="arrow" size={16}/></Link>
+    </div>
+  </div>
+}
+
 function OwnerDetail({ user, id, refresh }: { user: Session, id: string, refresh: () => void }) {
   const path = 'owner/gyms/' + id
   const { value: gym, error } = useResource<Gym>(path, user, 0)
@@ -110,32 +130,35 @@ function OwnerDetail({ user, id, refresh }: { user: Session, id: string, refresh
   const cancel = () => setMode(null)
   if (!gym) return <Loading error={error} retry={refresh}/>
   const locked = gym.status === 'pending'
-  return <div className="profile-card">
-    <div className="business-line">
-      <span className={'state ' + gym.status}>{gym.status === 'approved' ? 'Verified' : gym.status}</span>
-      <span>Revision {gym.revision}</span>
-    </div>
-    <h2>{gym.name}</h2>
-    <p>{gym.area}</p>
-    {gym.publishedRevision ? <Link className="public-link" to={'/gyms/' + id}>View public listing · Revision {gym.publishedRevision} ↗</Link> :
-      <p className="visibility">Private · Only approved listings are public</p>}
-    {locked && <p className="notice">Under review. Editing resumes after the decision.</p>}
-    {gym.reason && <p className="notice">Reviewer feedback · {gym.reason}</p>}
-    {mode === 'edit' ? <ActionForm user={user} path={path} method="PATCH" label="Save changes" done={refresh}
-      cancel={cancel} fields={form => ({ ...Object.fromEntries(form), revision: gym.revision })}>
-      <DetailsFields gym={gym}/>
-    </ActionForm> : <>
-      <p className="description">{gym.description}</p>
-      <Plans listing={gym}/>
-      {mode === 'plan' && <AddPlan user={user} gym={gym} done={refresh} cancel={cancel}/>}
-      {mode === 'submit' && <Evidence user={user} gym={gym} done={refresh} cancel={cancel}/>}
+  return <div className="branch-overview">
+    <div className="profile-card branch-info">
+      <div className="business-line">
+        <span className={'state ' + gym.status}>{gym.status === 'approved' ? 'Verified' : gym.status}</span>
+        <span>Revision {gym.revision}</span>
+      </div>
+      <h2>{gym.name}</h2>
+      <p>{gym.area}</p>
+      {gym.publishedRevision ? <Link className="public-link" to={'/gyms/' + id}>View public listing · Revision {gym.publishedRevision} ↗</Link> :
+        <p className="visibility">Private · Only approved listings are public</p>}
+      {locked && <p className="notice">Under review. Editing resumes after the decision.</p>}
+      {gym.reason && <p className="notice">Reviewer feedback · {gym.reason}</p>}
       {!locked && !mode && <div className="form-actions">
         <button className="plain" onClick={() => setMode('edit')}>Edit details</button>
-        <button className="plain" onClick={() => setMode('plan')}>Add plan</button>
+        <button className={gym.plans.length ? 'plain' : 'primary'} onClick={() => setMode('plan')}>Add plan</button>
         {gym.status !== 'approved' && <button className="primary" disabled={!gym.plans.length}
           onClick={() => setMode('submit')}>Request verification <Icon name="arrow" size={17}/></button>}
       </div>}
-    </>}
+      {mode === 'edit' ? <ActionForm user={user} path={path} method="PATCH" label="Save changes" done={refresh}
+        cancel={cancel} fields={form => ({ ...Object.fromEntries(form), revision: gym.revision })}>
+        <DetailsFields gym={gym}/>
+      </ActionForm> : <>
+        <p className="description">{gym.description}</p>
+        {mode === 'plan' && <AddPlan user={user} gym={gym} done={refresh} cancel={cancel}/>}
+        {mode === 'submit' && <Evidence user={user} gym={gym} done={refresh} cancel={cancel}/>}
+      </>}
+    </div>
+    {!mode && gym.publishedRevision && <BranchTasks user={user} id={id}/>}
+    {mode !== 'edit' && <div className="profile-card branch-plans"><Plans listing={gym}/></div>}
   </div>
 }
 
@@ -161,7 +184,7 @@ export function OwnerPanel({ user }: { user: Session }) {
   const managing = params.get('tab') === 'memberships'
   const hiring = params.get('tab') === 'hiring'
   return <div className="business">
-    <div className="business-tools">
+    <div className="business-tools branch-switch">
       <label>Active gym<select value={id ?? ''} onChange={event => setParams({ gym: event.target.value, ...(managing && { tab: 'memberships' }), ...(hiring && { tab: 'hiring' }) })}>
         {!gyms.some(g => g.id === id) && <option disabled value={id ?? ''}>Choose a gym</option>}
         {gyms.map(gym => <option key={gym.id} value={gym.id}>{gym.name} · {gym.area}</option>)}
@@ -243,30 +266,38 @@ export function AdminPanel({ user }: { user: Session }) {
   const [id, setId] = useState('')
   const [message, setMessage] = useState('')
   const [version, setVersion] = useState(0)
-  const { value: rows, error } = useResource<ReviewSummary[]>('admin/reviews?status=' + filter, user, version, true)
+  const { value: reviews, error } = useResource<ReviewSummary[]>('admin/reviews', user, version, true)
+  const rows = reviews?.filter(review => review.status === filter)
   function refresh() {
     setId('')
     setMessage('')
     setVersion(v => v + 1)
   }
   return <div className="business">
-    <div className="business-tools">
-      <label>Review status<select value={filter} onChange={event => { setFilter(event.target.value); refresh() }}>
-        <option value="pending">Pending</option>
-        <option value="approved">Approved</option>
-        <option value="rejected">Rejected</option>
-      </select></label>
+    {id && <div className="business-tools">
       <button onClick={refresh} aria-label="Refresh reviews"><Icon name="refresh" size={19}/></button>
-    </div>
+    </div>}
+    {!id && <div className="review-filters" role="group" aria-label="Review status">
+      {['pending', 'approved', 'rejected'].map(status =>
+        <button key={status} aria-pressed={filter === status} onClick={() => { setFilter(status); setMessage('') }}>
+          {status[0]!.toUpperCase() + status.slice(1)}
+          <strong>{reviews ? reviews.filter(row => row.status === status).length : '–'}</strong>
+        </button>)}
+    </div>}
     {message && <p role="status" className="notice">{message}</p>}
     {id ? <ReviewDetail key={id} id={id} user={user} close={refresh} decided={text => { refresh(); setMessage(text) }}/> :
-      <div className="profile-card">
-        <span className="eyebrow">Gym verification</span>
-        <h2>Review queue</h2>
+      <div className="profile-card verification-queue">
+        <div className="business-tools">
+          <div><span className="eyebrow">Gym verification</span>
+            <h2>Review queue</h2></div>
+          <button onClick={refresh} aria-label="Refresh reviews"><Icon name="refresh" size={19}/></button>
+        </div>
         {!rows ? <Loading error={error} retry={refresh}/> :
           rows.length === 0 ? <p>No {filter} submissions.</p> :
           rows.map(item => <button className="review-row" key={item.id} onClick={() => { setMessage(''); setId(item.id) }}>
-            <span><strong>{item.name}</strong><small>Revision {item.revision} · {dateFormat.format(new Date(item.submittedAt))} IST</small></span>
+            <span className="review-gym"><Icon name="owner" size={20}/><strong>{item.name}</strong></span>
+            <span>Revision {item.revision}</span>
+            <time dateTime={item.submittedAt}>{dateFormat.format(new Date(item.submittedAt))} IST</time>
             <Icon name="arrow" size={18}/>
           </button>)}
       </div>}

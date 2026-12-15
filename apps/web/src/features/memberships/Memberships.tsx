@@ -1,15 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { membershipStates, paymentMethods, type MembershipView, type Plan } from '@easyfittrack/profiles/gyms'
 import type { Session } from '../auth/client'
 import { Icon } from '../../app/Icon'
 import { ActionForm } from '../gyms/ActionForm'
 import { Loading, price, useResource } from '../gyms/resources'
+import { membershipLabels, useMembershipExpiry } from './membershipStatus'
 import './memberships.css'
 
-const labels = {
-  requested: 'Requested', awaitingPayment: 'Awaiting payment', active: 'Active', expired: 'Expired', rejected: 'Rejected',
-}
 const methods = { cash: 'Cash', upi: 'UPI', card: 'Card', bankTransfer: 'Bank transfer' }
 const dates = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })
 function date(value: string) {
@@ -72,7 +70,7 @@ function RecordCard({ row, user, owner, refresh }: {
   return <article className="membership" aria-label={owner ? row.memberName : row.gymName}>
     <div className="member-line">
       <h3>{owner ? row.memberName : row.gymName}</h3>
-      <span className={'badge ' + status}>{labels[status]}</span>
+      <span className={'badge ' + status}>{membershipLabels[status]}</span>
     </div>
     <div className="member-line terms-line">
       <span>{plan.title} · {plan.durationValue} {plan.durationValue === 1 ? 'month' : plan.durationUnit}</span>
@@ -100,13 +98,7 @@ export function Memberships({ user, gym }: Props) {
     setNotice(text)
     setVersion(v => v + 1)
   }
-  useEffect(() => {
-    if (!rows) return
-    const next = Math.min(...rows.filter(r => r.access && r.endsAt).map(r => Date.parse(r.endsAt!)))
-    if (!Number.isFinite(next)) return
-    const timer = window.setTimeout(() => setVersion(v => v + 1), Math.max(1000, Math.min(next - Date.now(), 86400000)))
-    return () => clearTimeout(timer)
-  }, [rows])
+  useMembershipExpiry(rows, setVersion)
   return <section className="profile-card memberships">
     <span className="eyebrow">{gym ? gym.name : 'Personal account'}</span>
     <div className="member-line">
@@ -116,7 +108,7 @@ export function Memberships({ user, gym }: Props) {
     {gym && <div className="business-tools">
       <label>Membership status<select value={filter} onChange={event => { setFilter(event.target.value); setNotice('') }}>
         <option value="">All statuses</option>
-        {membershipStates.map(s => <option key={s} value={s}>{labels[s]}</option>)}
+        {membershipStates.map(s => <option key={s} value={s}>{membershipLabels[s]}</option>)}
       </select></label>
     </div>}
     {notice && <p role="status" className="notice">{notice}</p>}

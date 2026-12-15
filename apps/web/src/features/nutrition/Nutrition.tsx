@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { categories, nutrients, portion, type Day, type Food, type Nutrition as Values, type Targets, type Unit } from '@easyfittrack/profiles/nutrition'
 import type { Session } from '../auth/client'
+import { useLogEditor } from '../dashboard/useLogEditor'
 import { Loading, useResource } from '../gyms/resources'
 import { indiaMinute, LogForm, type EditorProps } from './LogForm'
 import './nutrition.css'
@@ -94,20 +95,22 @@ export function Nutrition({ user }: { user: Session }) {
   const today = indiaMinute().slice(0, 10)
   const [date, setDate] = useState(today)
   const [version, setVersion] = useState(0)
-  const [editor, setEditor] = useState<'food' | 'targets'>()
+  const [addingFood, setAddingFood] = useLogEditor()
+  const [editingTargets, setEditingTargets] = useState(false)
   const [notice, setNotice] = useState('')
   const { value, error } = useResource<Day>('me/nutrition?date=' + date, user, version)
   function close(saved?: boolean) {
     if (saved) {
       setVersion(v => v + 1)
-      setNotice(editor === 'food' ? 'Food saved' : 'Targets saved')
+      setNotice(addingFood ? 'Food saved' : 'Targets saved')
     }
-    setEditor(undefined)
+    if (addingFood) setAddingFood(false)
+    setEditingTargets(false)
   }
   return <section className="profile-card tracking">
     <span className="eyebrow">Personal nutrition</span>
-    {editor === 'food' ? <MealForm user={user} close={close} date={date}/> :
-      editor === 'targets' && value ? <TargetsForm user={user} close={close} targets={value.targets}/> : <>
+    {addingFood ? <MealForm user={user} close={close} date={date}/> :
+      editingTargets && value ? <TargetsForm user={user} close={close} targets={value.targets}/> : <>
         <div className="log-line profile-form">
           <h2>Daily summary</h2>
           <label><span className="sr-only">Log date (IST)</span><input type="date" max={today} value={date}
@@ -118,10 +121,10 @@ export function Nutrition({ user }: { user: Session }) {
           <Summary data={value}/>
           <div className="log-line">
             <small>Day starts at midnight IST</small>
-            <button className="retry" onClick={() => setEditor('targets')}>{value.targets ? 'Edit targets' : 'Set targets'}</button>
+            <button className="retry" onClick={() => setEditingTargets(true)}>{value.targets ? 'Edit targets' : 'Set targets'}</button>
           </div>
           <div className="log-line log-heading"><h3>Food log</h3>
-            <button className="primary" onClick={() => setEditor('food')}>+ Add food</button>
+            <button className="primary" onClick={() => setAddingFood(true)}>+ Add food</button>
           </div>
           {!value.entries.length && <p>No food logged for this day. Choose a food to see serving sizes and nutrients.</p>}
           {value.entries.map(entry => <article className="meal" key={entry.id}>

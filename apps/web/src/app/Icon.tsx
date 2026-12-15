@@ -1,4 +1,7 @@
 const paths = {
+  grid: <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>,
+  panel: <><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18m8-12-3 3 3 3"/></>,
+  clipboard: <path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4"/>,
   mail: <><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></>,
   home: <path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/>,
   person: <><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></>,

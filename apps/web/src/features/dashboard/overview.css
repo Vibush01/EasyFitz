@@ -1,0 +1,109 @@
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 2.5cqi, 30px);
+  padding-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+  animation: workspace-in .4s var(--ease) backwards;
+  transition: border-color .2s;
+}
+.summary-card:hover { border-color: color-mix(in srgb, var(--subtle) 42%, var(--line)); }
+.summary-card:nth-child(2) { animation-delay: 55ms; }
+.summary-card:nth-child(3) { animation-delay: 100ms; }
+.summary-card:nth-child(4) { animation-delay: 145ms; }
+.summary-card h2, .summary-action, .goal-actions, .fitness-links, .fitness-links a, .summary-row, .energy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.summary-card h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; letter-spacing: -.035em; }
+.summary-card h2 svg, .fitness-links svg, .summary-action { color: var(--accent); }
+.summary-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px; font-size: .93rem; }
+.summary-body small { color: var(--subtle); }
+.summary-action {
+  min-height: 46px;
+  justify-content: space-between;
+  padding-top: 6px;
+  font-weight: 800;
+  font-size: .87rem;
+  border-top: 1px solid var(--line);
+}
+.summary-action svg { transition: transform .2s var(--ease); }
+.summary-action:hover svg { transform: translate(2px, -2px); }
+.summary-row { flex-wrap: wrap; justify-content: space-between; }
+.summary-row + .summary-row { border-top: 1px solid var(--line); padding-top: 13px; margin-top: 8px; }
+.summary-row > div { flex: 1 1 140px; min-width: 0; }
+.summary-row .state { font-size: .8rem; }
+.summary-row :is(.shortlisted, .accepted) { color: var(--accent); background: var(--icon-bg); }
+.goal-card {
+  color: #fff;
+  background: linear-gradient(90deg, #090a0bf5, #090a0bc4 49%, #090a0b11 95%), url('/sprint.jpg') center 25% / cover no-repeat #101113;
+  justify-content: center;
+  gap: 10px;
+  padding-block: 28px;
+}
+.goal-card .eyebrow { color: var(--lime); }
+.goal-card h2, .coach-card h2 {
+  font: 400 clamp(2rem, 4cqi, 3.4rem)/1.15 Anton, Impact, sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.goal-tags, .coach-stats, .macro-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.goal-tags { margin-top: 6px; }
+.goal-tags span { background: #282a2ded; padding: 5px 10px; font-size: .8rem; font-weight: 700; border-radius: 6px; }
+.overview .goal-card p { color: #e1e3df; font-size: .87rem; }
+.goal-actions { margin-top: 12px; flex-wrap: wrap; gap: 6px 16px; }
+.goal-actions button { min-height: 44px; font-size: .84rem; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ffffff88; }
+.goal-actions button:hover { color: var(--lime); }
+.overview .primary { padding: 10px 18px; font-size: .9rem; min-height: 46px; }
+.energy { gap: 16px; font-size: .88rem; color: var(--subtle); }
+.energy strong { color: var(--text); font-size: 2rem; line-height: 1.1; letter-spacing: -.045em; }
+.energy svg { width: 65px; flex-shrink: 0; transform: rotate(-90deg); fill: none; stroke: var(--line); stroke-width: 6; }
+.energy circle:last-child { stroke: var(--accent); animation: progress-in .75s var(--ease); }
+@keyframes progress-in { from { stroke-dasharray: 0 100; } }
+.macro-strip { margin-top: 10px; }
+.macro-strip div { flex: 1 1 65px; }
+.overview dt { color: var(--subtle); text-transform: capitalize; font-size: .8rem; }
+.overview dd { font-weight: 800; margin-top: 2px; }
+.coach-card, .fitness-links {
+  grid-column: 1/-1;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.coach-card { background: linear-gradient(110deg, var(--card) 45%, var(--icon-bg)); padding-bottom: 26px; }
+.coach-card h2 { margin-block: 8px 20px; font-size: clamp(1.9rem, 3.3cqi, 2.8rem); }
+.coach-stats { gap: 12px 32px; }
+.fitness-links { gap: 8px; animation: workspace-in .4s .17s var(--ease) backwards; }
+.fitness-links strong { margin-right: auto; letter-spacing: -.025em; }
+.fitness-links a {
+  min-height: 46px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  font-weight: 750;
+  font-size: .86rem;
+}
+.fitness-links a:hover { border-color: var(--accent); }
+@container (width < 720px) {
+  .overview { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .fitness-links { justify-content: flex-start; }
+  .fitness-links strong { flex-basis: 100%; }
+  .fitness-links a { flex: 1 1 auto; padding-inline: 10px; justify-content: center; }
+  .goal-card { background-position: 62% center; }
+}
+@container (width < 410px) {
+  .goal-card { background-image: linear-gradient(90deg, #090a0bf5, #090a0b99), url('/sprint.jpg'); }
+  .fitness-links a { flex-basis: 100%; justify-content: flex-start; padding-inline: 16px; }
+}

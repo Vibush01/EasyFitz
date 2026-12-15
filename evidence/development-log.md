@@ -297,3 +297,26 @@ TypeScript and both builds passed. The first Chrome run exposed a test that left
 ### MANUAL EVIDENCE REQUIRED
 
 - [ ] Save the [expanded desktop FAQ](03-build/EFT-043-faq.png) and [open mobile contact dropdown](03-build/EFT-043-contact.png) in `EasyFitTrack/Codex-Evidence/03-Build/` with their EFT-043 filenames.
+
+## EFT-044 · Four dashboard views
+
+15 December 2026 · Codex workspace · Build, test and review. Owner excerpt from the private conversation — “professional looking UI with sidebar open and close button”. The owner also requested themed scrolling, animations and all four dashboard parts through integration. Baseline `5386ee7`. [IP-01](../docs/landing-dashboard-plan.md) and [CR-001](../BACKLOG.md#cr-001--landing-page-and-dashboard-navigation) cover the local update.
+
+| Part | Implemented and checked locally |
+| --- | --- |
+| 1.4 · Member | [PersonalOverview](../apps/web/src/features/dashboard/PersonalOverview.tsx) and [ProfilePanel](../apps/web/src/features/profiles/ProfilePanel.tsx) keep setup for new users. Returning users see their goal, latest workout, nutrition for the India calendar day and membership preview. A failed nutrition request can be retried in place. The three shortcuts open the existing workout, food and weight editors. |
+| 1.5 · Trainer | The professional overview separates gym opportunities and application decisions from personal logs. [Recruitment](../apps/web/src/features/recruitment/Recruitment.tsx) reads its active filter from the URL. Tested reload, eligibility, acceptance and switching back to the same private history. |
+| 1.6 · Gym owner | [Business](../apps/web/src/features/gyms/Business.tsx) keeps the selected gym in the URL. Verified plans, application eligibility, pending requests, offline payment and revoked access. The overview shows request counts up to ten, then 10+ for additional records. |
+| 1.7 · Admin | The private queue counts authorized review summaries and filters by status. Open a row to fetch evidence. Preserved confirmation, required rejection reason, separate inbox and session expiry handling. |
+| 1.8 · Integration | [DashboardLayout](../apps/web/src/features/dashboard/DashboardLayout.tsx), [navigation](../apps/web/src/features/dashboard/navigation.ts) and [styles](../apps/web/src/features/dashboard/dashboard.css) replace the old split with a 244–284px collapsible desktop sidebar. Only the open or closed preference is saved. Below 1024px a modal drawer shares the same links. Both support themed scrolling. Reduced motion removes transitions and entrance effects. |
+
+**Checks and fixes**
+
+- `npm test` passed 57 API tests across nine files. `npm run test:e2e` built the production app and passed all 31 Chrome tests including [J1–J6](../tests/e2e/journeys.spec.ts). The first run exposed a collapsed aside still matched by role. Added explicit hidden state alongside inert. A rerun read the sidebar width mid-transition after a resize. The [branch test](../tests/e2e/gyms.spec.ts) now waits for the expected 19% width at 1440px, checks focus, full-width collapse and reload, then checks reopening against that width.
+- [Layout coverage](../tests/e2e/identity.spec.ts) includes all 15 demo logins and each of four role overviews in both themes at 320, 375, 768, 1023, 1024, 1280 and 1440 CSS pixels. Checked reflow at 640px and with 200% root text size, plus independent navigation scrolling and keyboard access at 400px height. [Keyboard checks](../tests/e2e/review.spec.ts) cover reduced motion, focus, drawer dismissal, retry and review filters. TypeScript flagged an unsupported method on a generic Node in test cleanup. Switched to removing it through its parent. `npm run typecheck` passed.
+- Used local synthetic fixtures and existing APIs. No new services, permissions or database changes. Membership, vacancy and application previews use one page and link to full views. Physical phones, assistive technology and native browser zoom remain manual checks. No commit, push, deployment or Drive upload for this task.
+
+**MANUAL EVIDENCE REQUIRED**
+
+- [ ] Archive [EFT-044-member.png](03-build/EFT-044-member.png), [EFT-044-trainer.png](03-build/EFT-044-trainer.png), [EFT-044-owner.png](03-build/EFT-044-owner.png) and [EFT-044-admin.png](03-build/EFT-044-admin.png) in the private `EasyFitTrack/Codex-Evidence/03-Build/` folder. These show the four desktop overviews with synthetic accounts.
+- [ ] Archive [EFT-044-closed.png](03-build/EFT-044-closed.png) showing the full-width owner view, [EFT-044-mobile.png](03-build/EFT-044-mobile.png) showing the light phone layout and [EFT-044-drawer.png](03-build/EFT-044-drawer.png) showing menu focus. If a sanitized export is supported, save it as `EFT-044-build.md` in the same folder. Exclude credentials and private source material.

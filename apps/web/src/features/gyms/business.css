@@ -49,3 +49,108 @@
   .business .plan-row { flex-wrap: wrap; }
   .signup-choice .options button { padding: 8px 4px; }
 }
+
+/* Branch selection, published operations and private review queue */
+.dashboard .branch-switch { justify-content: flex-start; gap: 10px; }
+.branch-switch label { max-width: 490px; }
+.branch-switch select { font-weight: 750; }
+.branch-overview { display: grid; gap: 18px; }
+.branch-overview .branch-info { background: linear-gradient(120deg, var(--card) 54%, var(--icon-bg)); }
+.branch-info .business-line { justify-content: flex-start; }
+.branch-info h2 { font-size: clamp(1.9rem, 4cqi, 2.7rem); margin-bottom: 2px; }
+.branch-info > .form-actions { border: none; margin: 12px 0; padding: 0; gap: 10px; }
+.branch-info > .form-actions .plain {
+  color: var(--text);
+  font-size: .9rem;
+  padding: 8px 16px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.branch-info > .form-actions .plain:hover { border-color: var(--accent); }
+.branch-info .description { border-top: 1px solid var(--line); padding-top: 16px; font-size: .94rem; }
+.branch-plans .gym-plans h3 { margin-top: 0; }
+.branch-plans .plan-row > strong { color: var(--accent); font-size: 1.1rem; }
+.branch-tasks, .review-filters { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.branch-tasks > div {
+  display: grid;
+  align-items: center;
+  gap: 10px 14px;
+  grid-template-columns: auto minmax(0, 1fr);
+  border-radius: 16px;
+  padding: 20px 22px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  animation: workspace-in .38s .06s var(--ease) backwards;
+}
+.branch-tasks > div > svg, .review-gym svg {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  background: var(--icon-bg);
+  color: var(--accent);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.branch-tasks p { margin-top: 2px; font-size: .86rem; }
+.branch-tasks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  min-height: 46px;
+  font-size: .87rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.branch-tasks > div:has(a:hover) { border-color: var(--accent); }
+.review-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 20px; }
+.review-filters button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 16px 22px;
+  color: var(--subtle);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  font-weight: 750;
+  font-size: .94rem;
+}
+.review-filters strong { font: 400 1.9rem/1.2 Anton, Impact, sans-serif; color: var(--text); }
+.review-filters button:hover { border-color: var(--accent); }
+.review-filters button[aria-pressed=true] { color: var(--accent); background: var(--icon-bg); border-color: var(--accent); }
+.review-filters button[aria-pressed=true] strong { color: inherit; }
+.verification-queue .business-tools { align-items: center; }
+.verification-queue h2 { margin: 4px 0 0; }
+.verification-queue .review-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(160px, 200px) auto;
+  gap: 16px;
+  font-size: .87rem;
+  color: var(--subtle);
+}
+.review-gym { display: flex; align-items: center; gap: 12px; color: var(--text); font-size: 1rem; }
+.review-row:hover .review-gym { color: var(--accent); }
+.review-row:hover > svg { transform: translate(2px,-2px); }
+.verification-queue .review-row > svg { transition: transform .2s var(--ease); }
+@container (width >= 860px) {
+  .branch-overview:has(.branch-plans):not(:has(form)) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .branch-overview:not(:has(form)) .branch-plans { grid-area: 1/2; }
+  .branch-tasks { grid-column: 1/-1; }
+}
+@container (width < 680px) {
+  .branch-tasks { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .review-filters { gap: 6px; }
+  .review-filters button { flex-direction: column-reverse; padding: 12px 2px; font-size: .78rem; }
+  .verification-queue .review-row { grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
+  .review-row > svg { grid-column: 2; grid-row: 1/4; }
+  .review-gym svg { display: none; }
+}
+@container (width < 390px) {
+  .branch-switch label { flex-basis: calc(100% - 56px); }
+  .branch-tasks > div { padding-inline: 16px; }
+  .review-filters button { font-size: .72rem; border-radius: 11px; }
+}

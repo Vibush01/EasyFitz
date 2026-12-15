@@ -203,7 +203,7 @@ export function Workspace({ tools }: { tools: ReactNode }) {
       section === 'workouts' ? <Workouts user={user}/> :
       section === 'nutrition' ? <Nutrition user={user}/> :
       section === 'progress' ? <Progress user={user}/> :
-      section === 'jobs' ? <TrainerJobs user={user}/> :
-      <ProfilePanel user={user} trainer={role.id === 'trainer'}/>}
+      section === 'jobs' || section === 'applications' ? <TrainerJobs user={user}/> :
+      <ProfilePanel key={params.has('setup') ? 'dashboard' : section} overview={section === 'dashboard'} user={user} trainer={role.id === 'trainer'}/>}
   </DashboardLayout>
 }

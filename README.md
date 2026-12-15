@@ -36,6 +36,10 @@ The default demo starts a disposable single-member MongoDB 8.2.11 replica set on
 3. Try trainer1, switch to Member, refresh, then sign out. Use **Sign in → Create account** to register a fictional name, a new email ending in `.test` and an unused 12–128 character demo password. Sign in separately after registration.
 4. While signed in as a member, visit [the admin workspace](http://127.0.0.1:5173/account/admin) and expect an access error. See [the walkthrough](docs/foundation-walkthrough.md) for checks and file roles.
 
+### Try the redesigned dashboards
+
+See the [four-role demo walkthrough](docs/demo/README.md#dashboard-walkthrough). The panel icon at the top left opens or closes desktop navigation. The saved preference applies in this browser. On smaller screens use **Menu**.
+
 ### Try profiles
 
 - Start with **Member → member1 → Edit fitness profile**. Select two goals and choose one as primary. Choose **Home → No gym needed**. Save and refresh. Try **Find a gym** to show the area and distance fields. Switching back and saving clears those values.

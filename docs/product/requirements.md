@@ -169,4 +169,11 @@ The owner approved priorities by module. The row-level mapping is a planning int
 | ID | Priority | Product requirement and scope notes |
 | --- | --- | --- |
 | REQ-109 | Local follow-up | Explain the shared product and link to dedicated member, trainer and gym owner guides. Keep the signed-out header to the brand, Get started, Sign in and theme control. Keep Browse gyms in the hero. |
-| REQ-110 | Local follow-up | Accept categorized messages on all four pages. Let provisioned platform administrators review and resolve them privately. Keep gym operations and permissions unchanged. |
+| REQ-110 | Local follow-up | Accept categorized messages on all four pages. Let provisioned platform administrators review and resolve them privately. Keep gym operations and permissions unchanged.
+
+## Dashboard follow-up · 15 December 2026
+
+| ID | Priority | Product requirement and scope notes |
+| --- | --- | --- |
+| REQ-111 | Local follow-up | Give every role more room with collapsible desktop navigation, themed independent scrolling and a mobile drawer. Use brief transitions and respect reduced motion. Preserve keyboard access, both themes, account permissions and branch selection. |
+| REQ-112 | Local follow-up | Surface current personal activity, trainer opportunities, selected gym tasks and private review decisions in the corresponding workspaces. Keep new users on setup, with direct access to the existing tools. | |

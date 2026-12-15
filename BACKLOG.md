@@ -42,7 +42,7 @@ The [108-entry register](docs/product/requirements.md) preserves product intent.
 
 ### CR-001 · Landing page and dashboard navigation
 
-14 December 2026 · [IP-01](docs/landing-dashboard-plan.md) · Parts 1.1–1.3 implemented locally on owner request. Parts 1.4–1.8 and the competition release decision remain open.
+14 December 2026 · [IP-01](docs/landing-dashboard-plan.md) · Parts 1.1–1.3 implemented locally on owner request. 15 December 2026 · The owner replaced the fixed split with collapsible, themed navigation and restrained movement. Parts 1.4–1.8 are complete locally. [EFT-044](evidence/development-log.md#eft-044--four-dashboard-views) covers all four roles. The competition release decision remains open.
 
 - Help visitors choose a member, trainer or gym owner starting point. Give signed-in users, including the private reviewer, consistent navigation and more working space.
 - Reuse React Router, the existing themed components, session checks and gym selection. Keep admin off public role navigation and preserve per-gym permissions. Use synthetic examples only.

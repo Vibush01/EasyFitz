@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 import type { Fitness, Trainer, TrainerProfile } from '@easyfittrack/profiles'
 import { Icon } from '../../app/Icon'
 import { api, ApiError, messageFor, type Session } from '../auth/client'
+import { PersonalOverview } from '../dashboard/PersonalOverview'
 import { FitnessForm, TrainerForm } from './Forms'
 import './profiles.css'
 
@@ -35,7 +36,7 @@ function TrainerDetails({ data }: { data: TrainerProfile }) {
   </>
 }
 
-export function ProfilePanel({ user, trainer }: { user: Session, trainer: boolean }) {
+export function ProfilePanel({ user, trainer, overview }: { user: Session, trainer: boolean, overview: boolean }) {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const preferences = !trainer && params.get('setup') === 'preferences'
@@ -105,8 +106,12 @@ export function ProfilePanel({ user, trainer }: { user: Session, trainer: boolea
   if (loading) return error ? <p role="alert">{error} <button className="retry"
     onClick={() => setAttempt(attempt + 1)}>Retry</button></p> : <p>Loading profile…</p>
 
+  const showOverview = overview && !editing && !creating && !preferences && (trainer ? coach : fitness)
   return <div>
-    <div className="profile-card">
+    {showOverview ? <>
+      {saved && <p role="status">Changes saved</p>}
+      <PersonalOverview user={user} fitness={fitness} coach={coach} edit={() => changeMode(true)}/>
+    </> : <div className="profile-card">
       {creating || (trainer && editing) ?
         <TrainerForm initial={coach} cancel={() => changeMode(false)} save={save}/> :
         !trainer && (editing || preferences || !fitness) ?
@@ -122,7 +127,7 @@ export function ProfilePanel({ user, trainer }: { user: Session, trainer: boolea
             </div>
           </>}
       {error && <p role="alert">{error}</p>}
-    </div>
+    </div>}
     {!creating && !editing && !user.views.includes('trainer') &&
       <button className="add-coach" onClick={() => { changeMode(false); setParams({ setup: 'trainer' }) }}>
         <span className="symbol"><Icon name="trainer"/></span>

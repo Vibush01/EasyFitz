@@ -4,9 +4,9 @@
 .memberships .business-tools { margin-top: 12px; }
 .membership { background: var(--page); padding: clamp(14px, 2vw, 22px); border: 1px solid var(--line); border-radius: 16px; margin-top: 16px; }
 .membership h3 { margin: 0; font-size: 1.2rem; }
-.membership .badge { font-size: .77rem; font-weight: 800; border-radius: 8px; padding: 5px 10px; background: var(--line); }
-.membership .active { color: var(--accent); background: var(--icon-bg); }
-.membership :is(.requested, .awaitingPayment) { color: #ffd77b; background: #423216; }
+:is(.membership, .summary-row) .badge { font-size: .77rem; font-weight: 800; border-radius: 8px; padding: 5px 10px; background: var(--line); }
+:is(.membership, .summary-row) .active { color: var(--accent); background: var(--icon-bg); }
+:is(.membership, .summary-row) :is(.requested, .awaitingPayment) { color: #ffd77b; background: #423216; }
 .terms-line { margin-top: 10px; font-size: .94rem; font-weight: 650; }
 .membership p, .membership dl.validity div { font-size: .85rem; }
 .membership p { margin-top: 10px; }

@@ -73,7 +73,15 @@ test('keyboard registration controls have visible focus and readable fields in b
 })
 
 test('member can skip navigation, reach logging by keyboard and sign out in another window', async ({ page, context }) => {
+  const nutrition = '**/api/v1/me/nutrition?date=*'
+  await page.route(nutrition, route => route.fulfill({ status: 503, json: { error: { message: 'Summary unavailable' } } }))
   await signIn(page, 'member1')
+  const summary = page.getByRole('region', { name: 'Nutrition today' })
+  await expect(summary.getByRole('alert')).toContainText('Summary unavailable')
+  await expect(page.getByRole('heading', { name: 'Stay consistent' })).toBeVisible()
+  await page.unroute(nutrition)
+  await summary.getByRole('button', { name: 'Refresh' }).click()
+  await expect(summary).toContainText('kcal')
   const create = page.getByRole('button', { name: /^Create trainer profile/ })
   await expect(create).toBeVisible()
   await checkPage(page)
@@ -87,6 +95,8 @@ test('member can skip navigation, reach logging by keyboard and sign out in anot
   const drawer = page.getByRole('dialog')
   await menu.press('Enter')
   await expect(drawer).toBeVisible()
+  await expect(drawer).toHaveCSS('animation-name', 'none')
+  await page.screenshot({ path: 'test-results/member-drawer.png', animations: 'disabled' })
   await expect(button(page, 'Close menu')).toBeFocused()
   await expect(menu).toHaveAttribute('aria-expanded', 'true')
   await page.keyboard.press('Shift+Tab')
@@ -108,7 +118,7 @@ test('member can skip navigation, reach logging by keyboard and sign out in anot
   await expect(drawer).toBeHidden()
   await expect(page.getByRole('complementary').getByRole('link', { name: 'My nutrition' })).toBeVisible()
   await page.setViewportSize({ width: 320, height: 700 })
-  await page.goto('/account/member')
+  await page.goto('/account/member?tab=profile')
   await expect(create).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(button(page, 'Skip to Profile')).toBeFocused()
@@ -206,6 +216,11 @@ test('reviewer resolves a retried contact message, reviews a gym by keyboard and
   await page.setViewportSize({ width: 320, height: 700 })
   await openWorkspaceLink(page, 'Review queue', true)
   await button(page, 'Switch to light mode').press('Enter')
+  for (const name of [/^Approved/, /^Rejected/, /^Pending/]) {
+    const filter = page.getByRole('button', { name })
+    await filter.click()
+    await expect(filter).toHaveAttribute('aria-pressed', 'true')
+  }
   await page.getByRole('button', { name: /Cedar Steps/ }).press('Enter')
   await expect(button(page, 'Review queue')).toBeFocused()
   await page.keyboard.press('Tab')

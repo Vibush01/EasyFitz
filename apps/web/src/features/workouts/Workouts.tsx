@@ -4,6 +4,7 @@ import {
 } from '@easyfittrack/profiles/workouts'
 import { Icon } from '../../app/Icon'
 import { api, messageFor, type Session } from '../auth/client'
+import { useLogEditor } from '../dashboard/useLogEditor'
 import { Loading, useResource } from '../gyms/resources'
 import './workouts.css'
 
@@ -170,7 +171,7 @@ function History({ user, saved, start }: { user: Session, saved: boolean, start:
 }
 
 export function Workouts({ user }: { user: Session }) {
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useLogEditor()
   const [saved, setSaved] = useState(false)
   return <section className="profile-card workouts">
     <span className="eyebrow">Personal training log</span>

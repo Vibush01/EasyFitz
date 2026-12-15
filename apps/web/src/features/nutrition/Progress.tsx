@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Weight } from '@easyfittrack/profiles/nutrition'
 import type { Session } from '../auth/client'
+import { useLogEditor } from '../dashboard/useLogEditor'
 import { Loading, useResource } from '../gyms/resources'
 import { indiaMinute, LogForm } from './LogForm'
 import './nutrition.css'
@@ -55,7 +56,7 @@ function Chart({ rows }: { rows: Weight[] }) {
 
 export function Progress({ user }: { user: Session }) {
   const [version, setVersion] = useState(0)
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useLogEditor()
   const [saved, setSaved] = useState(false)
   const [pages, setPages] = useState<string[]>([])
   const cursor = pages.at(-1)

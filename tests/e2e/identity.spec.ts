@@ -1,6 +1,44 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { openWorkspaceMenu, testAccounts } from './steps.js'
 import { randomBytes } from 'node:crypto'
+
+async function checkDashboard(page: Page, role: string) {
+  await expect(page.locator('.dashboard-content .profile-card, .overview').first()).toBeVisible()
+  await expect(page.locator('.dashboard-content')).not.toContainText('Loading…')
+  await expect(page.locator('.dashboard-content [role=alert]')).toHaveCount(0)
+  await page.evaluate(() => document.fonts.ready)
+  for (const mode of ['dark', 'light']) {
+    await expect(page.locator('html')).toHaveAttribute('data-theme', mode)
+    for (const width of [320, 375, 768, 1023, 1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      const control = page.getByRole('button', { name: width < 1024 ? 'Menu' : 'Close sidebar', exact: true })
+      await expect(control).toBeVisible()
+      const dimensions = await page.evaluate(() => {
+        const nav = document.querySelector('.dashboard-sidebar .dashboard-links')!
+        return { width: document.documentElement.scrollWidth, bar: getComputedStyle(nav).scrollbarWidth }
+      })
+      expect(dimensions.width, role + ' at ' + width).toBeLessThanOrEqual(width)
+      expect(dimensions.bar).toBe('thin')
+      if (width === 1440 || width === 375) await page.screenshot({
+        path: 'test-results/dashboard-' + role + '-' + mode + '-' + width + '.png', animations: 'disabled', fullPage: width === 375,
+      })
+    }
+    await page.getByRole('button', { name: /Switch to .* mode/ }).click()
+  }
+  // Exercise reflow at half of 1280px and separately with enlarged text.
+  await page.setViewportSize({ width: 640, height: 400 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(640)
+  const enlarged = await page.addStyleTag({ content: 'html { font-size: 200% }' })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(640)
+  await enlarged.evaluate(node => { node.parentNode?.removeChild(node) })
+  // A short viewport must scroll the links independently and keep Sign out reachable.
+  await page.setViewportSize({ width: 1280, height: 400 })
+  const links = page.locator('.dashboard-sidebar .dashboard-links')
+  await links.getByRole('button', { name: 'Sign out' }).focus()
+  await expect(links.getByRole('button', { name: 'Sign out' })).toBeInViewport()
+  if (role === 'trainer') expect(await links.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
+  await page.setViewportSize({ width: 1280, height: 720 })
+}
 
 test('all 15 isolated demo accounts sign in through the form and sign out', async ({ page }) => {
   test.setTimeout(90_000)
@@ -24,6 +62,7 @@ test('all 15 isolated demo accounts sign in through the form and sign out', asyn
       await expect(page).toHaveURL('/account/' + role)
     }
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+    if (email === role + '1@easyfit.test') await checkDashboard(page, role)
     if (role === 'admin') await expect(page.getByRole('link', { name: 'Member' })).toHaveCount(0)
     if (email === 'trainer1@easyfit.test') {
       await page.getByRole('link', { name: 'Member', exact: true }).click()

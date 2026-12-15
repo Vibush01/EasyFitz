@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import type { TrainerProfile } from '@easyfittrack/profiles'
 import type { Application, OwnerApplication, Vacancy } from '@easyfittrack/profiles/recruitment'
 import { Icon } from '../../app/Icon'
@@ -32,7 +33,9 @@ function Refresh({ click }: { click: () => void }) {
 
 export function TrainerJobs({ user }: { user: Session }) {
   const [version, setVersion] = useState(0)
-  const [applied, setApplied] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const applied = params.get('list') === 'applications'
+  const setApplied = (show: boolean) => setParams(show ? { tab: 'jobs', list: 'applications' } : { tab: 'jobs' })
   const [search, setSearch] = useState('')
   const [editing, setEditing] = useState('')
   const [notice, setNotice] = useState('')

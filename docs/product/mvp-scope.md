@@ -2,6 +2,10 @@
 
 **Approved by the product owner on 12 December 2026.** The [implementation plan](../implementation-plan.md) records delivery of the ten build parts. This page governs release priority where a [product requirement](requirements.md) spans multiple phases.
 
+## Dashboard follow-up · 15 December 2026
+
+[IP-01.4–1.8](../landing-dashboard-plan.md) covers REQ-111–112 in the local demo. These presentation and navigation changes use the existing permissions and data. The baseline below remains the release reference. New product capabilities and the final release decision stay separate.
+
 ## Stage 3 freeze
 
 The 13 December 2026 build includes the Must have features below for the synthetic demo. The linked [acceptance rehearsal](../../tests/e2e/journeys.spec.ts) and [results](../../evidence/04-test/README.md#eft-032--integration-and-reset--13-december-2026) define the regression baseline. During release testing, prioritize reproducible failures in these journeys, privacy, usability and setup. Keep optional additions in the [backlog](../../BACKLOG.md).

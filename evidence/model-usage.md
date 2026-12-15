@@ -36,5 +36,6 @@ Recommendations from the session are advisory. The actual model and reasoning ef
 | EFT-039 | GPT-6.3 Astra, medium reasoning | Map the landing and dashboard references to existing routes, permissions and tests. | Unknown / unknown |
 | EFT-040 | GPT-6.2 Sol, medium reasoning | Implement the shared React layout and preserve routes and authorization across four workspaces. | GPT-6.2 Sol / unknown |
 | EFT-042 | GPT-6.2 Sol, high reasoning | Trace anonymous submissions and privileged inbox reads across changing sessions. | Unknown / unknown |
+| EFT-044 | GPT-6.3 Astra, high reasoning | Check role and gym isolation across shared navigation, editor links and browser transitions. | Unknown / unknown |
 
 Future routine edits can use a faster, lower-effort option when available. Record an actual setting only from verifiable session metadata or a contemporaneous capture. No model switch is claimed.

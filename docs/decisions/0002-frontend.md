@@ -8,6 +8,10 @@ Use React for the browser interface, Vite for development and frontend builds, T
 
 Use React Router for navigation, React Hook Form for conditional forms and Zod to validate submitted data. Express validates each request at runtime and enforces access. Start with local React state, Context for shared UI and session values, and native Fetch for API requests. Revisit TanStack Query when several screens need the same server records or coordinated refreshes after writes. Before introducing a shared cache, verify that signing out or switching gyms clears or isolates private results.
 
+## Dashboard implementation · 15 December 2026
+
+Desktop and mobile share the [same navigation model](../../apps/web/src/features/dashboard/navigation.ts). Router search parameters keep the tab, active gym, application filter and log editor addressable. Only the desktop sidebar preference is added to browser storage. The owner changed the original 30% target to an adjustable layout. CSS Grid uses a 244–284px open sidebar and reflows summaries with container queries. A native dialog provides the mobile menu below 1024px. Transitions honor reduced motion. No new UI dependencies.
+
 ## Why this fits EasyFitTrack
 
 The same conditional forms, navigation and status indicators will appear in several roles. Tailwind utilities can express responsive layout and theme choices directly in reusable React components. CSS Modules would place more of those rules in component stylesheets. A complete UI kit would supply prebuilt controls but also require adapting its appearance to EasyFitTrack.

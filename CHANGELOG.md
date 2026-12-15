@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-15 · Four dashboard views
+
+- Replaced the fixed desktop split with a collapsible sidebar, an independently scrolling menu, saved desktop preference and reduced-motion support.
+- Added member activity summaries, trainer job and application previews, and quick links that open personal log editors. Full profile details are available under Profile.
+- Grouped owner actions, requests and plans by gym. Added counted review filters and compact submission rows for platform reviewers. Existing server permissions and decision steps remain in force.
+
 ## 2026-12-14 · Public guides and contact inbox
 
 - Simplified the public header, kept Browse gyms in the hero and added a role preview, a membership walkthrough and three detailed guides.

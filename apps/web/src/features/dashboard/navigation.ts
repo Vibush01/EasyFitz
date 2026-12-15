@@ -14,10 +14,11 @@ export function workspaceSection(view: View, query: URLSearchParams) {
   if (view === 'admin') return tab === 'contacts' ? 'contacts' : 'reviews'
   if (query.get('setup') === 'gym') return 'register'
   if (view === 'owner') return tab === 'memberships' || tab === 'hiring' ? tab : 'gym'
-  if (tab === 'jobs' && view === 'trainer') return 'jobs'
+  if (query.get('setup') === 'trainer' || query.get('setup') === 'preferences') return 'profile'
+  if (tab === 'jobs' && view === 'trainer') return query.get('list') === 'applications' ? 'applications' : 'jobs'
   switch (tab) {
-    case 'memberships': case 'nutrition': case 'progress': case 'workouts': return tab
-    default: return 'profile'
+    case 'profile': case 'memberships': case 'nutrition': case 'progress': case 'workouts': return tab
+    default: return 'dashboard'
   }
 }
 
@@ -48,8 +49,14 @@ export function dashboardNavigation(view: View, section: string, query: URLSearc
       item('register', 'Register a gym', 'plus', '?' + registerQuery),
     ] })
   } else {
-    groups.push({ label: 'Overview', items: [item('profile', 'Profile', 'person')] })
-    if (view === 'trainer') groups.push({ label: 'Coaching', items: [item('jobs', 'Trainer jobs', 'briefcase', '?tab=jobs')] })
+    groups.push({ label: 'Overview', items: [
+      item('dashboard', 'Dashboard', 'grid'),
+      item('profile', 'Profile', 'person', '?tab=profile'),
+    ] })
+    if (view === 'trainer') groups.push({ label: 'Coaching', items: [
+      item('jobs', 'Trainer jobs', 'briefcase', '?tab=jobs'),
+      item('applications', 'My applications', 'clipboard', '?tab=jobs&list=applications'),
+    ] })
     groups.push(
       { label: 'My fitness', items: [
         item('workouts', 'My workouts', 'member', '?tab=workouts'),
