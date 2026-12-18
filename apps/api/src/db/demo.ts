@@ -52,7 +52,7 @@ export async function demoAccounts(directory: string) {
 }
 
 // Called only for a replica created by this process. Never accept an operator-supplied URI.
-export async function provisionDemo(models: Models, directory: string) {
+export async function provisionDemo(models: Models, directory: string, withChat = false) {
   const db = models.User.db
   if (process.env.NODE_ENV === 'production' || db.name !== 'easyfittrack_demo' ||
       db.host !== '127.0.0.1') throw new Error('Demo provisioning requires an isolated local replica.')
@@ -84,6 +84,51 @@ export async function provisionDemo(models: Models, directory: string) {
     })
   }
   await provisionGyms(models)
+  if (withChat) await provisionChat(models)
+}
+
+// The interactive demo adds past hiring and messages. API tests can start
+// from the smaller recruitment roster when exercising first-time applications.
+async function provisionChat(models: Models) {
+  const { User, Trainer, Vacancy, Gym, Grant, Application, GymTrainer, Membership, Thread, Message } = models
+  const trainer = await User.findOne({ demoId: 'trainer1' }).orFail()
+  const profile = await Trainer.findOne({ userId: trainer._id }).orFail()
+  for (const suffix of ['A', 'B']) {
+    const job = await Vacancy.findOne({ demoId: 'coach' + suffix }).orFail()
+    const gym = await Gym.findById(job.gymId).orFail()
+    const grant = await Grant.findOne({ gymId: gym._id, active: true }).orFail()
+    const startedAt = new Date(Date.now() - 60 * day)
+    await User.db.transaction(async session => {
+      if (await Application.exists({ vacancyId: job._id, trainerId: profile._id }).session(session)) return
+      const application = await new Application({
+        ...applicationFor(job.toObject(), gym.published!.name, trainer.name, profile.toObject(), startedAt),
+        status: 'accepted', decidedAt: startedAt, decidedBy: grant.userId,
+      }).save({ session })
+      const staff = await new GymTrainer({
+        gymId: gym._id, trainerId: profile._id, userId: trainer._id, applicationId: application._id,
+        invitedBy: grant.userId, invitedAt: startedAt, startedAt, status: 'active',
+      }).save({ session })
+      const samples = suffix === 'A' ? ['member4/A30', 'member5/A30'] : ['member4/B30', 'member6/B30']
+      for (const demoId of samples) {
+        const term = await Membership.findOne({ demoId }).session(session).orFail()
+        const history = staff.id + '/' + term.id
+        const sentAt = new Date(term.startsAt!.getTime() + 3600000)
+        const thread = await new Thread({
+          gymId: gym._id, trainer: trainer._id, partner: term.userId, kind: 'member', history,
+          last: 2, updated: sentAt, trainerRead: 2, partnerRead: 1,
+        }).save({ session })
+        const exchange = suffix === 'A' ?
+          ['Where does the strength session start?', 'Meet by the squat racks at 7 am. I’ll bring the bands.'] :
+          ['Is there space in the evening group?', 'Yes, there’s a spot in the 6 pm session upstairs.']
+        for (const [index, text] of exchange.entries()) {
+          await new Message({ thread: thread._id, sender: index ? trainer._id : term.userId,
+            history, requestId: randomUUID(), sequence: index + 1, text,
+            sentAt: new Date(sentAt.getTime() - (1 - index) * 60000),
+          }).save({ session })
+        }
+      }
+    })
+  }
 }
 
 const businesses = z.object({
@@ -181,7 +226,7 @@ async function provisionGyms({ Gym, Grant, Review, User, Membership, Trainer, Va
         if (!profile || (job.verifiedOnly && !profile.verified)) throw new Error('Ineligible demo trainer.')
         const fields = applicationFor(job, gym.published.name, user.name, profile, new Date(anchor))
         await Application.updateOne({ trainerId: profile._id, vacancyId: job._id }, {
-          $setOnInsert: { ...fields, status: sample.status, ...(sample.status === 'shortlisted' && {
+          $setOnInsert: { _id: new Types.ObjectId(), ...fields, status: sample.status, ...(sample.status === 'shortlisted' && {
             decidedBy: owner._id, decidedAt: new Date(anchor),
           }) },
         }, { upsert: true, session })

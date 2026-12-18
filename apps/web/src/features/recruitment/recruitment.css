@@ -1,3 +1,5 @@
+.staff-actions { display: grid; gap: 12px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.staff-actions > strong { color: var(--accent); font-size: .875rem; }
 .hiring .primary { min-height: 44px; font-size: .91rem; padding: 10px 16px; }
 .hiring-line, .hiring-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .hiring-line { justify-content: space-between; font-weight: 700; font-size: .88rem; color: var(--subtle); }

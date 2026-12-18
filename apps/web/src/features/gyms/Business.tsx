@@ -1,5 +1,4 @@
-import { Hiring } from '../recruitment/Recruitment'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams, useParams } from 'react-router'
 import type { Gym, Listing, MembershipView, Review, ReviewSummary } from '@easyfittrack/profiles/gyms'
 import type { Session } from '../auth/client'
@@ -8,6 +7,8 @@ import { Loading, price, useResource } from './resources'
 import { ActionForm } from './ActionForm'
 import { Memberships, RequestPlan } from '../memberships/Memberships'
 import './business.css'
+
+const Hiring = lazy(() => import('../recruitment/Recruitment').then(module => ({ default: module.Hiring })))
 
 type GymSummary = Pick<Gym, 'id' | 'name' | 'area' | 'status' | 'publishedRevision'>
 function DetailsFields({ gym }: { gym?: Gym }) {
@@ -192,7 +193,9 @@ export function OwnerPanel({ user }: { user: Session }) {
       <button onClick={refresh} aria-label="Refresh gyms"><Icon name="refresh" size={19}/></button>
     </div>
     {selected ? <>
-      {hiring ? (selected.publishedRevision ? <Hiring key={selected.id} user={user} gymId={selected.id}/> :
+      {hiring ? (selected.publishedRevision ? <Suspense fallback={<p role="status">Loading hiring…</p>}>
+        <Hiring key={selected.id} user={user} gymId={selected.id}/>
+      </Suspense> :
         <div className="profile-card"><h2>Hiring</h2><p>Verify this gym before posting vacancies or reviewing applicants.</p></div>) :
         managing ? <Memberships key={selected.id} user={user} gym={selected}/> :
         <OwnerDetail key={selected.id} user={user} id={selected.id} refresh={refresh}/>}

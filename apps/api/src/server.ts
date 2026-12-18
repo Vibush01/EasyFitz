@@ -9,7 +9,8 @@ const dev = process.argv.includes('--dev')
 if (mode === 'demo' && process.env.NODE_ENV === 'production') {
   throw new Error('Demo provisioning disabled in production.')
 }
-const directory = process.env.NODE_ENV === 'test' ? 'private/browser-tests/' : 'private/'
+const testDirectory = process.env.EFT_CHAT_TEST === '1' ? 'private/browser-tests/chat/' : 'private/browser-tests/'
+const directory = process.env.NODE_ENV === 'test' ? testDirectory : 'private/'
 const demoDirectory = mode === 'demo' ? fileURLToPath(new URL('../../../' + directory, import.meta.url)) : undefined
 let routes: ReturnType<typeof createApi> | undefined
 const webRoot = dev
@@ -23,7 +24,7 @@ let startup: Promise<void> | undefined
 
 async function connect() {
   try {
-    database = await connectDatabase(uri, demoDirectory)
+    database = await connectDatabase(uri, demoDirectory, mode === 'demo')
     routes = createApi(database.models, port, dev)
     console.log('MongoDB connected (' + mode + ')')
   } catch {
@@ -46,6 +47,7 @@ async function shutdown() {
   clearTimeout(retry)
   server.close()
   await startup
+  routes?.closeChat()
   await database?.close()
 }
 

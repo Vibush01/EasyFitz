@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { expect, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 export function button(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true })
@@ -32,7 +32,8 @@ export async function coachProfile(page: Page) {
 }
 
 export function testAccounts() {
-  return readFileSync('private/browser-tests/demo-logins.csv', 'utf8').trim().split(/\r?\n/).slice(1).map(line => {
+  const directory = test.info().project.name === 'chat' ? 'private/browser-tests/chat/' : 'private/browser-tests/'
+  return readFileSync(directory + 'demo-logins.csv', 'utf8').trim().split(/\r?\n/).slice(1).map(line => {
     const [role, name, email, password, extra] = line.split(',')
     if (!role || !name || !email || !password || extra !== undefined) throw new Error('Invalid test account row')
     return { role, name, email, password }

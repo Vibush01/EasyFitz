@@ -14,11 +14,12 @@ type Props = ReturnType<typeof dashboardNavigation> & {
   user: Session
   tools: ReactNode
   children: ReactNode
+  unread: number
   busy: boolean
   logout: () => void
 }
 
-export function DashboardLayout({ role, user, groups, title, tools, children, busy, logout }: Props) {
+export function DashboardLayout({ role, user, groups, title, tools, children, busy, logout, unread }: Props) {
   const { key } = useLocation()
   const day = useIndiaDay()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -65,6 +66,7 @@ export function DashboardLayout({ role, user, groups, title, tools, children, bu
         <ul>{group.items.map(link => <li key={link.to}>
           <Link to={link.to} aria-current={link.current ? 'page' : undefined}>
             <Icon name={link.icon} size={18}/><span>{link.label}</span>
+            {link.icon === 'chat' && unread > 0 && <b className="chat-count" aria-hidden="true">{unread}</b>}
           </Link>
         </li>)}</ul>
       </div>)}

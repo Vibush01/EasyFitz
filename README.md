@@ -27,7 +27,9 @@ The `dev:demo` command explicitly uses the disposable database even when your pr
 
 Open the **Local** URL printed in the terminal. The defaults are [EasyFitTrack](http://127.0.0.1:5173/) and API port 3001. If either port is occupied, the combined launcher chooses an available port and points the frontend to its own API. For example, you may see 5174 and 3002. Use the printed frontend URL for all links below. Press Ctrl+C in that terminal to stop the pair. Restart after API source changes. The web app reloads automatically.
 
-The default demo starts a disposable single-member MongoDB 8.2.11 replica set on loopback. The first run needs internet access to download the MongoDB binary. The initial download was about 77 MB on macOS arm64. Each restart clears local edits, reviews, registrations and sessions, then restores two vacancies, two applications, seven membership examples, four gyms and the 15 roster accounts from the same private sheet. Wait for **System online**.
+The default demo starts a disposable single-member MongoDB 8.2.11 replica set on loopback. The first run needs internet access to download the MongoDB binary. The initial download was about 77 MB on macOS arm64. Each restart clears local edits, reviews, registrations and sessions, then restores two vacancies, four applications, two confirmed staff records, four chat histories, seven membership examples, four gyms and the 15 roster accounts from the same private sheet. Wait for **System online**.
+
+For [live chat](docs/demo/README.md#private-chat-walkthrough), sign in as **member4** and **trainer1** in separate browser profiles. Open **Chat** at Lime Yard and send a message. Switch to Summit Loop for a different history. **owner1** can start a separate staff conversation.
 
 ### Try sign-in
 
@@ -95,7 +97,7 @@ Use only free services across this project. The local demo needs no provider, cr
 - Shell values override the file. Set `PORT` in the shell so the API and Vite proxy use the same port. Restart the development command after editing `.env`. Tests ignore the private file. Use the exact 127.0.0.1 URL from the terminal so the request origin matches.
 - If a file import error appears during an edit, confirm the new file is saved, then reload the page. If [gym search](http://127.0.0.1:5173/api/v1/gyms?area=North) still returns 404, stop the older combined server with Ctrl+C and start it once with `npm run dev:demo` for synthetic accounts. Restarting resets the demo database.
 - Check `/health/live` to verify Express is running. `/health/ready` returns 503 until MongoDB is reachable and 200 when ready. After a startup failure the server retries every ten seconds. The footer's Retry button checks status immediately.
-- Both root dev commands can run alongside an existing server. Each demo instance has separate disposable data. Standalone workspace commands still need the configured ports available. Chrome tests use port 3017.
+- Both root dev commands can run alongside an existing server. Each demo instance has separate disposable data. Standalone workspace commands still need the configured ports available. Chrome tests use ports 3017 and 39178.
 
 ### Checks
 

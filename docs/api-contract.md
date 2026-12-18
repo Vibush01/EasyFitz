@@ -7,9 +7,9 @@
 | J1 | Identity, goals, preferences, trainer profile, workouts, weight, manual targets and meals | No additional routes for core personal tracking |
 | J2–J3 | Gym drafts, plans, submission, review, rejection, correction and publication | No additional routes for the core verification flow |
 | J4–J5 | Discovery, plan requests, decisions, full payment, activation and expiry | No further routes for the core membership flow |
-| J6 | Trainer profile, switching, vacancies, applications and hiring decisions | Staff onboarding is outside the demo |
+| J6 | Trainer profile, switching, vacancies, applications and hiring decisions | Staff confirmation follows in IP-02 |
 
-The baseline covers 43 method and path pairs including the probes. The local website follow-up adds three for a total of 46.
+The baseline covers 43 method and path pairs including the probes. The local website follow-up adds three. The staff and chat follow-up adds ten, bringing the local total to 56.
 
 ## Request and response rules
 
@@ -218,3 +218,29 @@ Application bodies accept an optional `message` of up to 400 characters. The ser
 | POST /admin/contacts/{id}/resolve | Current platform reviewer, no parameters beyond the ID, no body required. | 204. Atomically stamp resolution time and reviewer on an open record. Missing or already resolved returns 409. |
 
 Source and sender details are unverified visitor input. They grant no access. The inbox excludes internal reviewer and retry identifiers. The demo sends no emails. Refresh the inbox to see new submissions.
+
+## Private gym chat and staff · IP-02
+
+The [staff actions](../apps/api/src/modules/recruitment/staff.ts) require an accepted application. Both application lists include the latest `staff` record with `id` and `status` when one exists. Staff status is independent of owner permissions.
+
+| Method and path | Input and effect |
+| --- | --- |
+| POST /owner/gyms/{gym}/applications/{id}/staff | Current owner of this published gym. Send `{action: "invite", previous: null}` for the first invitation or the last closed record ID as `previous` for a new offer. Send `{action, id}` to cancel an invitation or end active employment with `cancel` or `end`. |
+| POST /me/applications/{id}/staff | The applicant sends `{action, id}` with `confirm`, `decline` or `end` and the exact staff record ID. A stale transition returns 409. |
+
+All [chat routes](../apps/api/src/modules/chat/routes.ts) take `view=member|trainer|owner` and, except for the gym list, `gym=<id>`. The browser sends the current CSRF header on all requests. It is required for writes and the live stream. An invalid session returns 401, a stale session token or reviewer request 403, an unavailable relationship 404 and invalid input 422. The [shared types](../packages/profiles/chat.ts) describe every response.
+
+| Method and path | Input and effect |
+| --- | --- |
+| GET /chat/gyms | Array of eligible gym IDs and names, read-only flag and next membership boundary where applicable. |
+| GET /chat/contacts | Paged writable contacts with ID, display name, role and opaque access version. |
+| GET /chat/threads | Paged conversation summaries ordered by visible activity. Includes thread ID, contact, preview, update time, unread count, write flag and boundary. |
+| POST /chat/threads | Give the contact’s `recipient` ID and `role` with `text`, `requestId` and `version`. Saves the first message or appends to the same conversation. |
+| GET /chat/threads/{id}/messages | Include `version`. Optionally specify `limit` and one exclusive sequence cursor, `before` or `after`. Returns `{items, more}` in chronological order. The initial page contains the most recent messages. |
+| POST /chat/threads/{id}/messages | Send `text`, `requestId` and `version` from the current conversation. Both send routes return `{thread, message}`. |
+| POST /chat/threads/{id}/read | Send `version` and a visible message’s `sequence`. Only advances the caller’s position. |
+| GET /chat/events | Same-origin Fetch event stream. Signals are `ready`, `refresh`, `unavailable` or `session`. Refetch authorized data on connection and refresh. Discard state on loss of access. |
+
+Messages contain 1–1,000 trimmed plain text characters. Reuse the same request UUID after a lost response. Replaying the same authorized send returns 200. Conflicting reuse returns 409. Limit sends to 60 attempts per person per minute and streams to five per account. Passive reads, read markers and heartbeats leave session deadlines unchanged.
+
+For a member and trainer the [15-day timeline](chat-implementation-plan.md#expiry-timeline) applies to both sides. Each staff tenure and uninterrupted series of activated terms defines the visible history. Work chat uses the owner's active grant and the trainer's current tenure. The server rejects stale versions. Earlier data stays inaccessible across late rejoining or rehiring. This local demo uses a single API process and a disposable replica.

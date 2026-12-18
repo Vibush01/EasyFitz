@@ -1,6 +1,5 @@
 import { ContactInbox } from '../contact/ContactInbox'
-import { TrainerJobs } from '../recruitment/Recruitment'
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { AdminPanel, OwnerPanel, RegisterGym } from '../gyms/Business'
 import { Memberships } from '../memberships/Memberships'
@@ -11,8 +10,12 @@ import { ProfilePanel } from '../profiles/ProfilePanel'
 import { Icon } from '../../app/Icon'
 import { ApiError, messageFor, watchIdentity, signOut, submit, type Session } from './client'
 import { roles } from './roles'
+import { useInbox } from '../chat/useInbox'
 import { DashboardLayout } from '../dashboard/DashboardLayout'
 import { dashboardNavigation, workspaceSection } from '../dashboard/navigation'
+
+const TrainerJobs = lazy(() => import('../recruitment/Recruitment').then(module => ({ default: module.TrainerJobs })))
+const Chat = lazy(() => import('../chat/Chat').then(module => ({ default: module.Chat })))
 
 export function AccountForm({ register = false, demo }: { register?: boolean, demo?: boolean }) {
   const navigate = useNavigate()
@@ -181,6 +184,7 @@ export function Workspace({ tools }: { tools: ReactNode }) {
     }
   }
 
+  const inbox = useInbox(user, role?.id, params.get('gym'), params.get('tab') === 'chat')
   if (!role) return <Missing/>
   if (!user) return <section className="account-page">
     <header className="dashboard-toolbar">
@@ -193,9 +197,12 @@ export function Workspace({ tools }: { tools: ReactNode }) {
 
   const section = workspaceSection(role.id, params)
   const navigation = dashboardNavigation(role.id, section, params, user)
-  return <DashboardLayout key={user.id} {...navigation} role={role.name} user={user} tools={tools} busy={busy} logout={logout}>
+  return <DashboardLayout unread={inbox.unread} key={user.id} {...navigation} role={role.name} user={user} tools={tools} busy={busy} logout={logout}>
     {error && <p className="dashboard-error" role="alert">{error}</p>}
     {section === 'register' ? <RegisterGym user={user}/> :
+      section === 'chat' && role.id !== 'admin' ? <Suspense fallback={<p role="status">Loading chat…</p>}>
+        <Chat key={role.id} inbox={inbox} view={role.id}/>
+      </Suspense> :
       role.id === 'owner' ? <OwnerPanel key={user.gymIds.toSorted().join(':')} user={user}/> :
       section === 'contacts' ? <ContactInbox user={user}/> :
       section === 'reviews' ? <AdminPanel user={user}/> :
@@ -203,7 +210,9 @@ export function Workspace({ tools }: { tools: ReactNode }) {
       section === 'workouts' ? <Workouts user={user}/> :
       section === 'nutrition' ? <Nutrition user={user}/> :
       section === 'progress' ? <Progress user={user}/> :
-      section === 'jobs' || section === 'applications' ? <TrainerJobs user={user}/> :
+      section === 'jobs' || section === 'applications' ? <Suspense fallback={<p role="status">Loading applications…</p>}>
+        <TrainerJobs user={user}/>
+      </Suspense> :
       <ProfilePanel key={params.has('setup') ? 'dashboard' : section} overview={section === 'dashboard'} user={user} trainer={role.id === 'trainer'}/>}
   </DashboardLayout>
 }

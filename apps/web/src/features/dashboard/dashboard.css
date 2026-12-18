@@ -64,6 +64,17 @@
 .dashboard-links :is(a, button):hover svg { transform: translateX(2px); color: var(--accent); }
 .dashboard-links a[aria-current=page] { color: #121809; background: var(--lime); font-weight: 800; }
 .dashboard-links a[aria-current=page] svg { color: inherit; }
+.chat-count {
+  border-radius: 20px;
+  background: var(--lime);
+  color: #121809;
+  font-size: .735rem;
+  line-height: 21px;
+  font-weight: 800;
+  padding: 0 7px;
+  margin-left: auto;
+}
+.dashboard-links a[aria-current] .chat-count { background: #121809; color: var(--lime); }
 .dashboard-account { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
 .dashboard-main { min-width: 0; }
 .dashboard-toolbar {

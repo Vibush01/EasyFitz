@@ -1,3 +1,4 @@
+import { chatRoutes } from '../chat/routes.js'
 import { contactRoutes } from '../contact/routes.js'
 import { recruitmentRoutes } from '../recruitment/routes.js'
 import { nutritionRoutes } from '../nutrition/routes.js'
@@ -85,12 +86,23 @@ export function createApi(models: Models, port: number, dev = false, now = () =>
     res.json(profile)
   })
 
+  const chat = chatRoutes(models, signedIn, now)
   api.post('/auth/logout', signedIn, async (req, res) => {
     if (!z.strictObject({}).safeParse(req.body ?? {}).success) {
       return fail(res, 422, 'INVALID_BODY', 'Unexpected fields.')
     }
     await destroy(req, res)
+    chat.events.changed(undefined, [String(res.locals.actor._id)])
     res.sendStatus(204)
+  })
+  api.use('/chat', chat.routes)
+  api.use((req, res, next) => {
+    if (req.method === 'POST' && /\/(staff|decision|payment)$/.test(req.path)) {
+      res.once('finish', () => {
+        if (res.statusCode < 300) chat.events.changed()
+      })
+    }
+    next()
   })
   api.use(contactRoutes(models, signedIn, now))
   api.use(recruitmentRoutes(models, signedIn, now))
@@ -99,5 +111,5 @@ export function createApi(models: Models, port: number, dev = false, now = () =>
   api.use(membershipRoutes(models, signedIn, now))
   api.use('/me', signedIn, profileRoutes(models))
   api.use(gymRoutes(models, signedIn))
-  return { api, signedIn }
+  return { api, signedIn, closeChat: chat.events.close }
 }

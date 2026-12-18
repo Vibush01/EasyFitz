@@ -1,3 +1,4 @@
+import { manageStaff, staffByApplication } from './staff.js'
 import { Router, type RequestHandler, type Response } from 'express'
 import { z } from 'zod'
 import { applicationInput, decisionInput, vacancyInput } from '@easyfittrack/profiles/recruitment'
@@ -44,6 +45,9 @@ export function recruitmentRoutes(models: Models, signedIn: RequestHandler, cloc
     next()
   }
   const owner = [signedIn, personal, requireOwner(models), published]
+
+  routes.post(ownerPath + '/applications/:id/staff', ...owner, noQuery, manageStaff(models, true, clock))
+  routes.post('/me/applications/:id/staff', signedIn, personal, noQuery, manageStaff(models, false, clock))
 
   routes.post(ownerPath + '/vacancies', ...owner, noQuery, async (req, res) => {
     const input = vacancyInput.safeParse(req.body)
@@ -108,7 +112,8 @@ export function recruitmentRoutes(models: Models, signedIn: RequestHandler, cloc
     const rows = await Application.find({
       trainerId: trainer._id, ...(cursor && { _id: { $gt: cursor } }),
     }).sort({ _id: 1 }).limit(limit + 1).lean()
-    res.json(list(rows.map(row => application(row)), limit))
+    const staff = await staffByApplication(models, rows)
+    res.json(list(rows.map(row => ({ ...application(row), staff: staff.get(String(row._id)) })), limit))
   })
 
   routes.get(ownerPath + '/applications', ...owner, async (req, res) => {
@@ -118,7 +123,8 @@ export function recruitmentRoutes(models: Models, signedIn: RequestHandler, cloc
     const rows = await Application.find({
       gymId: res.locals.gymId, ...(vacancy && { vacancyId: vacancy }), ...(cursor && { _id: { $gt: cursor } }),
     }).sort({ _id: 1 }).limit(limit + 1).lean()
-    res.json(list(rows.map(row => application(row, true)), limit))
+    const staff = await staffByApplication(models, rows)
+    res.json(list(rows.map(row => ({ ...application(row, true), staff: staff.get(String(row._id)) })), limit))
   })
 
   routes.post(ownerPath + '/applications/:id/decision', ...owner, noQuery, async (req, res) => {

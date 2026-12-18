@@ -15,6 +15,40 @@ function Status({ row }: { row: Application }) {
   return <span className={'state ' + row.status}>{labels[row.status]}</span>
 }
 
+const staffLabels = {
+  invited: 'Invitation pending', active: 'Active trainer', declined: 'Invitation declined',
+  cancelled: 'Invitation cancelled', ended: 'Employment ended',
+}
+const staffButtons = {
+  invite: 'Invite to staff', confirm: 'Join staff', decline: 'Decline invitation',
+  cancel: 'Withdraw invitation', end: 'End employment',
+}
+
+function StaffActions({ row, user, owner = false, done }: {
+  row: Application, user: Session, owner?: boolean, done: () => void
+}) {
+  type Action = keyof typeof staffButtons
+  const [action, setAction] = useState<Action>()
+  if (row.status !== 'accepted') return null
+  const staff = row.staff
+  const path = owner ? 'owner/gyms/' + row.gymId : 'me'
+  const choices: Action[] = staff?.status === 'active' ? ['end'] :
+    staff?.status === 'invited' ? (owner ? ['cancel'] : ['confirm', 'decline']) : owner ? ['invite'] : []
+  return <div className="staff-actions">
+    <strong>{staff ? staffLabels[staff.status] : 'Awaiting staff invitation'}</strong>
+    {action ? <ActionForm user={user} path={path + '/applications/' + row.id + '/staff'}
+      label={'Confirm ' + staffButtons[action].toLowerCase()} cancel={() => setAction(undefined)} done={done}
+      fields={() => action === 'invite' ? { action, previous: staff?.id ?? null } : { action, id: staff?.id }}>
+      <p>{staffButtons[action]} at {row.gymName}?
+        {action === 'end' && ' Staff chat access ends immediately.'}
+        {action === 'confirm' && ' Active members can find and message you.'}</p>
+    </ActionForm> : <div className="form-actions">
+      {choices.map(choice => <button key={choice} className={choice === 'confirm' || choice === 'invite' ? 'primary' : 'plain'}
+        onClick={() => setAction(choice)}>{staffButtons[choice]}</button>)}
+    </div>}
+  </div>
+}
+
 function VacancyDetails({ job }: { job: Vacancy }) {
   return <>
     <div className="hiring-line">
@@ -65,6 +99,7 @@ export function TrainerJobs({ user }: { user: Session }) {
           {row.message && <p>{row.message}</p>}
           <small>Applied {date.format(new Date(row.submittedAt))}
             {row.decidedAt && ' · Updated ' + date.format(new Date(row.decidedAt))}</small>
+          <StaffActions row={row} user={user} done={refresh}/>
         </article>)}
       </> : <>
         <div className="profile-form"><label>Find vacancies<input type="search" placeholder="Role, gym or area"
@@ -97,6 +132,7 @@ function Candidate({ row, user, done }: { row: OwnerApplication, user: Session, 
     <strong className="job-rule">{applicant.specializations.join(' · ')}</strong>
     <p>{applicant.summary}</p>
     {row.message && <p className="notice">“{row.message}”</p>}
+    <StaffActions row={row} user={user} owner done={done}/>
     {decision ? <ActionForm user={user} path={'owner/gyms/' + row.gymId + '/applications/' + row.id + '/decision'}
       fields={() => ({ decision })} label={'Confirm ' + actions[decision].toLowerCase()} done={done} cancel={() => setDecision(undefined)}>
       <p>{actions[decision]} {applicant.name} for {row.title}?
@@ -150,7 +186,7 @@ export function Hiring({ user, gymId }: { user: Session, gymId: string }) {
         !jobs.value.length ? <p>Publish a vacancy to start receiving trainer applications.</p> : <>
           <h3>Applications ({rows.value.length})</h3>
           {!rows.value.length && <p>No applications yet.</p>}
-          {rows.value.slice().reverse().map(row => <Candidate key={row.id} row={row} user={user} done={() => refresh('Decision saved')}/>)}
+          {rows.value.slice().reverse().map(row => <Candidate key={row.id} row={row} user={user} done={() => refresh(row.status === 'accepted' ? 'Staff status updated' : 'Decision saved')}/>)}
         </>}
     </>}
   </section>

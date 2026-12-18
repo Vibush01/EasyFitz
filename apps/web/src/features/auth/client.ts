@@ -31,20 +31,28 @@ async function readIdentity(view: string | undefined, signal: AbortSignal): Prom
 // Another tab can replace the shared session while an earlier focus check is in flight.
 export function watchIdentity(view: string | undefined, ready: (user: Session | undefined) => void, failed: (error: unknown) => void) {
   let current: AbortController | undefined
+  let retryOnReconnect = false
   async function check() {
     current?.abort()
+    retryOnReconnect = false
     current = new AbortController()
     const { signal } = current
     try {
       const user = await readIdentity(view, signal)
       if (!signal.aborted) ready(user)
     } catch (error) {
-      if (!signal.aborted) failed(error)
+      if (!signal.aborted) {
+        retryOnReconnect = error instanceof TypeError
+        failed(error)
+      }
     }
   }
   function invalidate() {
     ready(undefined)
     void check()
+  }
+  function reconnect() {
+    if (retryOnReconnect) void check()
   }
   function restored(event: PageTransitionEvent) {
     if (event.persisted) invalidate()
@@ -52,12 +60,14 @@ export function watchIdentity(view: string | undefined, ready: (user: Session | 
   void check()
   sessions?.addEventListener('message', invalidate)
   stale.addEventListener('invalidate', invalidate)
+  window.addEventListener('online', reconnect)
   window.addEventListener('pageshow', restored)
   window.addEventListener('focus', check)
   return () => {
     current?.abort()
     sessions?.removeEventListener('message', invalidate)
     stale.removeEventListener('invalidate', invalidate)
+    window.removeEventListener('online', reconnect)
     window.removeEventListener('pageshow', restored)
     window.removeEventListener('focus', check)
   }

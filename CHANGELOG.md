@@ -1,5 +1,16 @@
 # Change log
 
+## 2026-12-18 · Private gym chat
+
+- Added staff invitations, trainer confirmation and departure to Hiring and My applications. Acceptance alone leaves permissions unchanged.
+- Added live one-to-one chat for members and trainers at the same gym and a separate inbox for owner–trainer conversations. Each gym has independent history, unread counts and access deadlines.
+- Added read-only grace, a fresh visible history on late rejoin, reconnection and duplicate-safe retries. Included [synthetic conversations and a walkthrough](docs/demo/README.md#private-chat-walkthrough). Competition scope is unchanged.
+
+## 2026-12-18 · Chat planning
+
+- Recorded the [IP-02 plan](docs/chat-implementation-plan.md) and the owner's decisions on two-way initiation, one conversation per member–trainer pair per gym and confirmed staff invitations.
+- Clarified the 15-day read-only window. Timely renewal preserves history. Rejoining after the window starts a new gym membership and opens the same chat empty. The current application and release scope are unchanged.
+
 ## 2026-12-15 · Four dashboard views
 
 - Replaced the fixed desktop split with a collapsible sidebar, an independently scrolling menu, saved desktop preference and reduced-motion support.

@@ -3,7 +3,7 @@ import { provisionDemo } from './demo.js'
 import mongoose from 'mongoose'
 import type { MongoMemoryReplSet } from 'mongodb-memory-server-core'
 
-export async function connectDatabase(uri?: string, demoDirectory?: string) {
+export async function connectDatabase(uri?: string, demoDirectory?: string, withChat = false) {
   let replica: MongoMemoryReplSet | undefined
   const connection = mongoose.createConnection()
 
@@ -25,7 +25,7 @@ export async function connectDatabase(uri?: string, demoDirectory?: string) {
     }
     await connection.openUri(uri, { serverSelectionTimeoutMS: 5000 })
     models = await prepareIdentity(connection)
-    if (replica && demoDirectory) await provisionDemo(models, demoDirectory)
+    if (replica && demoDirectory) await provisionDemo(models, demoDirectory, withChat)
   } catch (error) {
     await close()
     throw error

@@ -121,13 +121,13 @@ The owner approved priorities by module. The row-level mapping is a planning int
 
 | ID | Priority | Product requirement and scope notes |
 | --- | --- | --- |
-| REQ-077 | Could | Allow an active gym member to chat with any trainer currently employed at that gym. |
+| REQ-077 | Could | Allow an active member and any current trainer at the same gym to start a chat in either direction. |
 | REQ-078 | Could | Require no personal assignment for ordinary same-gym chat. This grants no health access. |
 | REQ-079 | Could | Restrict real-time messaging by relationship. Keep ordinary member-to-owner messages out of chat. |
 | REQ-080 | Could | Maintain a separate gym announcement channel controlled by the owner. |
 | REQ-081 | Could | Show authorized announcements to all current members and trainers of that gym. |
 | REQ-082 | Later | Prohibit separate fees for customized workout or diet plans. Distinguish paid coaching services. |
-| REQ-083 | Could | Allow a 15-day communication window after membership expires, subject to the trainer still being authorized. |
+| REQ-083 | Could | At membership expiry, disable sending and new conversations at that gym. Keep existing chat read-only for 15 days while the trainer remains authorized. See REQ-115 for renewal and rejoining. |
 | REQ-084 | Could | Limit grace access to trainer chat and tickets. Do not restore other gym services. |
 | REQ-085 | Must | End membership-dependent access at expiry even if reminders or scheduled jobs fail. Personal tracking continues. |
 
@@ -176,4 +176,14 @@ The owner approved priorities by module. The row-level mapping is a planning int
 | ID | Priority | Product requirement and scope notes |
 | --- | --- | --- |
 | REQ-111 | Local follow-up | Give every role more room with collapsible desktop navigation, themed independent scrolling and a mobile drawer. Use brief transitions and respect reduced motion. Preserve keyboard access, both themes, account permissions and branch selection. |
-| REQ-112 | Local follow-up | Surface current personal activity, trainer opportunities, selected gym tasks and private review decisions in the corresponding workspaces. Keep new users on setup, with direct access to the existing tools. | |
+| REQ-112 | Local follow-up | Surface current personal activity, trainer opportunities, selected gym tasks and private review decisions in the corresponding workspaces. Keep new users on setup, with direct access to the existing tools. |
+
+## Chat decisions · 18 December 2026
+
+The owner clarified [IP-02](../chat-implementation-plan.md) after the first draft. The [local synthetic demo](../demo/README.md#private-chat-walkthrough) implements these rules. The competition release selection remains open.
+
+| ID | Priority | Product requirement and scope notes |
+| --- | --- | --- |
+| REQ-113 | Could | For gym chat, the owner invites a trainer with an accepted application and the trainer confirms. Only then may the trainer appear as current staff at that gym. |
+| REQ-114 | Could | Give each member–trainer pair one private conversation per gym profile. Either participant can initiate it. The same two people at a different gym have a separate history and separate unread counts. |
+| REQ-115 | Could | Renewal before the [15-day cutoff](../chat-implementation-plan.md#expiry-timeline) keeps the same gym conversation and history. Without renewal, history disappears at the cutoff. A later return is a new membership at that gym. Reopen the same conversation empty and never restore its old messages. |

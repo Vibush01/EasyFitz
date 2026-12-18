@@ -54,3 +54,7 @@ Comprehensive accounting and salaries, advanced staff permissions, independent c
 ## Local follow-up · 14 December 2026
 
 [CR-002](../../BACKLOG.md#cr-002--public-guides-and-contact-inbox) adds public role guides and a platform contact inbox to the local synthetic build. It does not change the six baseline journeys. Release selection remains open. Website enquiries have no gym ticket, email delivery, live chat or moderation side effects.
+
+## Private gym chat · 18 December 2026
+
+[CR-003](../../BACKLOG.md#cr-003--private-gym-chat) records the [private chat plan](../chat-implementation-plan.md). Its first dependency is a confirmed staff invitation for the exact gym. Either participant can start a member–trainer conversation within that gym. Each gym has independent history and a 15-day read-only window after expiry. Chat remains conditional for competition release. The [local demo](../demo/README.md#private-chat-walkthrough) includes confirmed staff, private gym conversations and a separate owner–trainer inbox. The six frozen journeys are unchanged.

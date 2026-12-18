@@ -13,6 +13,7 @@ export type Vacancy = z.infer<typeof vacancyInput> & {
   id: string, gymId: string, gymName: string, area: string, publishedAt: string
 }
 export type Application = {
+  staff?: import('./chat.js').Staff
   id: string
   vacancyId: string
   gymId: string

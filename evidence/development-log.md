@@ -320,3 +320,17 @@ TypeScript and both builds passed. The first Chrome run exposed a test that left
 
 - [ ] Archive [EFT-044-member.png](03-build/EFT-044-member.png), [EFT-044-trainer.png](03-build/EFT-044-trainer.png), [EFT-044-owner.png](03-build/EFT-044-owner.png) and [EFT-044-admin.png](03-build/EFT-044-admin.png) in the private `EasyFitTrack/Codex-Evidence/03-Build/` folder. These show the four desktop overviews with synthetic accounts.
 - [ ] Archive [EFT-044-closed.png](03-build/EFT-044-closed.png) showing the full-width owner view, [EFT-044-mobile.png](03-build/EFT-044-mobile.png) showing the light phone layout and [EFT-044-drawer.png](03-build/EFT-044-drawer.png) showing menu focus. If a sanitized export is supported, save it as `EFT-044-build.md` in the same folder. Exclude credentials and private source material.
+
+## EFT-045 · Chat implementation plan
+
+18 December 2026 · Plan · Codex workspace · Owner request excerpt from the private session, “create a implementation plan for chat feature”.
+
+- Reviewed the [original build](../docs/implementation-plan.md), [dashboard handoff](../docs/landing-dashboard-plan.md), role and expiry requirements, current API, dashboard routing and demo roster. Application acceptance creates no employment. An active owner grant would give a trainer excessive permissions.
+- Proposed [nine independently testable parts](../docs/chat-implementation-plan.md) beginning with a separate gym staff record. Recommended same-origin HTTP writes and server-sent change signals to reuse existing session checks without adding Socket.IO. Updated [CR-003](../BACKLOG.md#cr-003--private-gym-chat) and [the resume point](../PLANS.md).
+- Owner follow-ups in the same session included “Either can start”, “Owner invites an accepted applicant and the trainer confirms” and “The same chat with no old messages restored”. The final clarification supersedes the draft that combined gyms. One pair has independent chats at different gyms. Recorded the [15-day read-only window](../docs/chat-implementation-plan.md#expiry-timeline), renewal and rejoining checks in the plan, [requirements](../docs/product/requirements.md#chat-decisions--18-december-2026), [roles](../docs/product/user-roles.md), [scope notes](../docs/product/mvp-scope.md) and [change log](../CHANGELOG.md).
+- `git log -1 --oneline` identified baseline `77d2ed7`. After the final clarification, `git diff --check` and local `python3` checks passed for whitespace, 73 changed or new Markdown links, requirement numbering, part order, the 23–32 hour total, demo roster assumptions and the example cutoff in India time. No application code changed or runtime tests ran. No commit, push or upload.
+- See [model recommendation](model-usage.md), [capabilities](capabilities-used.md), [index](evidence-index.md) and [scorecard](competition-scorecard.md). This planning task adds no implementation or release decision.
+
+**MANUAL EVIDENCE REQUIRED**
+
+- [ ] Save the delivery table and first staff workflow checks as `EasyFitTrack/Codex-Evidence/02-Plan/EFT-045-chat-plan.png`. If a sanitized export is supported, save `EFT-045-chat-plan.md` beside it. Exclude credentials, private prompts and unrelated tabs.

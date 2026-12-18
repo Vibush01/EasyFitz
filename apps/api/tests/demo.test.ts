@@ -16,6 +16,7 @@ async function start(directory: string) {
 }
 
 const baseline = {
+  GymTrainer: 0, Thread: 0, Message: 0,
   Contact: 0, User: 15, Trainer: 4, Audit: 2, Gym: 4, Grant: 4, Review: 3, Membership: 7,
   Vacancy: 2, Application: 2, Workout: 0, Weight: 0, Meal: 0, Target: 0,
 } satisfies Record<keyof Models, number>

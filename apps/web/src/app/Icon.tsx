@@ -1,4 +1,6 @@
 const paths = {
+  chat: <path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5ZM8 10h8m-8 4h5"/>,
+  send: <path d="m3 4 18 8-18 8 3-8-3-8Zm3 8h15"/>,
   grid: <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>,
   panel: <><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18m8-12-3 3 3 3"/></>,
   clipboard: <path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4"/>,

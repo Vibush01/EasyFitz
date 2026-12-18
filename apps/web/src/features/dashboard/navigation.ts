@@ -12,6 +12,7 @@ type MenuGroup = { label: string, items: MenuItem[] }
 export function workspaceSection(view: View, query: URLSearchParams) {
   const tab = query.get('tab')
   if (view === 'admin') return tab === 'contacts' ? 'contacts' : 'reviews'
+  if (tab === 'chat') return 'chat'
   if (query.get('setup') === 'gym') return 'register'
   if (view === 'owner') return tab === 'memberships' || tab === 'hiring' ? tab : 'gym'
   if (query.get('setup') === 'trainer' || query.get('setup') === 'preferences') return 'profile'
@@ -46,6 +47,7 @@ export function dashboardNavigation(view: View, section: string, query: URLSearc
       ownerItem('gym', 'Gym details', 'owner'),
       ownerItem('memberships', 'Memberships', 'card'),
       ownerItem('hiring', 'Hiring', 'briefcase'),
+      ownerItem('chat', 'Chat', 'chat'),
       item('register', 'Register a gym', 'plus', '?' + registerQuery),
     ] })
   } else {
@@ -64,6 +66,7 @@ export function dashboardNavigation(view: View, section: string, query: URLSearc
         item('progress', 'Weight history', 'chart', '?tab=progress'),
       ] },
       { label: 'Gyms', items: [
+        item('chat', 'Chat', 'chat', '?tab=chat' + (section === 'chat' && gym ? '&gym=' + encodeURIComponent(gym) : '')),
         item('memberships', 'My memberships', 'card', '?tab=memberships'),
         { label: 'Find gyms', to: '/gyms', icon: 'pin' },
         ...(!user.views.includes('owner') ? [item('register', 'Register a gym', 'plus', '?setup=gym')] : []),

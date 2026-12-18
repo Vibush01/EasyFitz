@@ -1,3 +1,4 @@
+import { staffSchema, threadSchema, messageSchema } from '../chat/models.js'
 import { contactSchema } from '../contact/model.js'
 import { vacancySchema, applicationSchema } from '../recruitment/models.js'
 import { mealSchema, targetSchema, weightSchema } from '../nutrition/model.js'
@@ -50,6 +51,9 @@ export type Actor = InferSchemaType<typeof userSchema> & { _id: Types.ObjectId }
 export async function prepareIdentity(connection: Connection) {
   const models = {
     ...gymModels(connection),
+    GymTrainer: connection.model('GymTrainer', staffSchema),
+    Thread: connection.model('Conversation', threadSchema),
+    Message: connection.model('ChatMessage', messageSchema),
     Contact: connection.model('ContactMessage', contactSchema),
     Vacancy: connection.model('Vacancy', vacancySchema),
     Application: connection.model('Application', applicationSchema),
