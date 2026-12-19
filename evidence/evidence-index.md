@@ -44,4 +44,6 @@ The challenge categories and weights are taken from the owner-supplied brief. No
 | EFT-044 | Build, test and review | [Four dashboard views](development-log.md#eft-044--four-dashboard-views) | Revised sidebar, personal shortcuts, branch isolation, private queue and seven screenshots |
 | EFT-045 | Plan | [Private gym chat](../docs/chat-implementation-plan.md) · [Planning record](development-log.md#eft-045--chat-implementation-plan) | Gym-specific conversations, confirmed staff invitations, expiry and rejoining rules, nine parts and acceptance checks |
 
+| EFT-046 | Build and test | [Private gym chat](development-log.md#eft-046--private-gym-chat) | Staff invitations, gym chat, expiry and responsive inbox screenshots |
+
 [Submission gaps](competition-scorecard.md) · [Collection guidance](README.md)

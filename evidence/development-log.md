@@ -334,3 +334,16 @@ TypeScript and both builds passed. The first Chrome run exposed a test that left
 **MANUAL EVIDENCE REQUIRED**
 
 - [ ] Save the delivery table and first staff workflow checks as `EasyFitTrack/Codex-Evidence/02-Plan/EFT-045-chat-plan.png`. If a sanitized export is supported, save `EFT-045-chat-plan.md` beside it. Exclude credentials, private prompts and unrelated tabs.
+
+## EFT-046 · Private gym chat
+
+18–19 December 2026 · Build and verification · Codex workspace. The owner requested the planned chat for members, trainers and gyms, then shared member and trainer screenshots for the interface. The chat build is in `e060dd0`. The screenshots informed the split inbox, centered empty state and labeled Send button. The trainer inbox filters between members and owners in the selected gym. Independent coaching messages remain a separate product decision.
+
+- Staff confirmation grants access only at the selected gym. Either eligible participant may start a member–trainer chat, and owners have a separate staff inbox. Expiry starts a 15-day read-only window. Renewal activated at or after the cutoff opens the same conversation with an empty history. The old messages remain in storage in external mode pending a retention policy. The disposable demo resets on restart. [Implementation and permissions](../docs/chat-implementation-plan.md) · [Demo walkthrough](../docs/demo/README.md#private-chat-walkthrough)
+- The build passed 62 API checks, including branch isolation, exact expiry and renewal cutoffs, duplicate-safe retries and live logout. Two separate browser sessions exchanged replies through Vite. The live service uses one API process. [API checks](../apps/api/tests/chat.test.ts) · [API contract](../docs/api-contract.md)
+
+- Type checking and the production build passed. The first browser run passed 33 of 34 tests. Chrome closed during a nutrition test that passed in isolation and in the second full run. That second run passed 32 of 34 tests. It reported a closed context in onboarding and a detached frame in keyboard registration. Both passed in the first run. All three chat tests and the six connected journeys passed in both runs. The full Chrome run remains intermittent on this Mac. After the final theme and keyboard-focus changes, all three chat tests passed again and produced the updated screenshots.
+
+**MANUAL EVIDENCE REQUIRED**
+
+- [ ] Archive the synthetic [member inbox](03-build/EFT-046-member.png), [trainer inbox](03-build/EFT-046-trainer.png), [owner inbox](03-build/EFT-046-owner.png) and [mobile conversation](03-build/EFT-046-mobile.png) under `EasyFitTrack/Codex-Evidence/03-Build/`. Save a sanitized `EFT-046-build.md` beside them if export is available.

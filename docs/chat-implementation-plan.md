@@ -1,6 +1,6 @@
 # IP-02 · Private gym chat
 
-**18 December 2026 · Updated after owner feedback · 0 of 9 parts built**
+**19 December 2026 · All nine parts implemented in the local synthetic demo**
 
 [Dashboard baseline](landing-dashboard-plan.md) `77d2ed7` · [CR-003](../BACKLOG.md#cr-003--private-gym-chat) · [Resume here](../PLANS.md)
 
@@ -50,19 +50,19 @@ Build and review one row at a time. Each estimate includes focused checks. Stop 
 
 | Part | Deliverable | Review checkpoint | Hours | Status |
 | --- | --- | --- | ---: | --- |
-| IP-02.1 | Establish gym staff membership through Hiring and My applications | Accepting alone gives no new permissions. Invite, confirm and end work at one gym without changing another. | 3–4 | Next |
-| IP-02.2 | Add contact discovery and shared permission checks for both roles | Member and trainer can each find the other. Exclude pending memberships, unrelated branches and self. | 2–3 | Pending |
-| IP-02.3 | Store one thread per pair per gym and add paginated API reads and replies | Simultaneous first sends in one gym produce one thread with both messages. The same pair at another gym gets a separate thread. | 3–4 | Pending |
-| IP-02.4 | Connect the member and trainer dashboards | Start from either side, refresh, switch gym profiles and verify distinct histories for the same person on desktop and mobile. | 3–4 | Pending |
-| IP-02.5 | Add live delivery, reconnect and session revocation | Two browser sessions exchange messages without refresh. Recover missed messages once. Revoke a logged-in trainer mid-chat. | 3–4 | Pending |
-| IP-02.6 | Add unread counts and finish responsive, accessible states | Counts agree across tabs. New messages preserve scroll position while reading older history. | 2–3 | Pending |
-| IP-02.7 | Add the separate owner–trainer inbox | Owner can contact current staff only. A copied member thread URL reveals nothing. | 2–3 | Pending |
-| IP-02.8 | Exercise expiry, renewal, rejoining and staff departure across all views | A live page becomes read-only at expiry and clears at the cutoff. An early renewal keeps history. A late rejoin starts empty. | 2–3 | Pending |
-| IP-02.9 | Run full regression, document the demo and collect evidence | All six original journeys and new chat scenarios pass. Record results and any remaining limitations. | 3–4 | Pending |
+| IP-02.1 | Establish gym staff membership through Hiring and My applications | Accepting alone gives no new permissions. Invite, confirm and end work at one gym without changing another. | 3–4 | Implemented |
+| IP-02.2 | Add contact discovery and shared permission checks for both roles | Member and trainer can each find the other. Exclude pending memberships, unrelated branches and self. | 2–3 | Implemented |
+| IP-02.3 | Store one thread per pair per gym and add paginated API reads and replies | Simultaneous first sends in one gym produce one thread with both messages. The same pair at another gym gets a separate thread. | 3–4 | Implemented |
+| IP-02.4 | Connect the member and trainer dashboards | Start from either side, refresh, switch gym profiles and verify distinct histories for the same person on desktop and mobile. | 3–4 | Implemented |
+| IP-02.5 | Add live delivery, reconnect and session revocation | Two browser sessions exchange messages without refresh. Recover missed messages once. Revoke a logged-in trainer mid-chat. | 3–4 | Implemented |
+| IP-02.6 | Add unread counts and finish responsive, accessible states | Counts agree across tabs. New messages preserve scroll position while reading older history. | 2–3 | Implemented |
+| IP-02.7 | Add the separate owner–trainer inbox | Owner can contact current staff only. A copied member thread URL reveals nothing. | 2–3 | Implemented |
+| IP-02.8 | Exercise expiry, renewal, rejoining and staff departure across all views | A live page becomes read-only at expiry and clears at the cutoff. An early renewal keeps history. A late rejoin starts empty. | 2–3 | Implemented |
+| IP-02.9 | Run full regression, document the demo and collect evidence | All six original journeys and new chat scenarios pass. Record results and any remaining limitations. | 3–4 | Implemented |
 
 **Estimate** — 23–32 hours, about 6–11 working days at 3–4 hours per day. Re-estimate after 2.1 and 2.5. Aim to finish by 1 January 2027 and protect 2–9 January for testing, revisions and release preparation. If time tightens, defer 2.7 first and keep the permission, live delivery and regression checks. Keep the reviewed baseline available if the chat checks fail.
 
-### Start with IP-02.1
+### IP-02.1 staff workflow
 
 The [recruitment model](../apps/api/src/modules/recruitment/models.ts) records an application decision. It has no employment start or end. The [identity checks](../apps/api/src/modules/identity/access.ts) use active `Grant` records and `user.gymIds` for **owner** access. Reusing those for trainers would let staff perform owner operations.
 
@@ -71,7 +71,7 @@ The [recruitment model](../apps/api/src/modules/recruitment/models.ts) records a
 3. Show the actions inline under **Owner → Hiring** and **Trainer → My applications**. Separate the application decision from staff status. Ending work requires confirmation, revokes that tenure immediately and preserves the application history.
 4. In an isolated demo, use `owner1` and `trainer3` at Lime Yard. Test accepted → invited → active → ended. Try another owner and another trainer at every step. Verify the trainer never gains the Owner workspace through this flow. Check that personal logging, job applications and a second gym still work.
 
-**Stop for review** once the staff workflow and its tests pass. The Chat sidebar entry arrives with a usable inbox in 2.4.
+The Chat sidebar entry uses the confirmed staff records from this workflow.
 
 ## 3. How the server decides access
 
@@ -86,15 +86,15 @@ Use one policy for contact discovery, thread creation, list, history, send, unre
 
 ## 4. Storage and delivery
 
-**Proposed records** — Keep the existing MongoDB replica set and Express API. Store dates in UTC and display them in India time.
+**Records** — Keep the existing MongoDB replica set and Express API. Store dates in UTC and display them in India time.
 
 | Record | Data and constraints |
 | --- | --- |
 | GymTrainer | Employment lifecycle from 2.1. Index by gym, trainer profile and state. |
-| Conversation | For member–trainer chat, enforce a unique index on `(gymId, kind, lowerUserId, higherUserId)` using sorted participant IDs. The sender order and membership term do not change this identity. Scope activity and read positions to the currently visible messages. Staff work conversations have a distinct kind keyed by gym, owner grant and staff tenure. |
+| Conversation | The unique index uses `(gymId, trainer, partner, kind)`. Either participant can send first. The conversation ID survives membership renewal and rejoining. Staff work conversations use a separate kind and bind visible history to the current owner grant and staff tenure. |
 | Message | Conversation ID, server-derived author and access references, request UUID, plain text, server time and sequence number. Bind member messages to the first membership ID in the series and the staff tenure. Index history by conversation, access references and sequence. Enforce uniqueness per conversation and sequence, and per sender and request UUID. |
 
-**Proposed API** — Follow the existing [API contract](api-contract.md) under `/api/v1`. Keep staff lifecycle routes separate from chat. Pass the selected view and gym explicitly, then verify both. Add these routes to the contract as they ship.
+**API** — Follow the existing [API contract](api-contract.md) under `/api/v1`. Keep staff lifecycle routes separate from chat. Pass the selected view and gym explicitly, then verify both. The linked contract lists the implemented inputs and responses.
 
 | Operation | Purpose |
 | --- | --- |
@@ -104,7 +104,7 @@ Use one policy for contact discovery, thread creation, list, history, send, unre
 | `POST /chat/threads/:id/read` | Advance only the caller's read position to a displayed, valid sequence. Never move it backwards. Count only unread incoming messages. |
 | `GET /chat/events` | Open one authenticated stream for the selected workspace and gym. Deliver changes only to eligible participants for that gym. Close the old stream on gym switch. |
 
-**Send path** — Validate the origin, session and CSRF header. Use strict Zod input and the existing 8 KB JSON limit. Propose 1–1,000 trimmed characters, plain text rendering, per-user send limits and a connection cap. Within a transaction, recheck access, guard against concurrent termination by conditionally updating the active relationship, find or create the thread, increment its sequence and save the message. Publish only after commit. Retry with the same UUID and identical input returns the saved result after reauthorization. Reject changed input with that UUID. Never leave an empty thread after an invalid send.
+**Send path** — Validate the origin, session and CSRF header. Use strict Zod input and the existing 8 KB JSON limit. Allow 1–1,000 trimmed characters, plain text rendering, per-user send limits and a connection cap. Within a transaction, recheck access, guard against concurrent termination by conditionally updating the active relationship, find or create the thread, increment its sequence and save the message. Publish only after commit. Retry with the same UUID and identical input returns the saved result after reauthorization. Reject changed input with that UUID. Never leave an empty thread after an invalid send.
 
 **Live path** — Use same-origin Fetch with a server-sent event stream for change signals and normal HTTP writes for sends. This keeps the existing session and header checks and needs no new service or library. Socket.IO remains an [alternative](technology-options.md) if future two-way features justify it.
 
@@ -116,7 +116,7 @@ Use one policy for contact discovery, thread creation, list, history, send, unre
 ## 5. Dashboard experience
 
 - **Member** — Open Chat within a gym profile. Choose a trainer or reply to their first message. Show an empty state for home-only training, pending payment or a gym with no trainers. During grace, replace the composer with the exact cutoff and a renewal link. Once grace ends, offer Join gym. After rejoining, show an empty conversation without an old preview.
-- **Trainer** — Use New chat to find an eligible member at the selected gym. Show that gym's name in the header and each person once within the gym. Keep staff work messages separate. Disable sending during the member's read-only window.
+- **Trainer** — Use New chat to find an eligible member or owner at the selected gym. Filter the inbox and contact list by Members or Owners. Show that gym's name in the header and each person once within the gym. Keep staff work messages separate. Disable sending during the member's read-only window.
 - **Owner** — Reuse the current gym selector. Show staff conversations only. Keep the private reviewer dashboard unchanged.
 - **Desktop and mobile** — Reuse the collapsible sidebar, neon accents, both themes and themed scrolling. Use an inbox and conversation side by side when space permits. On narrow screens, show one at a time and return to the same list position with Back. Keep the composer visible above the phone keyboard.
 - **Interaction** — Show sending, sent, failed with retry, reconnecting and unavailable states. Preserve a failed draft in memory for that participant and thread only. Clear drafts and cached content when identity, role, gym or permission changes. Support keyboard navigation, visible focus, Enter to send, Shift+Enter for a new line, composition input, reduced motion and a polite new-message announcement. Avoid forced scrolling when reading history.
@@ -151,4 +151,4 @@ Run `npm run typecheck` and focused API or browser checks per part. At integrati
 
 **Debugging order** — If a trainer is missing, check the workspace, gym, application, active tenure and membership dates in that order. If a message is missing, reload authorized history first. A saved message points to the stream or client merge. A missing record points to the write response, permissions or transaction.
 
-After each part, update [PLANS.md](../PLANS.md), the [evidence log](../evidence/development-log.md) and this table with actual checks, limitations and the next review point. At completion update the demo guide and API contract. No chat tests have run at the planning stage.
+After each part, update [PLANS.md](../PLANS.md), the [evidence log](../evidence/development-log.md) and this table with actual checks, limitations and the next review point. At completion update the demo guide and API contract. See the [build record](../evidence/development-log.md#eft-046--private-gym-chat) for completed checks and remaining review items.

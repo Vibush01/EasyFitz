@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-19 · Chat interface
+
+- Refined the split inbox and conversation panels for desktop and the single-pane layout for phones. Added trainer inbox filters for members and owners and a labeled Send button.
+
 ## 2026-12-18 · Private gym chat
 
 - Added staff invitations, trainer confirmation and departure to Hiring and My applications. Acceptance alone leaves permissions unchanged.

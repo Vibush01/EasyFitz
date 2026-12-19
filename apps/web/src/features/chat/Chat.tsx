@@ -54,7 +54,7 @@ export function Chat({ inbox, view }: { inbox: ChatInbox, view: ChatView }) {
 
   return <div className="chat-workspace">
     <div className="chat-heading">
-      <div className="chat-title"><h2>Messages</h2>
+      <div className="chat-title"><h2>{view === 'owner' ? 'Staff chat' : 'Gym chat'}</h2>
         {gym && (online ? <span className="chat-live">Live</span> :
           <button className="chat-retry" onClick={retry}>Reconnecting · Retry</button>)}
       </div>
@@ -80,6 +80,7 @@ function Inbox({ inbox, view }: { inbox: ChatInbox, view: ChatView }) {
   const [params, setParams] = useSearchParams()
   const [finding, setFinding] = useState(false)
   const [filter, setFilter] = useState('')
+  const [audience, setAudience] = useState<'all' | 'member' | 'owner'>('all')
   const [desktop, setDesktop] = useState(false)
   const container = useRef<HTMLDivElement>(null)
   const { contacts, threads, revision } = inbox.current!
@@ -98,7 +99,9 @@ function Inbox({ inbox, view }: { inbox: ChatInbox, view: ChatView }) {
   const selected = thread ?? (peer ? contacts.find(matches) : undefined)
   const picking = finding || (!threads.length && !gym.readOnly)
   const items = picking ? contacts : threads
-  const visible = items.filter(row => (row.name + ' ' + roleName[row.role]).toLowerCase().includes(filter.trim().toLowerCase()))
+  const search = filter.trim().toLowerCase()
+  const visible = items.filter(row => (audience === 'all' || row.role === audience) &&
+    (row.name + ' ' + roleName[row.role]).toLowerCase().includes(search))
   useEffect(() => {
     const observer = new ResizeObserver(([size]) => setDesktop((size?.contentRect.width ?? 0) > 700))
     observer.observe(container.current!)
@@ -128,6 +131,12 @@ function Inbox({ inbox, view }: { inbox: ChatInbox, view: ChatView }) {
             setFilter('')
           }}><Icon name={finding ? 'back' : 'plus'} size={17}/>{finding ? 'Inbox' : 'New chat'}</button>}
         </div>
+        {view === 'trainer' && <div className="chat-audience" role="group" aria-label="Show conversations with">
+          {(['all', 'member', 'owner'] as const).map(role => <button type="button" key={role}
+            aria-pressed={audience === role} onClick={() => setAudience(role)}>
+            {role === 'all' ? 'All' : role === 'member' ? 'Members' : 'Owners'}
+          </button>)}
+        </div>}
         <label className="chat-search"><Icon name="search" size={16}/>
           <input type="search" aria-label="Search conversations" placeholder="Search by name or role"
             value={filter} onChange={event => setFilter(event.target.value)}/>
@@ -137,6 +146,7 @@ function Inbox({ inbox, view }: { inbox: ChatInbox, view: ChatView }) {
         {visible.map(person => <PersonRow key={person.role + person.id} person={person}
           selected={selected?.id === person.id && selected.role === person.role} choose={() => choose(person)}/>)}
         {!visible.length && <p>{filter ? 'No matches. Try another name.' : gym.readOnly ? 'No earlier conversations.' :
+          audience !== 'all' ? 'No ' + (audience === 'member' ? 'member' : 'owner') + (picking ? ' contacts here.' : ' conversations yet.') :
           view === 'trainer' ? 'No active contacts at this gym.' : 'No confirmed trainers here yet.'}</p>}
       </div>
     </div>

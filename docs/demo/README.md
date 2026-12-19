@@ -34,7 +34,7 @@ Start with `npm run dev:demo` and open the printed Local URL. Use **Close sideba
 
 Start the local demo and use separate browser profiles or one normal and one private window. Two ordinary tabs share one identity. Choose **Chat** in each workspace.
 
-1. Sign in as **member4** and **trainer1**. In Lime Yard, open the conversation between Rohan Mehta and Ravi Pal. Send a message from either window and watch it arrive in the other. Enter sends and Shift+Enter adds a line. Scroll up to load older messages. On a phone, use **Back to inbox** to change people.
+1. Sign in as **member4** and **trainer1**. In Lime Yard, open the conversation between Rohan Mehta and Ravi Pal. Send a message from either window and watch it arrive in the other. Use Send or press Enter to send. Shift+Enter adds a line. In the Trainer workspace, filter the list with Members or Owners. Scroll up to load older messages. On a phone, use **Back to inbox** to change people.
 2. Choose **Summit Loop** in both windows. The same pair has a different history and unread count. Switch back to Lime Yard to continue the first chat. A trainer uses the Member workspace for a personal membership.
 3. Sign in as **owner1** and open **Chat** at Lime Yard. Choose Ravi Pal to start a staff conversation. The owner cannot see the exchange between Rohan and Ravi.
 4. For a new hire, use **owner1 → Hiring → Tej Kumar → Accept** and then **Invite to staff**. Confirm each step. Open **trainer3 → My applications → Join staff** and confirm. Chat becomes available to Tej, the owner and eligible members at Lime Yard. End employment from Hiring and check that the open conversation disappears from the trainer’s screen.

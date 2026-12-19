@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**18 December 2026 · IP-02 planned** — [Private gym chat](docs/chat-implementation-plan.md) builds on `77d2ed7` on `main`. No chat code has been added. Start with [IP-02.1](docs/chat-implementation-plan.md#start-with-ip-021). The owner invites an accepted applicant and the trainer confirms. Either participant can start one chat per pair per gym. The [15-day read-only window](docs/chat-implementation-plan.md#expiry-timeline) preserves history for timely renewals. Later rejoining starts a new gym membership with an empty history in the same chat. The nine parts are estimated at 23–32 hours. Preserve the January testing reserve and frozen competition baseline. See [CR-003](BACKLOG.md#cr-003--private-gym-chat) and [EFT-045](evidence/development-log.md#eft-045--chat-implementation-plan).
+**19 December 2026 · IP-02 implemented locally** — Private gym chat is available for members, confirmed trainers and owners. The inbox now uses separate panels on wide screens, with member and owner filters for trainers. Release selection and long-term retention are still open. [Chat plan](docs/chat-implementation-plan.md) · [Demo walkthrough](docs/demo/README.md#private-chat-walkthrough) · [Build evidence](evidence/development-log.md#eft-046--private-gym-chat)
 
 **15 December 2026 · IP-01.4–1.8 complete locally** — [Four redesigned dashboard views](docs/landing-dashboard-plan.md#2-shared-dashboard-layout) extend `5386ee7`. The sidebar opens and closes, follows the theme and uses a narrower desktop width. The member and trainer overviews use personal data. Gym operations and the private review queue remain separate. TypeScript, 57 API tests and 31 Chrome tests passed. See [EFT-044](evidence/development-log.md#eft-044--four-dashboard-views) for the component map and seven screenshots. No new release decision.
 
@@ -16,7 +16,7 @@
 
 **Frontend decision** — The owner approved the [frontend stack](docs/decisions/0002-frontend.md), including React Router, React Hook Form, Zod and the initial React state, Context and Fetch approach.
 
-**Release mode** — On 13 December the owner chose a synthetic competition demo with multiple accounts for each role and multiple gyms. The [demo roster and walkthrough](docs/demo/README.md) now support all 15 sign-ins. The disposable demo seeds all four gyms, plans and review states. The owner’s Atlas connection passed a read-only check on 13 December. External mode skips the demo import and the selected database had no collections at the time of the check. The local demo imports seven memberships, two vacancies and two applications.
+**Release mode** — On 13 December the owner chose a synthetic competition demo with multiple accounts for each role and multiple gyms. The [demo roster and walkthrough](docs/demo/README.md) now support all 15 sign-ins. The disposable demo seeds all four gyms, plans and review states. The owner’s Atlas connection passed a read-only check on 13 December. External mode skips the demo import and the selected database had no collections at the time of the check. The local demo imports seven memberships, two vacancies, four applications, two staff records and four chat histories.
 
 **Backend approved on 13 December 2026** — Use a [same-origin modular Express API](docs/backend-architecture.md), npm workspaces, Mongoose and MongoDB-backed sessions with email and Argon2id password authentication.
 

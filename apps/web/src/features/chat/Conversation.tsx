@@ -65,7 +65,7 @@ function Composer({ channel, person, id, refresh }: Pick<Props, 'channel' | 'per
         }
       }}/>
       <button disabled={busy || !text.trim()} aria-label={error ? 'Retry send' : 'Send message'}>
-        {busy ? 'Sending…' : error ? 'Retry' : <Icon name="send" size={21}/>}
+        {busy ? 'Sending…' : error ? 'Retry' : <><span>Send</span><Icon name="send" size={17}/></>}
       </button>
     </div>
     {text.length > 900 && <small>{text.length} / 1000</small>}
